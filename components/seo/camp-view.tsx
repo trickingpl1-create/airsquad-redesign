@@ -39,7 +39,7 @@ interface PricingTier {
 }
 
 const ACCENT_COLORS: Record<string, string> = {
-  cyan: 'var(--cyan)',
+  cyan: 'var(--blue-deep)',
   primary: 'var(--primary)',
 }
 
@@ -122,15 +122,15 @@ export function CampView({ data: camp, currentPath, parents = [] }: CampViewProp
             className="absolute inset-0"
             style={{
               background:
-                'radial-gradient(ellipse at 20% 30%, color-mix(in oklch, var(--primary) 55%, transparent), transparent 55%), radial-gradient(ellipse at 85% 75%, color-mix(in oklch, var(--cyan) 45%, transparent), transparent 55%), linear-gradient(180deg, rgba(10,8,16,0.35) 0%, rgba(10,8,16,0.55) 55%, var(--background) 100%)',
+                'radial-gradient(ellipse at 20% 30%, color-mix(in oklch, var(--primary) 55%, transparent), transparent 55%), radial-gradient(ellipse at 85% 75%, color-mix(in oklch, var(--blue-deep) 45%, transparent), transparent 55%), linear-gradient(180deg, rgba(10,8,16,0.35) 0%, rgba(10,8,16,0.55) 55%, var(--background) 100%)',
             }}
           />
           <div className="relative mx-auto max-w-5xl px-6 py-28 text-center md:py-36">
             {camp.editionBadge && (
               <div className="mb-7 inline-flex items-center gap-2.5 rounded-full border border-white/30 bg-white/10 px-5 py-2">
                 <span className="relative flex h-2.5 w-2.5">
-                  <span className="absolute inline-flex h-full w-full animate-pulse-ping rounded-full bg-emerald opacity-75" />
-                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald" />
+                  <span className="absolute inline-flex h-full w-full animate-pulse-ping rounded-full bg-amber opacity-75" />
+                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-amber" />
                 </span>
                 <span className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-white">
                   {camp.editionBadge}
@@ -142,7 +142,7 @@ export function CampView({ data: camp, currentPath, parents = [] }: CampViewProp
               alt="Air Camp 2027"
               width={782}
               height={600}
-              className="mx-auto mb-5 h-[200px] w-auto object-contain drop-shadow-[0_0_34px_rgba(16,185,129,0.45)] md:h-[440px]"
+              className="mx-auto mb-5 h-[200px] w-auto object-contain drop-shadow-[0_0_34px_rgba(249,115,22,0.5)] md:h-[440px]"
               priority
             />
             <h1
@@ -165,10 +165,10 @@ export function CampView({ data: camp, currentPath, parents = [] }: CampViewProp
             <div className="mt-9 flex flex-wrap items-center justify-center gap-3.5">
               <a
                 href="#zapisy"
-                className="rounded-full px-8 py-4 font-mono text-xs font-bold uppercase tracking-[0.1em] text-emerald-950"
+                className="rounded-full px-8 py-4 font-mono text-xs font-bold uppercase tracking-[0.1em] text-amber-950"
                 style={{
-                  background: 'linear-gradient(135deg, var(--emerald), var(--cyan))',
-                  boxShadow: '0 14px 36px rgba(16,185,129,0.35)',
+                  background: 'linear-gradient(135deg, var(--amber), var(--blue-deep))',
+                  boxShadow: '0 14px 36px rgba(249,115,22,0.4)',
                 }}
               >
                 Zapisz dziecko teraz →
@@ -186,7 +186,7 @@ export function CampView({ data: camp, currentPath, parents = [] }: CampViewProp
         {/* Intro + Stats */}
         <section className="relative bg-background px-6 pb-16 pt-2">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="m-0 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-cyan">
+            <p className="m-0 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-blue-deep">
               Co to takiego?
             </p>
             <h2 className="display-bold m-0 mt-2.5 text-4xl" style={{ fontWeight: 500 }}>
@@ -226,7 +226,7 @@ export function CampView({ data: camp, currentPath, parents = [] }: CampViewProp
             <div
               aria-hidden
               className="absolute -bottom-64 -right-56 h-[520px] w-[520px] rounded-full opacity-[0.18]"
-              style={{ background: 'radial-gradient(circle, var(--emerald) 0%, transparent 70%)' }}
+              style={{ background: 'radial-gradient(circle, var(--amber) 0%, transparent 70%)' }}
             />
             <div className="relative mx-auto max-w-7xl">
               <SectionHeader
@@ -287,7 +287,7 @@ export function CampView({ data: camp, currentPath, parents = [] }: CampViewProp
               <span className="grid h-20 w-20 place-items-center rounded-full border border-white/25 bg-white/5 text-2xl text-white/80 backdrop-blur-sm md:h-24 md:w-24">
                 <span className="ml-1">▶</span>
               </span>
-              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.24em] text-emerald md:text-xs">
+              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.24em] text-amber md:text-xs">
                 Premiera filmu
               </p>
               <h2
@@ -333,12 +333,12 @@ export function CampView({ data: camp, currentPath, parents = [] }: CampViewProp
             className="relative overflow-hidden px-6 py-24"
             style={{
               background:
-                'radial-gradient(ellipse at 25% 30%, color-mix(in oklch, var(--primary) 32%, transparent), transparent 50%), radial-gradient(ellipse at 75% 70%, color-mix(in oklch, var(--emerald) 25%, transparent), transparent 50%), var(--secondary)',
+                'radial-gradient(ellipse at 25% 30%, color-mix(in oklch, var(--primary) 32%, transparent), transparent 50%), radial-gradient(ellipse at 75% 70%, color-mix(in oklch, var(--amber) 25%, transparent), transparent 50%), var(--secondary)',
             }}
           >
             <div className="relative mx-auto max-w-5xl">
               <div className="mb-11 text-center">
-                <p className="m-0 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-emerald">
+                <p className="m-0 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-amber">
                   Turnusy 2026
                 </p>
                 <h2 className="display-bold m-0 mt-2.5 text-4xl" style={{ fontWeight: 500 }}>
@@ -446,14 +446,14 @@ export function CampView({ data: camp, currentPath, parents = [] }: CampViewProp
         {/* Zapisy */}
         <section id="zapisy" className="relative bg-background px-6 py-20">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="m-0 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-emerald">
+            <p className="m-0 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-amber">
               Zapisy
             </p>
             <h2 className="display-bold m-0 mt-2.5 text-4xl" style={{ fontWeight: 500 }}>
               Zapisz dziecko <span className="gradient-text">na Air Camp.</span>
             </h2>
           </div>
-          <div className="mx-auto mt-8 max-w-2xl overflow-hidden rounded-3xl border-2 border-dashed border-emerald/50 bg-emerald/5">
+          <div className="mx-auto mt-8 max-w-2xl overflow-hidden rounded-3xl border-2 border-dashed border-amber/50 bg-amber/5">
             <CityAipaxCalendar formId={camp.aipaxFormId} cityName="Air Camp 2027" />
           </div>
           <p className="mx-auto mt-4 max-w-2xl text-center font-mono text-[11px] leading-relaxed text-muted-foreground">
@@ -563,7 +563,7 @@ export function CampView({ data: camp, currentPath, parents = [] }: CampViewProp
         </section>
 
         {/* CTA */}
-        <section className="relative overflow-hidden bg-gradient-to-br from-primary via-accent to-cyan px-6 py-20">
+        <section className="relative overflow-hidden bg-gradient-to-br from-primary via-accent to-amber px-6 py-20">
           <div className="mx-auto max-w-2xl text-center text-white">
             <h2 className="display-bold m-0 text-4xl" style={{ fontWeight: 400 }}>
               Wakacje, o których dziecko
