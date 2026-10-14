@@ -42,13 +42,13 @@ export const LETNI_EVENT: Event = {
   ],
   activityCards: [
     { label: 'Akrobatyka i Tricking', desc: 'Salta, przerzuty i efektowne tricki — od podstaw do zaawansowania.', accent: 'var(--primary)', img: '/images/bg-akrobatyka.webp' },
-    { label: 'Longboardy', desc: 'Pierwsza jazda albo dopracowanie triku — deski do wypożyczenia.', accent: 'var(--cyan)', img: '/images/bg-longboard.webp' },
+    { label: 'Longboardy', desc: 'Pierwsza jazda albo dopracowanie triku — deski do wypożyczenia.', accent: 'var(--blue-deep)', img: '/images/bg-longboard.webp' },
     { label: 'SUP / Kajaki', desc: 'Wolność na wodzie pod okiem instruktorów WOPR.', accent: 'var(--accent)', img: '/images/old-site/aircamp-wodny.webp' },
     { label: 'Taniec i Showdance', desc: 'Nowoczesne choreografie w stylu commercial.', accent: 'var(--pink)', img: '/images/bg-showdance.webp' },
     { label: 'Paintball', desc: 'Adrenalina gwarantowana — sprzęt i amunicja zapewnione.', accent: 'var(--amber)', img: '/images/letni/galeria-paintball.jpg' },
     { label: 'Terenówki', desc: 'Off-road po bagiennym terenie — ekscytująco i bezpiecznie.', accent: 'var(--violet-soft)', img: '/images/bg-aircamp.webp' },
-    { label: 'Gry terenowe', desc: 'Marsz na orientację, biegi przeszkodowe, integracja.', accent: 'var(--emerald)', img: '/images/old-site/mlodziez-oboz.webp' },
-    { label: 'Plaża i ogniska', desc: 'Skimboard za dnia, karaoke i ognisko wieczorem.', accent: 'var(--cyan)', img: '/images/letni/hero.webp' },
+    { label: 'Gry terenowe', desc: 'Marsz na orientację, biegi przeszkodowe, integracja.', accent: 'var(--amber)', img: '/images/old-site/mlodziez-oboz.webp' },
+    { label: 'Plaża i ogniska', desc: 'Skimboard za dnia, karaoke i ognisko wieczorem.', accent: 'var(--blue-deep)', img: '/images/letni/hero.webp' },
   ],
   videos: [
     { url: 'https://airsquad.pl/wp-content/uploads/2025/03/aircamp25zapowiedzig.mp4' },
