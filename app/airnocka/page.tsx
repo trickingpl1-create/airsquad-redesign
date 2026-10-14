@@ -1,4 +1,3 @@
-import Link from 'next/link'
 import type { Metadata } from 'next'
 import { Header } from '@/components/layout/header'
 import { Footer } from '@/components/layout/footer'
@@ -122,23 +121,20 @@ export default function AirNockaPage() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a
-                href={telHref}
+                href="#terminy"
                 className="rounded-full bg-gradient-to-r from-blue-deep to-violet-soft px-7 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.12em] text-white transition-transform hover:scale-[1.03]"
               >
                 Zapytaj o termin
               </a>
-              <Link
-                href="/kontakt/"
-                className="rounded-full border border-white/25 bg-white/5 px-7 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.12em] text-white backdrop-blur-sm transition-colors hover:border-cyan/60 hover:text-cyan"
-              >
-                Kontakt ↗
-              </Link>
             </div>
           </div>
         </section>
 
         {/* NAJBLIŻSZE TERMINY — banery „bilety" (Wariant A) */}
-        <section className="relative px-6 py-14 md:px-10 md:py-16">
+        <section
+          id="terminy"
+          className="relative scroll-mt-24 px-6 py-14 md:px-10 md:py-16"
+        >
           <div className="mx-auto max-w-6xl">
             <SectionHeader
               kicker="Zapisy na AkroNocki"
@@ -301,7 +297,7 @@ export default function AirNockaPage() {
               </p>
               <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3 font-mono text-sm">
                 <a href={telHref} className="text-cyan hover:underline">
-                  ☎ {CLUB_CONTACT.phoneTrainer} (trener)
+                  ☎ {CLUB_CONTACT.phoneTrainer} (biuro)
                 </a>
                 <a
                   href={`mailto:${CLUB_CONTACT.email}`}
