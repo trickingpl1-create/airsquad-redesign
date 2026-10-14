@@ -258,6 +258,51 @@ export default function AirNockaPage() {
           </div>
         </section>
 
+        {/* PREMIERA FILMU Z AIR CAMPU — zapowiedź z „ekranem kina" (Wariant B).
+            MAKIETA: link YT jeszcze nie nadszedł. Po otrzymaniu linku podmień
+            wnętrze prawego kontenera (krążek „play" + „Wkrótce") na:
+            <YouTubeFacade youtubeId="XXXX" title="Film z Air Campu — AkroNocki"
+              ccLang="pl" /> */}
+        <section className="relative px-6 pb-4 md:px-10 md:pb-6">
+          <div className="mx-auto max-w-6xl">
+            <div className="flex flex-col gap-8 overflow-hidden rounded-3xl border border-amber/30 bg-gradient-to-br from-amber/15 to-amber/5 p-6 md:flex-row md:items-center md:gap-10 md:p-10">
+              <div className="flex-1">
+                <div className="flex items-center gap-2.5">
+                  <span className="relative flex h-2.5 w-2.5">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber opacity-75" />
+                    <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-amber" />
+                  </span>
+                  <span className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-amber">
+                    Premiera filmu
+                  </span>
+                </div>
+                <h2
+                  className="display-bold mt-3 text-3xl text-foreground md:text-4xl"
+                  style={{ fontWeight: 400 }}
+                >
+                  Film z Air Campu —{' '}
+                  <span className="text-amber">premiera na AkroNocce</span>.
+                </h2>
+                <p className="mt-3 max-w-md leading-relaxed text-muted-foreground">
+                  Wieczorny seans premierowy podczas najbliższej nocy na sali —
+                  na dużym ekranie.
+                </p>
+              </div>
+
+              <div className="aspect-video w-full overflow-hidden rounded-2xl border border-amber/30 bg-black/60 md:w-[320px] md:shrink-0 lg:w-[380px]">
+                <div className="flex h-full flex-col items-center justify-center gap-3">
+                  <span className="grid h-14 w-14 place-items-center rounded-full border border-amber/40 bg-amber/10 text-xl text-amber backdrop-blur-sm">
+                    <span className="ml-1">▶</span>
+                  </span>
+                  <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/60">
+                    Wkrótce
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* CO ZABRAĆ + termin */}
         <section className="relative px-6 pb-12 md:px-10 md:pb-16">
           <div className="mx-auto grid max-w-6xl grid-cols-1 gap-3 md:grid-cols-5">
