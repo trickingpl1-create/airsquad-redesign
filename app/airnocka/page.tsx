@@ -45,8 +45,8 @@ const ATTRACTIONS = [
 ] as const
 
 const BRING = [
-  'śpiwór',
-  'karimata lub materac',
+  'śpiwór albo koc i poduszka',
+  'śmieszna piżama (mile widziana)',
   'wygodny strój do ćwiczeń',
   'przybory toaletowe',
   'dobry humor',
@@ -184,7 +184,7 @@ export default function AirNockaPage() {
                     {t.soldOut ? (
                       <span className="inline-flex items-center gap-2 rounded-full border border-pink/30 bg-pink/10 px-4 py-2 font-mono text-xs font-bold text-pink">
                         <span className="h-2 w-2 rounded-full bg-pink" aria-hidden />
-                        Wyprzedane
+                        Brak wolnych miejsc
                       </span>
                     ) : (
                       <>
@@ -213,7 +213,7 @@ export default function AirNockaPage() {
               ))}
             </div>
             <p className="mt-4 font-mono text-[11px] leading-relaxed text-muted-foreground">
-              ↳ Zapisy przez SMS do trenera ({CLUB_CONTACT.phoneTrainer}) — podaj
+              ↳ Zapisy przez SMS do biura ({CLUB_CONTACT.phoneTrainer}) — podaj
               imię dziecka i wybrany termin.
             </p>
           </div>
