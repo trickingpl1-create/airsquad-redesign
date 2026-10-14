@@ -359,7 +359,7 @@ export default function AirNockaPage() {
         <section className="relative px-6 pb-24 md:px-10 md:pb-32">
           <div className="mx-auto max-w-6xl">
             <SectionHeader
-              kicker="Zobacz na żywo"
+              kicker="Zobacz jak było"
               kickerColorClass="text-violet-soft"
               title="AkroNocki"
               gradientPart="w obiektywie."
