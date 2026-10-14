@@ -61,7 +61,7 @@ const TERMINY: {
   spots?: string
 }[] = [
   { day: '16.10', year: '2026', weekday: 'piątek', city: 'AIRSPACE Dębica', soldOut: true },
-  { day: '17.10', year: '2026', weekday: 'sobota', city: 'AIRSPACE Rzeszów', soldOut: false, spots: '8 wolnych miejsc' },
+  { day: '17.10', year: '2026', weekday: 'sobota', city: 'AIRSPACE Rzeszów', soldOut: false, spots: '2 wolne miejsca' },
 ]
 
 export default function AirNockaPage() {
