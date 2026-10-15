@@ -137,12 +137,6 @@ export default function ContactPage() {
               <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-muted-foreground">
                 klub · zapisy
               </p>
-              <p className="mt-3 text-base text-foreground transition-colors group-hover:text-cyan">
-                {CLUB_CONTACT.phoneTrainer}
-              </p>
-              <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-muted-foreground">
-                trener Gabriel
-              </p>
             </a>
 
             <a
