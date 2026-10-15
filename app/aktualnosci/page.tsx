@@ -18,12 +18,21 @@ export const metadata: Metadata = generateSEOMetadata({
 // Kafle rozwijają szczegóły po kliknięciu (wariant A, components/aktualnosci/news-card).
 const news: NewsItem[] = [
   {
+    kicker: 'Sklep klubowy',
+    accentClass: 'text-violet-soft',
+    title: 'Koszulki klubowe',
+    short: 'Koszulka Air Squad 50 zł, nadruk imienia na plecach +10 zł.',
+    photo: '/images/merch-set.webp',
+    full: 'Do wyboru rozmiary dziecięce i dorosłe. Zamówienia SMS-em z podaniem rozmiaru i ewentualnego imienia do nadruku na plecach.',
+    meta: `SMS: ${CLUB_CONTACT.phone}`,
+  },
+  {
     kicker: 'Wydarzenie',
     accentClass: 'text-cyan',
-    title: 'AIR Meeting 2026',
-    short: 'Spotkanie, zawody i wspólne emocje — zapisy na edycję 2026 już otwarte.',
+    title: 'AIR Meeting 2027',
+    short: 'Spotkanie, zawody i wspólne emocje — zapisy na edycję 2027 już otwarte.',
     photo: '/images/akrobatyka/hero-salto.webp',
-    full: 'Relacja z AIR Meeting 2025 już dostępna — niezapomniane, przepełnione pozytywną energią spotkanie dla członków klubu: zawody, pokazy i wspólna zabawa. Zapisy na edycję 2026 ruszyły, liczba miejsc ograniczona.',
+    full: 'Relacja z AIR Meeting 2027 już dostępna — niezapomniane, przepełnione pozytywną energią spotkanie dla członków klubu: zawody, pokazy i wspólna zabawa. Zapisy na edycję 2027 ruszyły, liczba miejsc ograniczona.',
     cta: 'Więcej informacji / zapisy',
     href: '/airmeeting',
   },
@@ -34,26 +43,9 @@ const news: NewsItem[] = [
     short: 'Zapisy na edycję 2027 otwarte. Longboardy, kajaki, SUP, paintball, akrobatyka i tricking.',
     photo: '/images/old-site/aircamp-wodny.webp',
     full: 'Sprawdzeni instruktorzy i program bez miejsca na nudę: longboardy, kajaki i SUP-y, paintball, akrobatyka / tricking / taniec, gry terenowe i wiele więcej. Turnus 24–31 lipca 2027 w Janowie Lubelskim. Zapisz się przez stronę lub zadzwoń.',
-    meta: `☎ ${CLUB_CONTACT.phone} · trener Gabriel`,
+    meta: `☎ ${CLUB_CONTACT.phone} · Biuro Air Squad`,
     cta: 'Zobacz turnusy',
     href: '/letni',
-  },
-  {
-    kicker: 'Zapisy',
-    accentClass: 'text-amber',
-    title: 'Dane do przelewu',
-    short: 'Numer konta i dane do wpłat za zajęcia oraz obozy.',
-    photo: '/images/old-site/hala-airspace.webp',
-    meta: 'Stowarzyszenie Air Squad\n93 1600 1332 1710 4762 0000 0002\nul. Kard. Karola Wojtyły 227b/6, 35-304 Rzeszów\nTytułem wpłaty: imię i nazwisko uczestnika + sekcja.',
-  },
-  {
-    kicker: 'Sklep klubowy',
-    accentClass: 'text-violet-soft',
-    title: 'Koszulki klubowe',
-    short: 'Koszulka Air Squad 50 zł, nadruk imienia na plecach +10 zł.',
-    photo: '/images/old-site/dorosli-ekipa.jpg',
-    full: 'Do wyboru rozmiary dziecięce i dorosłe. Zamówienia SMS-em z podaniem rozmiaru i ewentualnego imienia do nadruku na plecach.',
-    meta: `SMS: ${CLUB_CONTACT.phone}`,
   },
 ]
 
@@ -76,7 +68,7 @@ export default function NewsPage() {
               spodem. Na mobile wszystko wraca do jednej kolumny. */}
           <div className="mt-2">
             <NewsCard {...news[0]} featured />
-            <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-3">
+            <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
               {news.slice(1).map((item) => (
                 <NewsCard key={item.title} {...item} />
               ))}

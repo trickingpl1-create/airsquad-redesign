@@ -12,6 +12,8 @@ export interface NewsItem {
   /** Krótki opis widoczny zawsze. */
   short: string
   photo: string
+  /** Kadrowanie zdjęcia (object-position), np. '60% center'. Domyślnie 'center'. */
+  photoPosition?: string
   /** Pełna treść odsłaniana po „Więcej". */
   full?: string
   /** Dane techniczne (numer konta, telefon) — mono, `\n` łamie linie. */
@@ -33,6 +35,7 @@ export function NewsCard({
   title,
   short,
   photo,
+  photoPosition,
   full,
   meta,
   cta,
@@ -51,7 +54,7 @@ export function NewsCard({
         className={`relative overflow-hidden ${featured ? 'h-52 md:h-auto md:min-h-[320px] md:w-[46%]' : 'h-48'}`}
       >
         {/* Karta wyróżniona jest w pierwszym ekranie — reszta listy czeka na przewinięcie. */}
-        <CoverImage src={photo} priority={featured} />
+        <CoverImage src={photo} position={photoPosition} priority={featured} />
         {/* Na mobile foto jest u góry → gradient od dołu (to-t). Główny na
             desktopie ma foto z lewej, treść z prawej → gradient znika po stronie
             napisów (to-l: from-card przy prawej krawędzi, foto czyste po lewej). */}
