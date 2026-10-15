@@ -21,10 +21,9 @@ const news: NewsItem[] = [
     kicker: 'Sklep klubowy',
     accentClass: 'text-violet-soft',
     title: 'Koszulki klubowe',
-    short: 'Koszulka Air Squad 50 zł, nadruk imienia na plecach +10 zł.',
+    short: 'Koszulka Air Squad z personalizacją na plecach — 60 zł.',
     photo: '/images/merch-set.webp',
-    full: 'Do wyboru rozmiary dziecięce i dorosłe. Zamówienia SMS-em z podaniem rozmiaru i ewentualnego imienia do nadruku na plecach.',
-    meta: `SMS: ${CLUB_CONTACT.phone}`,
+    full: 'Formularz zamówienia dostępny u Twojego trenera.',
   },
   {
     kicker: 'Wydarzenie',

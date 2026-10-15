@@ -36,6 +36,47 @@ const stats: ReadonlyArray<readonly [string, string]> = [
   ...(Number.isFinite(cenaOd) ? [[String(cenaOd), 'od zł / turnus'] as const] : []),
 ]
 
+// Termin i miejsce — z tego samego źródła co statystyki (LETNI_EVENT), nie wpisane
+// na sztywno: zmiana daty w lib/content/letni.ts aktualizuje też stronę główną.
+// Zakres formatujemy z event_date/event_end_date (ISO), żeby nie trzymać drugiej,
+// rozjeżdżającej się kopii napisu „24–31 lipca 2027".
+const MIESIACE_PL = [
+  'stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca',
+  'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia',
+] as const
+
+type ZakresDat = { pre: string; month: string; post: string } | { full: string }
+
+function zakresDatObozu(
+  startISO?: string | null,
+  endISO?: string | null,
+): ZakresDat | null {
+  if (!startISO) return null
+  const [sy, sm, sd] = startISO.split('-').map(Number)
+  if (!sy || !sm || !sd) return null
+  const start = { pre: String(sd), month: MIESIACE_PL[sm - 1], post: String(sy) }
+  if (!endISO) return start
+  const [ey, em, ed] = endISO.split('-').map(Number)
+  if (!ey || !em || !ed) return start
+  if (sy === ey && sm === em)
+    return { pre: `${sd}–${ed}`, month: MIESIACE_PL[sm - 1], post: String(sy) }
+  if (sy === ey)
+    return { full: `${sd} ${MIESIACE_PL[sm - 1]} – ${ed} ${MIESIACE_PL[em - 1]} ${sy}` }
+  return { full: `${sd} ${MIESIACE_PL[sm - 1]} ${sy} – ${ed} ${MIESIACE_PL[em - 1]} ${ey}` }
+}
+
+const terminObozu = zakresDatObozu(
+  LETNI_EVENT.event_date,
+  LETNI_EVENT.event_end_date,
+)
+const terminTekst = terminObozu
+  ? 'full' in terminObozu
+    ? terminObozu.full
+    : `${terminObozu.pre} ${terminObozu.month} ${terminObozu.post}`
+  : ''
+// Sama miejscowość (bez nazwy ośrodka) — „Janów Lubelski, Ośrodek ZOOM…" → „Janów Lubelski"
+const miastoObozu = LETNI_EVENT.location?.split(',')[0]?.trim() ?? ''
+
 export function CampsSection() {
   return (
     <section
@@ -81,10 +122,39 @@ export function CampsSection() {
           Obóz letni · zapisy otwarte
         </p>
 
+        {/* Termin obozu — badge pod kickerem (wariant 1). Data z LETNI_EVENT.
+            Ciemny tint pod blur-em daje stały kontrast nad jasnymi klatkami wideo. */}
+        {terminTekst && (
+          <div className="mt-4 flex justify-center">
+            <span
+              className="inline-flex items-center gap-3 rounded-full border px-6 py-2.5 backdrop-blur-sm"
+              style={{
+                borderColor: 'color-mix(in oklch, var(--cyan) 45%, transparent)',
+                backgroundColor: 'oklch(0.13 0.02 280 / 0.6)',
+              }}
+            >
+              <span
+                className="display-bold text-2xl leading-none text-white md:text-3xl"
+                style={{ fontWeight: 400 }}
+              >
+                {terminTekst}
+              </span>
+              {miastoObozu && (
+                <>
+                  <span aria-hidden className="text-white/40">
+                    ·
+                  </span>
+                  <span className="text-sm text-white/80">{miastoObozu}</span>
+                </>
+              )}
+            </span>
+          </div>
+        )}
+
         {/* Attractions grid — ciemny tint pod blur-em (stały kontrast niezależnie od
             kadru wideo, stąd sztywna biel tekstu zamiast text-foreground); na mobile
             kompaktowe chipy w jednej linii, bez słowa „Atrakcja". */}
-        <div className="mt-16 grid grid-cols-2 gap-2.5 md:gap-4 lg:grid-cols-4">
+        <div className="mt-14 grid grid-cols-2 gap-2.5 md:gap-4 lg:grid-cols-4">
           {attractions.map((a, i) => (
             <div
               key={a.label}

@@ -1,7 +1,4 @@
-'use client'
-
 import Link from 'next/link'
-import { useState } from 'react'
 import { CoverImage } from '@/components/cover-image'
 
 export interface NewsItem {
@@ -14,7 +11,7 @@ export interface NewsItem {
   photo: string
   /** Kadrowanie zdjęcia (object-position), np. '60% center'. Domyślnie 'center'. */
   photoPosition?: string
-  /** Pełna treść odsłaniana po „Więcej". */
+  /** Pełna treść — pokazywana na stałe pod krótkim opisem. */
   full?: string
   /** Dane techniczne (numer konta, telefon) — mono, `\n` łamie linie. */
   meta?: string
@@ -26,9 +23,9 @@ export interface NewsItem {
  *  większy tytuł. Na mobile i tak wraca do pionu jak zwykły kafel. */
 type NewsCardProps = NewsItem & { featured?: boolean }
 
-// Wariant A z makiety (akceptacja użytkownika 2026-09-22): kafel z foto + krótkim
-// opisem, a szczegóły rozwijają się W MIEJSCU po kliknięciu „Więcej". Animacja
-// przez grid-template-rows 0fr→1fr — płynna wysokość bez sztywnego max-height.
+// Kafel z foto + opisem. Szczegóły (pełny tekst, dane, CTA) są pokazywane na
+// stałe pod krótkim opisem — bez przycisku „Więcej/Mniej" (decyzja użytkownika
+// 2026-10-15). Komponent serwerowy: nie ma już stanu ani interakcji klienta.
 export function NewsCard({
   kicker,
   accentClass,
@@ -42,7 +39,6 @@ export function NewsCard({
   href,
   featured = false,
 }: NewsCardProps) {
-  const [open, setOpen] = useState(false)
   const hasDetails = Boolean(full || meta || (cta && href))
 
   return (
@@ -77,44 +73,25 @@ export function NewsCard({
         </p>
 
         {hasDetails && (
-          <>
-            <button
-              type="button"
-              onClick={() => setOpen((o) => !o)}
-              aria-expanded={open}
-              className="mt-4 inline-flex w-fit items-center gap-2 rounded-full border border-border px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-foreground transition-colors hover:border-cyan hover:text-cyan"
-            >
-              {open ? 'Mniej' : 'Więcej'}
-              <span aria-hidden className={`transition-transform ${open ? 'rotate-180' : ''}`}>
-                ▾
-              </span>
-            </button>
-            <div
-              className={`grid transition-[grid-template-rows] duration-300 ease-out ${open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
-            >
-              <div className="overflow-hidden">
-                <div className="mt-4 border-t border-border pt-4">
-                  {full && (
-                    <p className="text-[13.5px] leading-relaxed text-muted-foreground">{full}</p>
-                  )}
-                  {meta && (
-                    <p className="mt-3 whitespace-pre-line font-mono text-[12px] leading-relaxed text-foreground">
-                      {meta}
-                    </p>
-                  )}
-                  {cta && href && (
-                    <Link
-                      href={href}
-                      className="mt-4 inline-block rounded-full px-5 py-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-white transition-transform hover:-translate-y-0.5"
-                      style={{ background: 'linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%)' }}
-                    >
-                      {cta} <span aria-hidden>→</span>
-                    </Link>
-                  )}
-                </div>
-              </div>
-            </div>
-          </>
+          <div className="mt-4 border-t border-border pt-4">
+            {full && (
+              <p className="text-[13.5px] leading-relaxed text-muted-foreground">{full}</p>
+            )}
+            {meta && (
+              <p className="mt-3 whitespace-pre-line font-mono text-[12px] leading-relaxed text-foreground">
+                {meta}
+              </p>
+            )}
+            {cta && href && (
+              <Link
+                href={href}
+                className="mt-4 inline-block rounded-full px-5 py-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-white transition-transform hover:-translate-y-0.5"
+                style={{ background: 'linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%)' }}
+              >
+                {cta} <span aria-hidden>→</span>
+              </Link>
+            )}
+          </div>
         )}
       </div>
     </article>
