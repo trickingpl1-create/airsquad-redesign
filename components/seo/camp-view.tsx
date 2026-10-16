@@ -11,6 +11,13 @@ import { CityVideo } from '@/components/seo/city-video'
 import { ExpandableGallery } from '@/components/seo/expandable-gallery'
 import { CLUB_CONTACT } from '@/lib/content/cities'
 import { CoverImage } from '@/components/cover-image'
+import {
+  CardChapterButtons,
+  ChapterChip,
+  PremiereFilm,
+  PromoGate,
+} from '@/components/seo/camp-film'
+import { isoDuration } from '@/lib/camp-film'
 import type { Event } from '@/lib/types/database'
 
 // Landing /letni/ (Air Camp, chroniony URL SEO — docs/03-mapa-url.md).
@@ -34,6 +41,8 @@ interface PricingTier {
   badge: string
   dates: string
   price: string
+  /** Cena w promocji (camp.promo) — pokazywana obok przekreślonej ceny regularnej. */
+  promoPrice?: string
   accent: string
   features: string[]
 }
@@ -49,6 +58,7 @@ function normalizePricing(raw: Record<string, unknown>[] = []): PricingTier[] {
       badge: String(p.badge ?? ''),
       dates: String(p.dates ?? ''),
       price: String(p.price ?? ''),
+      promoPrice: p.promoPrice ? String(p.promoPrice) : undefined,
       accent: ACCENT_COLORS[String(p.accent ?? '')] ?? 'var(--primary)',
       features: Array.isArray(p.features) ? p.features.map(String) : [],
     }))
@@ -72,6 +82,12 @@ export function CampView({ data: camp, currentPath, parents = [] }: CampViewProp
   const gallery = camp.gallery ?? []
   const featuredGallery = gallery.slice(0, 4).map((g) => g.url)
   const extraGallery = gallery.slice(4).map((g) => g.url)
+
+  // Film premierowy z rozdziałami — przyciski „Zobacz w filmie" w całym widoku.
+  const premiere = camp.premiere
+  const chapterLabel = (t: number) =>
+    premiere?.chapters.find((c) => c.t === t)?.label ?? ''
+  const promo = camp.promo
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -105,6 +121,30 @@ export function CampView({ data: camp, currentPath, parents = [] }: CampViewProp
                 '@type': 'Question',
                 name: f.question,
                 acceptedAnswer: { '@type': 'Answer', text: f.answer },
+              })),
+            }}
+          />
+        )}
+
+        {premiere && (
+          <StructuredData
+            type="VideoObject"
+            data={{
+              name: premiere.title,
+              description:
+                'Tak wyglądał Air Camp 2026 — obóz sportowo-rekreacyjny Air Squad od zbiórki po podsumowanie: akrobatyka, kajaki, SUP, longboardy, paintball i gry terenowe.',
+              thumbnailUrl: `https://i.ytimg.com/vi/${premiere.youtubeId}/maxresdefault.jpg`,
+              uploadDate: premiere.date,
+              duration: isoDuration(premiere.durationSec),
+              embedUrl: `https://www.youtube-nocookie.com/embed/${premiere.youtubeId}`,
+              contentUrl: `https://youtu.be/${premiere.youtubeId}`,
+              // Google „kluczowe momenty": Clip.url musi wskazywać TĘ stronę z parametrem czasu.
+              hasPart: premiere.chapters.map((c, i, all) => ({
+                '@type': 'Clip',
+                name: c.label,
+                startOffset: c.t,
+                endOffset: all[i + 1]?.t ?? premiere.durationSec,
+                url: `${SITE_URL}${currentPath}/?t=${c.t}`,
               })),
             }}
           />
@@ -180,8 +220,66 @@ export function CampView({ data: camp, currentPath, parents = [] }: CampViewProp
                 Zobacz program →
               </a>
             </div>
+            {premiere && (
+              <a
+                href="#film"
+                className="mt-6 inline-flex items-center gap-2 border-b border-white/30 pb-1 font-mono text-[11px] uppercase tracking-[0.14em] text-white/85 transition-colors hover:border-amber hover:text-amber"
+              >
+                ▶ Obejrzyj film z Air Camp 2026 · 13 min
+              </a>
+            )}
           </div>
         </section>
+
+        {/* Pasek promocji premierowej — znika po promo.until (PromoGate) */}
+        {promo && pricingTiers.some((p) => p.promoPrice) && (
+          <PromoGate until={promo.until}>
+            <section aria-label="Promocja premierowa" style={{ background: 'linear-gradient(135deg, var(--amber), var(--blue-deep))' }}>
+              <div className="mx-auto grid max-w-6xl items-center gap-x-8 gap-y-4 px-6 py-5 md:grid-cols-[1fr_auto]">
+                <div className="text-amber-950">
+                  <p className="flex items-center gap-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.16em]">
+                    <span className="relative flex h-2.5 w-2.5">
+                      <span className="absolute inline-flex h-full w-full animate-pulse-ping rounded-full bg-amber-950 opacity-60" />
+                      <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-amber-950" />
+                    </span>
+                    Promocja premierowa · tylko do końca października
+                  </p>
+                  <p className="display-bold mt-1.5 text-2xl md:text-3xl" style={{ fontWeight: 400 }}>
+                    Zapisz dziecko po premierze — i zapłać mniej.
+                  </p>
+                  <p className="mt-1 max-w-3xl text-sm">
+                    Do 31.10 zapisy na Air Camp 2027 w cenie{' '}
+                    {pricingTiers
+                      .filter((p) => p.promoPrice)
+                      .map((p, i) => (
+                        <span key={p.badge}>
+                          {i > 0 && ' / '}
+                          <strong>{p.promoPrice} zł</strong> ({p.badge.toLowerCase()}, zamiast {p.price} zł)
+                        </span>
+                      ))}
+                    .
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-2.5">
+                  <a
+                    href="#zapisy"
+                    className="inline-flex min-h-11 flex-1 items-center justify-center rounded-full bg-white px-6 font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[oklch(0.2_0.03_275)] md:flex-none"
+                  >
+                    Zapisz się w cenie premierowej →
+                  </a>
+                  {premiere && (
+                    <a
+                      href="#film"
+                      className="inline-flex min-h-11 items-center justify-center rounded-full border border-amber-950/40 bg-white/20 px-6 font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-amber-950"
+                    >
+                      Obejrzyj film ▶
+                    </a>
+                  )}
+                </div>
+              </div>
+            </section>
+          </PromoGate>
+        )}
 
         {/* Intro + Stats */}
         <section className="relative bg-background px-6 pb-16 pt-2">
@@ -236,13 +334,18 @@ export function CampView({ data: camp, currentPath, parents = [] }: CampViewProp
                 gradientPart="obozie?"
                 titleFontWeight={400}
                 gradientFontWeight={400}
-                className="mb-10"
+                className={premiere ? 'mb-3' : 'mb-10'}
               />
+              {premiere && (
+                <p className="mb-10 text-sm text-muted-foreground">
+                  Każdą atrakcję zobaczysz w filmie z ostatniego obozu — kliknij ▶ na karcie.
+                </p>
+              )}
               <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
                 {camp.activityCards.map((card) => (
                   <div
                     key={card.label}
-                    className="relative overflow-hidden rounded-[20px] border p-6"
+                    className="relative flex flex-col overflow-hidden rounded-[20px] border p-6"
                     style={{ borderColor: `color-mix(in oklch, ${card.accent} 40%, transparent)` }}
                   >
                     <CoverImage src={card.img} className="opacity-55" />
@@ -251,12 +354,20 @@ export function CampView({ data: camp, currentPath, parents = [] }: CampViewProp
                       className="absolute inset-0"
                       style={{ background: 'linear-gradient(180deg, rgba(10,8,16,0.05), rgba(10,8,16,0.7))' }}
                     />
-                    <div className="relative">
+                    <div className="relative flex-1">
                       <div className="display-bold text-lg" style={{ fontWeight: 500 }}>
                         {card.label}
                       </div>
                       <p className="mt-2 text-[12.5px] leading-relaxed text-white/75">{card.desc}</p>
                     </div>
+                    {premiere && (
+                      <CardChapterButtons
+                        youtubeId={premiere.youtubeId}
+                        card={card}
+                        chapterLabel={card.chapterT != null ? chapterLabel(card.chapterT) : ''}
+                        chapterLabel2={card.chapterT2 != null ? chapterLabel(card.chapterT2) : undefined}
+                      />
+                    )}
                   </div>
                 ))}
               </div>
@@ -264,51 +375,15 @@ export function CampView({ data: camp, currentPath, parents = [] }: CampViewProp
           </section>
         )}
 
-        {/* Premiera filmu Air Camp 2026 — pełnoszerokościowa sekcja.
-            MAKIETA (link YT jeszcze nie nadszedł). Po otrzymaniu linku podmień
-            wnętrze kontenera na:
-            <YouTubeFacade youtubeId="XXXX" title="Air Camp 2026 — film"
-              ccLang="pl" className="h-full w-full" /> */}
-        <section className="relative w-full bg-black">
-          <div className="relative h-[56.25vw] max-h-[78vh] min-h-[320px] w-full overflow-hidden">
-            <div
-              aria-hidden
-              className="absolute inset-0"
-              style={{
-                background:
-                  'radial-gradient(circle at 50% 38%, #1b1038 0%, #0a0a16 72%)',
-              }}
-            />
-            <div
-              aria-hidden
-              className="halftone-overlay absolute inset-0 text-primary opacity-[0.06]"
-            />
-            <div className="relative flex h-full flex-col items-center justify-center gap-4 px-6 text-center">
-              <span className="grid h-20 w-20 place-items-center rounded-full border border-white/25 bg-white/5 text-2xl text-white/80 backdrop-blur-sm md:h-24 md:w-24">
-                <span className="ml-1">▶</span>
-              </span>
-              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.24em] text-amber md:text-xs">
-                Premiera filmu
-              </p>
-              <h2
-                className="display-bold text-4xl text-white md:text-6xl lg:text-7xl"
-                style={{ fontWeight: 400 }}
-              >
-                Air Camp <span className="gradient-text">2026</span>.
-              </h2>
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-white/70 md:text-sm">
-                Informacje już wkrótce
-              </p>
-            </div>
-          </div>
-        </section>
+        {/* Premiera filmu Air Camp 2026 (#film) — odtwarzacz + rozdziały */}
+        {premiere && <PremiereFilm premiere={premiere} />}
 
         {/* Filmy z obozu */}
         {camp.videos && camp.videos.length > 0 && (
           <section className="relative bg-background px-6 pb-2 pt-16">
             <div className="mx-auto max-w-7xl">
               <SectionHeader
-                kicker="Zobacz akcję"
+                kicker="Krótkie rolki"
                 kickerColorClass="text-pink"
                 title="Filmy"
                 gradientPart="z obozu."
@@ -339,7 +414,7 @@ export function CampView({ data: camp, currentPath, parents = [] }: CampViewProp
             <div className="relative mx-auto max-w-5xl">
               <div className="mb-11 text-center">
                 <p className="m-0 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-amber">
-                  Turnusy 2026
+                  Turnus 2027
                 </p>
                 <h2 className="display-bold m-0 mt-2.5 text-4xl" style={{ fontWeight: 500 }}>
                   Ten obóz jest sportowo <span className="gradient-text">rekreacyjny.</span>
@@ -349,6 +424,14 @@ export function CampView({ data: camp, currentPath, parents = [] }: CampViewProp
                   nas, a <strong className="text-foreground">otrzymasz rabat 100 zł.</strong> Zachęcamy
                   również do wystawienia opinii na Facebooku lub Google.
                 </p>
+                {premiere && (
+                  <ChapterChip
+                    youtubeId={premiere.youtubeId}
+                    t={premiere.testimonialsT}
+                    label="Zanim zdecydujesz — posłuchaj uczestników"
+                    className="mt-5"
+                  />
+                )}
               </div>
               <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
                 {pricingTiers.map((tier) => (
@@ -380,12 +463,33 @@ export function CampView({ data: camp, currentPath, parents = [] }: CampViewProp
                       </span>
                     </div>
                     <div className="px-7 pb-8 pt-6 text-center">
-                      <div className="stat-number text-6xl text-white" style={{ fontWeight: 500 }}>
-                        {tier.price}
-                        <span className="ml-1.5 font-mono text-lg" style={{ color: tier.accent }}>
-                          PLN
-                        </span>
-                      </div>
+                      {(() => {
+                        const regular = (
+                          <div className="stat-number text-6xl text-white" style={{ fontWeight: 500 }}>
+                            {tier.price}
+                            <span className="ml-1.5 font-mono text-lg" style={{ color: tier.accent }}>
+                              PLN
+                            </span>
+                          </div>
+                        )
+                        if (!promo || !tier.promoPrice) return regular
+                        return (
+                          <PromoGate until={promo.until} fallback={regular}>
+                            <span className="mb-3 inline-flex rounded-full border border-amber/50 bg-amber/15 px-3 py-1 font-mono text-[10.5px] font-bold uppercase tracking-[0.12em] text-amber">
+                              {promo.label}
+                            </span>
+                            <div className="stat-number text-6xl text-white" style={{ fontWeight: 500 }}>
+                              {tier.promoPrice}
+                              <span className="ml-1.5 font-mono text-lg" style={{ color: tier.accent }}>
+                                PLN
+                              </span>
+                            </div>
+                            <div className="mt-1 font-mono text-sm text-muted-foreground line-through">
+                              {tier.price} PLN
+                            </div>
+                          </PromoGate>
+                        )
+                      })()}
                       <div className="mt-0.5 font-mono text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
                         {dniObozu} dni
                       </div>
@@ -458,6 +562,12 @@ export function CampView({ data: camp, currentPath, parents = [] }: CampViewProp
           </div>
           <p className="mx-auto mt-4 max-w-2xl text-center font-mono text-[11px] leading-relaxed text-muted-foreground">
             Pytania: {CLUB_CONTACT.phone} · {CLUB_CONTACT.email}
+            {promo && pricingTiers.some((p) => p.promoPrice) && (
+              <PromoGate until={promo.until}>
+                <br />
+                <span className="text-amber">{promo.label}</span>
+              </PromoGate>
+            )}
           </p>
         </section>
 
@@ -466,13 +576,13 @@ export function CampView({ data: camp, currentPath, parents = [] }: CampViewProp
           <section className="relative bg-secondary px-6 py-20">
             <div className="mx-auto max-w-3xl text-center">
               <p className="m-0 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-violet-soft">
-                Na żywo
+                Zapowiedź
               </p>
               <h2 className="display-bold m-0 mt-2.5 text-4xl" style={{ fontWeight: 500 }}>
-                Zobacz <span className="gradient-text">film.</span>
+                Zobacz <span className="gradient-text">zajawkę.</span>
               </h2>
               <div className="mx-auto mt-9 aspect-video max-w-2xl overflow-hidden rounded-3xl border border-border shadow-[0_20px_50px_rgba(0,0,0,0.35)]">
-                <YouTubeFacade youtubeId={camp.youtubeId} title="Air Camp — film" />
+                <YouTubeFacade youtubeId={camp.youtubeId} title="Air Camp — zajawka" />
               </div>
             </div>
           </section>
@@ -499,6 +609,14 @@ export function CampView({ data: camp, currentPath, parents = [] }: CampViewProp
                         {fq.question}
                       </summary>
                       <p className="mt-3 text-[13.5px] leading-relaxed text-muted-foreground">{fq.answer}</p>
+                      {premiere && fq.chapterT != null && (
+                        <ChapterChip
+                          youtubeId={premiere.youtubeId}
+                          t={fq.chapterT}
+                          label={fq.chapterLabel ?? chapterLabel(fq.chapterT)}
+                          className="mt-3"
+                        />
+                      )}
                     </details>
                   ))}
                 </div>

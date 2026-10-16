@@ -215,6 +215,10 @@ export interface CityPage {
   aipax_embed_view?: 'calendar' | 'form'
   /** Nadpisuje wyliczane z groups_info podsumowanie dni treningów (pasek info) */
   training_days_label?: string
+  /** Wiersz szczegółu pod wartością „Treningi" w pasku info (np. „otwarte od
+   *  poniedziałku do piątku"). Gdy pusty, pod spodem pokazuje się pełny
+   *  training_days_label — ale tylko gdy wartość główną skrócono. */
+  training_days_detail?: string
   /** Nadpisuje domyślny opis "dzieci · młodzież · dorośli" w karcie "Małe grupy" (pasek info) */
   group_ratio_label?: string
   /** Nazwa miasta w mianowniku, np. "Rzeszów" (badge, breadcrumb) */
@@ -225,6 +229,9 @@ export interface CityPage {
   pricing_hide_plans?: string[]
   /** Ukrywa wskazane wejścia jednorazowe w sekcji #cennik dla tego miasta */
   pricing_hide_drop_ins?: string[]
+  /** Per-miasto podmiana treści cech planów w #cennik: mapa „oryginalna cecha" → „nowa treść"
+   *  (np. Dębica: { '1 trening / tydzień': '1 trening / tydzień tylko w szkołach' }) */
+  pricing_feature_overrides?: Record<string, string>
   /** Gdy true, przyciski planów w #cennik prowadzą do formularza AIPAX tego miasta (aipax_form_id)
    *  zamiast /kontakt, a etykieta traci nazwę planu */
   pricing_enrol_via_aipax?: boolean
@@ -260,6 +267,10 @@ export interface Event {
   meta_description: string | null
   event_type: 'airmeeting' | 'spotkanie' | 'gravityjam' | 'oboz'
   event_date: string | null
+  /** Ostatni dzień wydarzenia — dla obozów kilkudniowych. Bez niego dane
+   *  strukturalne podają Google'owi endDate = startDate, czyli wydarzenie
+   *  jednodniowe (Air Camp trwa 8 dni). */
+  event_end_date?: string | null
   event_time: string | null
   location: string | null
   description: string | null
@@ -278,10 +289,39 @@ export interface Event {
   heroLine2?: string
   heroSubtitle?: string
   editionBadge?: string
-  activityCards?: { label: string; desc: string; accent: string; img: string }[]
+  /** chapterT/chapterT2 — sekunda rozdziału filmu premierowego, do której
+   *  prowadzi przycisk „Zobacz w filmie" na karcie (patrz `premiere`). */
+  activityCards?: {
+    label: string
+    desc: string
+    accent: string
+    img: string
+    chapterT?: number
+    chapterT2?: number
+  }[]
   videos?: { url: string; poster?: string; label?: string }[]
+  /** Zajawka (krótki film) — sekcja „Zapowiedź". */
   youtubeId?: string
-  faq?: { question: string; answer: string }[]
+  /** Pełny film z poprzedniej edycji z rozdziałami — sekcja #film. */
+  premiere?: {
+    youtubeId: string
+    title: string
+    /** Data premiery (ISO). */
+    date: string
+    /** Długość w sekundach — duration i endOffset ostatniego Clip w JSON-LD. */
+    durationSec: number
+    chapters: { t: number; label: string }[]
+    /** Klatki taśmy „Zobacz to w filmie" — jeden rozdział = jedna klatka.
+     *  `short` ≤ 90 znaków (jedno zdanie pod tytułem), `img` = kadr 16:9
+     *  (do czasu stopklatek z filmu: zdjęcia z poprzednich edycji). */
+    highlights: { t: number; title: string; tag: string; copy: string; short: string; img: string }[]
+    /** Blok „Co mówią uczestnicy". */
+    testimonialsT: number
+  }
+  /** Promocja czasowa — ceny z pricing[].promoPrice obowiązują do `until`
+   *  (ISO, włącznie). Po tej dacie przeglądarka chowa promocję; rebuild usuwa ją z HTML. */
+  promo?: { until: string; label: string }
+  faq?: { question: string; answer: string; chapterT?: number; chapterLabel?: string }[]
   aipaxFormId?: string
   is_active: boolean
   is_published: boolean

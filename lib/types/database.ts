@@ -278,10 +278,39 @@ export interface Event {
   heroLine2?: string
   heroSubtitle?: string
   editionBadge?: string
-  activityCards?: { label: string; desc: string; accent: string; img: string }[]
+  /** chapterT/chapterT2 — sekunda rozdziału filmu premierowego, do której
+   *  prowadzi przycisk „Zobacz w filmie" na karcie (patrz `premiere`). */
+  activityCards?: {
+    label: string
+    desc: string
+    accent: string
+    img: string
+    chapterT?: number
+    chapterT2?: number
+  }[]
   videos?: { url: string; poster?: string; label?: string }[]
+  /** Zajawka (krótki film) — sekcja „Zapowiedź". */
   youtubeId?: string
-  faq?: { question: string; answer: string }[]
+  /** Pełny film z poprzedniej edycji z rozdziałami — sekcja #film. */
+  premiere?: {
+    youtubeId: string
+    title: string
+    /** Data premiery (ISO). */
+    date: string
+    /** Długość w sekundach — duration i endOffset ostatniego Clip w JSON-LD. */
+    durationSec: number
+    chapters: { t: number; label: string }[]
+    /** Klatki taśmy „Zobacz to w filmie" — jeden rozdział = jedna klatka.
+     *  `short` ≤ 90 znaków (jedno zdanie pod tytułem), `img` = kadr 16:9
+     *  (do czasu stopklatek z filmu: zdjęcia z poprzednich edycji). */
+    highlights: { t: number; title: string; tag: string; copy: string; short: string; img: string }[]
+    /** Blok „Co mówią uczestnicy". */
+    testimonialsT: number
+  }
+  /** Promocja czasowa — ceny z pricing[].promoPrice obowiązują do `until`
+   *  (ISO, włącznie). Po tej dacie przeglądarka chowa promocję; rebuild usuwa ją z HTML. */
+  promo?: { until: string; label: string }
+  faq?: { question: string; answer: string; chapterT?: number; chapterLabel?: string }[]
   aipaxFormId?: string
   is_active: boolean
   is_published: boolean

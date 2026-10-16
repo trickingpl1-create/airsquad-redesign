@@ -40,15 +40,17 @@ export const LETNI_EVENT: Event = {
     { value: '20+', label: 'aktywności' },
     { value: '12.', label: 'edycja Air Camp' },
   ],
+  // chapterT = sekunda rozdziału filmu premierowego (premiere.chapters) dla
+  // przycisku „Zobacz w filmie" na karcie; chapterT2 = drugi rozdział (chip ≥ md).
   activityCards: [
-    { label: 'Akrobatyka i Tricking', desc: 'Salta, przerzuty i efektowne tricki — od podstaw do zaawansowania.', accent: 'var(--primary)', img: '/images/bg-akrobatyka.webp' },
-    { label: 'Longboardy', desc: 'Pierwsza jazda albo dopracowanie triku — deski do wypożyczenia.', accent: 'var(--blue-deep)', img: '/images/bg-longboard.webp' },
-    { label: 'SUP / Kajaki', desc: 'Wolność na wodzie pod okiem instruktorów WOPR.', accent: 'var(--accent)', img: '/images/old-site/aircamp-wodny.webp' },
-    { label: 'Taniec i Showdance', desc: 'Nowoczesne choreografie w stylu commercial.', accent: 'var(--pink)', img: '/images/bg-showdance.webp' },
-    { label: 'Paintball', desc: 'Adrenalina gwarantowana — sprzęt i amunicja zapewnione.', accent: 'var(--amber)', img: '/images/letni/galeria-paintball.jpg' },
-    { label: 'Terenówki', desc: 'Off-road po bagiennym terenie — ekscytująco i bezpiecznie.', accent: 'var(--violet-soft)', img: '/images/bg-aircamp.webp' },
-    { label: 'Gry terenowe', desc: 'Marsz na orientację, biegi przeszkodowe, integracja.', accent: 'var(--amber)', img: '/images/old-site/mlodziez-oboz.webp' },
-    { label: 'Plaża i ogniska', desc: 'Skimboard za dnia, karaoke i ognisko wieczorem.', accent: 'var(--blue-deep)', img: '/images/letni/hero.webp' },
+    { label: 'Akrobatyka i Tricking', desc: 'Salta, przerzuty i efektowne tricki — od podstaw do zaawansowania.', accent: 'var(--primary)', img: '/images/bg-akrobatyka.webp', chapterT: 82, chapterT2: 428 },
+    { label: 'Longboardy', desc: 'Pierwsza jazda albo dopracowanie triku — deski do wypożyczenia.', accent: 'var(--blue-deep)', img: '/images/bg-longboard.webp', chapterT: 329 },
+    { label: 'SUP / Kajaki', desc: 'Wolność na wodzie pod okiem instruktorów WOPR.', accent: 'var(--accent)', img: '/images/old-site/aircamp-wodny.webp', chapterT: 273 },
+    { label: 'Taniec i Showdance', desc: 'Nowoczesne choreografie w stylu commercial.', accent: 'var(--pink)', img: '/images/bg-showdance.webp', chapterT: 398 },
+    { label: 'Paintball', desc: 'Adrenalina gwarantowana — sprzęt i amunicja zapewnione.', accent: 'var(--amber)', img: '/images/letni/galeria-paintball.jpg', chapterT: 169 },
+    { label: 'Terenówki', desc: 'Off-road po bagiennym terenie — ekscytująco i bezpiecznie.', accent: 'var(--violet-soft)', img: '/images/bg-aircamp.webp', chapterT: 515 },
+    { label: 'Gry terenowe', desc: 'Marsz na orientację, biegi przeszkodowe, integracja.', accent: 'var(--amber)', img: '/images/old-site/mlodziez-oboz.webp', chapterT: 654, chapterT2: 608 },
+    { label: 'Plaża i ogniska', desc: 'Skimboard za dnia, karaoke i ognisko wieczorem.', accent: 'var(--blue-deep)', img: '/images/letni/hero.webp', chapterT: 141, chapterT2: 273 },
   ],
   videos: [
     { url: 'https://airsquad.pl/wp-content/uploads/2025/03/aircamp25zapowiedzig.mp4' },
@@ -57,12 +59,61 @@ export const LETNI_EVENT: Event = {
     { url: 'https://airsquad.pl/wp-content/uploads/2025/12/reels-tor-przeszkod-dzien-3.mp4' },
   ],
   youtubeId: '-P1J3YntBpY',
+  // Pełny film z Air Camp 2026 (premiera 17.10.2026). Rozdziały 1:1 z opisu
+  // filmu na YouTube — jeśli klient je tam zmieni, zsynchronizuj tę listę.
+  premiere: {
+    youtubeId: 'sua-i7vdkZs',
+    title: 'Air Camp 2026 — film z obozu',
+    date: '2026-10-17',
+    durationSec: 780,
+    chapters: [
+      { t: 0, label: 'Zbiórka i wyjazd' },
+      { t: 23, label: 'Przyjazd na ośrodek' },
+      { t: 29, label: 'Zabawa zapoznawcza' },
+      { t: 82, label: 'Pierwszy trening' },
+      { t: 141, label: 'Przeprowadzka i ognisko' },
+      { t: 169, label: 'Archery, paintball, park linowy' },
+      { t: 176, label: 'Zajęcia kreatywne' },
+      { t: 273, label: 'Plaża, kajaki, SUP' },
+      { t: 329, label: 'Longboardy' },
+      { t: 398, label: 'Wieczorny pokaz' },
+      { t: 428, label: 'Trening w plenerze' },
+      { t: 515, label: 'Wyprawa w błoto' },
+      { t: 566, label: 'Koszulki obozowe' },
+      { t: 608, label: 'Bitwa na balony' },
+      { t: 654, label: 'Nocne podchody' },
+      { t: 712, label: 'Co mówią uczestnicy' },
+      { t: 756, label: 'Podsumowanie' },
+    ],
+    // Klatki taśmy. `img` to na razie zdjęcia z poprzednich edycji (jedyne
+    // prawdziwe kadry obozowe w repo; bg-*.webp to stocki — nie używać).
+    // Docelowo: stopklatki z filmu w sekundach rozdziałów → public/images/letni/film/.
+    highlights: [
+      { t: 0, tag: 'Rozdziały 1–2', title: 'Zbiórka i wyjazd', short: 'Autokar z Rzeszowa, plecaki i pierwsze miny — tak zaczyna się obóz.', copy: 'Autokar z Rzeszowa, plecaki i pierwsze miny — tak zaczyna się obóz. Pierwsze pół minuty filmu to droga i przyjazd na ośrodek.', img: '/images/old-site/dorosli-ekipa.jpg' },
+      { t: 29, tag: 'Rozdział 3', title: 'Zabawa zapoznawcza', short: 'Nikt nie zostaje sam pierwszego dnia — zabawa zapoznawcza łamie lody.', copy: 'Nikt nie zostaje sam pierwszego dnia. Zabawa zapoznawcza łamie lody, zanim ktokolwiek zdąży zatęsknić za domem — zobacz, jak szybko z obcych imion robi się ekipa.', img: '/images/ig/post-04.jpg' },
+      { t: 82, tag: 'Rozdziały 4 i 11', title: 'Akrobatyka i tricking', short: 'Salta, przerzuty i tricki pod okiem trenerów — grupy według wieku i poziomu.', copy: 'Salta, przerzuty i tricki pod okiem trenerów Air Squad — najpierw pierwszy trening, potem zajęcia w plenerze (od 07:08). Grupy dobieramy według wieku i poziomu.', img: '/images/old-site/dzieci-airtrack.webp' },
+      { t: 141, tag: 'Rozdział 5', title: 'Domki i ognisko', short: 'Przeprowadzka do domków i ognisko na dobry początek obozu.', copy: 'Przeprowadzka do domków i ognisko na dobry początek. Zobacz, gdzie dziecko będzie spać i jak wygląda obozowy wieczór przy ogniu.', img: '/images/letni/hero.webp' },
+      { t: 169, tag: 'Rozdział 6', title: 'Paintball, łuki, park linowy', short: 'Trzy atrakcje w jednym: łuki, paintball i park linowy.', copy: 'Trzy atrakcje w jednym rozdziale: strzelanie z łuku, paintball i park linowy. Tu „nie dam rady" zwykle kończy się na „jeszcze raz!".', img: '/images/letni/galeria-paintball.jpg' },
+      { t: 176, tag: 'Rozdział 7', title: 'Zajęcia kreatywne', short: 'Spokojniejsza część dnia, w której pracują ręce i wyobraźnia.', copy: 'Obóz to nie tylko sport. Między treningami jest czas na zajęcia kreatywne — spokojniejsza część dnia, w której pracują ręce i wyobraźnia.', img: '/images/letni/galeria-akro.jpg' },
+      { t: 273, tag: 'Rozdział 8', title: 'Plaża, kajaki, SUP', short: 'Kajaki, SUP i plaża tuż przy ośrodku — nad wodą czuwają instruktorzy WOPR.', copy: 'Kajaki, deski SUP i plaża na wyciągnięcie ręki. Nad bezpieczeństwem czuwają instruktorzy WOPR — nie trzeba umieć pływać, żeby ruszyć na wodę.', img: '/images/letni/galeria-kajaki.jpg' },
+      { t: 329, tag: 'Rozdział 9', title: 'Longboardy', short: 'Deski do wypożyczenia na miejscu — nauka od pierwszego odepchnięcia.', copy: 'Pierwsza jazda albo dopracowanie triku — deski są do wypożyczenia na miejscu. Zobacz, jak wygląda nauka od pierwszego odepchnięcia.', img: '/images/old-site/longboard.jpg' },
+      { t: 398, tag: 'Rozdział 10', title: 'Wieczorny pokaz', short: 'Trening zamienia się w występ przed całym obozem.', copy: 'Moment, w którym trening zamienia się w występ przed całym obozem. Tu rodzi się pewność siebie, którą dziecko przywozi do domu razem z pamiątkami.', img: '/images/old-site/dzieci-airtrack.webp' },
+      { t: 515, tag: 'Rozdział 12', title: 'Wyprawa w błoto', short: 'Błoto, śmiech i brud po uszy — to dzieci pamiętają najdłużej.', copy: 'Ten rozdział tłumaczy, po co pakować ubrania na zmianę. Błoto, śmiech i brud po uszy — czyli to, co dzieci zapamiętują z wakacji najdłużej.', img: '/images/letni/hero.webp' },
+      { t: 566, tag: 'Rozdział 13', title: 'Koszulki obozowe', short: 'Pamiątkowa koszulka w cenie obozu zamienia grupę w drużynę.', copy: 'Pamiątkowa koszulka Air Camp jest w cenie obozu. Zobacz, jak jedna koszulka zamienia grupę dzieciaków w drużynę.', img: '/images/old-site/mlodziez-oboz.webp' },
+      { t: 608, tag: 'Rozdziały 14–15', title: 'Balony i nocne podchody', short: 'Bitwa na balony, a po zmroku nocne podchody.', copy: 'Bitwa na balony, a po zmroku nocne podchody (od 10:54) — dwie gry terenowe, o których dzieci opowiadają jeszcze w autokarze do domu.', img: '/images/letni/galeria-paintball.jpg' },
+      { t: 712, tag: 'Rozdział 16', title: 'Co mówią uczestnicy', short: 'Od 11:52 głos mają sami uczestnicy — posłuchaj, co mówią o obozie.', copy: 'Nie wierz nam na słowo — od 11:52 głos mają sami uczestnicy. To najkrótsza odpowiedź na pytanie „czy mu się spodoba?".', img: '/images/old-site/dorosli-ekipa.jpg' },
+    ],
+    testimonialsT: 712,
+  },
+  // Cena premierowa: dwa tygodnie od premiery filmu (17.10), do końca października.
+  promo: { until: '2026-10-31', label: 'Cena premierowa do 31.10' },
   program: [],
   pricing: [
     {
       badge: 'Dla klubowiczów',
       dates: '24.07 – 31.07 2027',
       price: '2 600',
+      promoPrice: '2 500',
       accent: 'cyan',
       features: [
         'Cena obowiązuje członków klubu',
@@ -74,6 +125,7 @@ export const LETNI_EVENT: Event = {
       badge: 'Acro Open',
       dates: '24.07 – 31.07 2027',
       price: '2 800',
+      promoPrice: '2 700',
       accent: 'primary',
       features: [
         'Cena dla osób spoza klubu Air Squad',
@@ -87,9 +139,10 @@ export const LETNI_EVENT: Event = {
   aipaxFormId: '71f55506-fe65-46b1-a777-2ce1660b0c32',
   faq: [
     { question: 'Od jakiego wieku dziecko może jechać na Air Camp?', answer: 'Obóz jest dla dzieci i młodzieży od 8 do 16 lat. Grupy dobierane są wg wieku i poziomu sprawności.' },
-    { question: 'Co jest wliczone w cenę?', answer: 'Nocleg, pełne wyżywienie, opieka trenerów 24h, sprzęt do wszystkich aktywności, transport na atrakcje oraz koszulka i pamiątki obozowe.' },
-    { question: 'Czy trzeba umieć pływać albo jeździć na longboardzie?', answer: 'Nie — wszystkie zajęcia zaczynają się od podstaw. Instruktorzy WOPR nadzorują aktywności wodne niezależnie od poziomu umiejętności.' },
-    { question: 'Jak wygląda transport na obóz?', answer: 'Organizujemy zbiórkę i transport autokarowy z Rzeszowa — szczegóły otrzymasz w potwierdzeniu zapisu.' },
+    { question: 'Co jest wliczone w cenę?', answer: 'Nocleg, pełne wyżywienie, opieka trenerów 24h, sprzęt do wszystkich aktywności, transport na atrakcje oraz koszulka i pamiątki obozowe.', chapterT: 566, chapterLabel: 'Koszulki obozowe' },
+    { question: 'Czy trzeba umieć pływać albo jeździć na longboardzie?', answer: 'Nie — wszystkie zajęcia zaczynają się od podstaw. Instruktorzy WOPR nadzorują aktywności wodne niezależnie od poziomu umiejętności.', chapterT: 273, chapterLabel: 'Plaża, kajaki, SUP' },
+    { question: 'Jak wygląda transport na obóz?', answer: 'Organizujemy zbiórkę i transport autokarowy z Rzeszowa — szczegóły otrzymasz w potwierdzeniu zapisu.', chapterT: 0, chapterLabel: 'Zobacz zbiórkę i wyjazd' },
+    { question: 'Jak wygląda dzień na Air Campie?', answer: 'Najlepiej zobaczyć: film z Air Camp 2026 pokazuje cały obóz od zbiórki po podsumowanie w 13 minut — trening, woda, longboardy, gry terenowe i wieczory przy ognisku.', chapterT: 0, chapterLabel: 'Obejrzyj film' },
   ],
   gallery: [
     { url: '/images/letni/galeria-akro.jpg', caption: '// akrobatyka na plaży' },

@@ -11,7 +11,6 @@ const plans = [
     desc: 'Idealny start — jedna grupa w tygodniu',
     features: [
       '1 trening / tydzień',
-      'Zniżka 5% na obozy',
     ],
     accent: 'var(--border)',
     popular: false,
@@ -23,7 +22,6 @@ const plans = [
     desc: 'Najczęściej wybierany — pełen rozwój',
     features: [
       '2 treningi / tydzień',
-      'Zniżka 5% na obozy',
     ],
     accent: 'var(--primary)',
     popular: true,
@@ -35,7 +33,6 @@ const plans = [
     desc: 'Dla pełnego zaangażowania',
     features: [
       '3 treningi / tydzień',
-      'Zniżka 10% na obozy',
     ],
     accent: 'var(--cyan)',
     popular: false,

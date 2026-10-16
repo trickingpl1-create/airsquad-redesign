@@ -82,6 +82,8 @@ interface StructuredDataProps {
     | 'SportsOrganization'
     | 'WebSite'
     | 'ContactPage'
+    // Film premierowy na /letni/ — z rozdziałami jako Clip (Google „kluczowe momenty").
+    | 'VideoObject'
   data: Record<string, any>
 }
 
