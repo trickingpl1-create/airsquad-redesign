@@ -6,6 +6,7 @@ import { BackgroundVideo } from '@/components/background-video'
 import { YouTubeFacade } from '@/components/youtube-facade'
 import { generateSEOMetadata } from '@/lib/seo/metadata'
 import { CLUB_CONTACT } from '@/lib/content/cities'
+import { LETNI_EVENT } from '@/lib/content/letni'
 
 // Dedykowana, stylizowana podstrona AkroNocek (slug /airnocka) — zastępuje
 // generyczny EventView, bo klient chciał hero z filmem w tle i layout spójny
@@ -14,6 +15,8 @@ import { CLUB_CONTACT } from '@/lib/content/cities'
 // ścieżki wywaliłoby build eksportu statycznego. Wpis w sitemapie dodany ręcznie
 // (app/sitemap.ts). Strona evergreen: bez stałej daty, kieruje do trenera.
 const YOUTUBE_ID = 'HDsJ4MABaCk'
+// Film premierowy z Air Campu 2026 — jedno źródło z landingiem /letni.
+const PREMIERE_YOUTUBE_ID = LETNI_EVENT.premiere?.youtubeId ?? 'sua-i7vdkZs'
 
 export const metadata: Metadata = generateSEOMetadata({
   title: 'AkroNocki — klubowa noc na sali treningowej',
@@ -259,10 +262,7 @@ export default function AirNockaPage() {
         </section>
 
         {/* PREMIERA FILMU Z AIR CAMPU — zapowiedź z „ekranem kina" (Wariant B).
-            MAKIETA: link YT jeszcze nie nadszedł. Po otrzymaniu linku podmień
-            wnętrze prawego kontenera (krążek „play" + „Wkrótce") na:
-            <YouTubeFacade youtubeId="XXXX" title="Film z Air Campu — AkroNocki"
-              ccLang="pl" /> */}
+            Film = ten sam co na /letni (LETNI_EVENT.premiere.youtubeId). */}
         <section className="relative px-6 pb-4 md:px-10 md:pb-6">
           <div className="mx-auto max-w-6xl">
             <div className="flex flex-col gap-8 overflow-hidden rounded-3xl border border-amber/30 bg-gradient-to-br from-amber/15 to-amber/5 p-6 md:flex-row md:items-center md:gap-10 md:p-10">
@@ -290,14 +290,11 @@ export default function AirNockaPage() {
               </div>
 
               <div className="aspect-video w-full overflow-hidden rounded-2xl border border-amber/30 bg-black/60 md:w-[320px] md:shrink-0 lg:w-[380px]">
-                <div className="flex h-full flex-col items-center justify-center gap-3">
-                  <span className="grid h-14 w-14 place-items-center rounded-full border border-amber/40 bg-amber/10 text-xl text-amber backdrop-blur-sm">
-                    <span className="ml-1">▶</span>
-                  </span>
-                  <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/60">
-                    Wkrótce
-                  </span>
-                </div>
+                <YouTubeFacade
+                  youtubeId={PREMIERE_YOUTUBE_ID}
+                  title="Air Camp 2026 — film z obozu"
+                  ccLang="pl"
+                />
               </div>
             </div>
           </div>
