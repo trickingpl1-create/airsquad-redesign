@@ -43,12 +43,12 @@ export const LETNI_EVENT: Event = {
   // chapterT = sekunda rozdziału filmu premierowego (premiere.chapters) dla
   // przycisku „Zobacz w filmie" na karcie; chapterT2 = drugi rozdział (chip ≥ md).
   activityCards: [
-    { label: 'Akrobatyka i Tricking', desc: 'Salta, przerzuty i efektowne tricki — od podstaw do zaawansowania.', accent: 'var(--primary)', img: '/images/bg-akrobatyka.webp', chapterT: 82, chapterT2: 428 },
-    { label: 'Longboardy', desc: 'Pierwsza jazda albo dopracowanie triku — deski do wypożyczenia.', accent: 'var(--blue-deep)', img: '/images/bg-longboard.webp', chapterT: 329 },
+    { label: 'Akrobatyka i Tricking', desc: 'Salta, przerzuty i efektowne tricki — od podstaw do zaawansowania.', accent: 'var(--primary)', img: '/images/letni/akro-airmeeting.webp', chapterT: 82, chapterT2: 428 },
+    { label: 'Longboardy', desc: 'Pierwsza jazda albo dopracowanie triku — deski do wypożyczenia.', accent: 'var(--blue-deep)', img: '/images/old-site/longboard.jpg', chapterT: 329 },
     { label: 'SUP / Kajaki', desc: 'Wolność na wodzie pod okiem instruktorów WOPR.', accent: 'var(--accent)', img: '/images/old-site/aircamp-wodny.webp', chapterT: 273 },
-    { label: 'Taniec i Showdance', desc: 'Nowoczesne choreografie w stylu commercial.', accent: 'var(--pink)', img: '/images/bg-showdance.webp', chapterT: 398 },
+    { label: 'Taniec i Showdance', desc: 'Nowoczesne choreografie w stylu commercial.', accent: 'var(--pink)', img: '/images/letni/taniec-airmeeting.webp', chapterT: 398 },
     { label: 'Paintball', desc: 'Adrenalina gwarantowana — sprzęt i amunicja zapewnione.', accent: 'var(--amber)', img: '/images/letni/galeria-paintball.jpg', chapterT: 169 },
-    { label: 'Terenówki', desc: 'Off-road po bagiennym terenie — ekscytująco i bezpiecznie.', accent: 'var(--violet-soft)', img: '/images/bg-aircamp.webp', chapterT: 515 },
+    { label: 'Terenówki', desc: 'Off-road po bagiennym terenie — ekscytująco i bezpiecznie.', accent: 'var(--violet-soft)', img: '/images/old-site/dorosli-ekipa.jpg', chapterT: 515 },
     { label: 'Gry terenowe', desc: 'Marsz na orientację, biegi przeszkodowe, integracja.', accent: 'var(--amber)', img: '/images/old-site/mlodziez-oboz.webp', chapterT: 654, chapterT2: 608 },
     { label: 'Plaża i ogniska', desc: 'Skimboard za dnia, karaoke i ognisko wieczorem.', accent: 'var(--blue-deep)', img: '/images/letni/hero.webp', chapterT: 141, chapterT2: 273 },
   ],

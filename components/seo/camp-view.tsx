@@ -6,7 +6,6 @@ import { SITE_URL } from '@/lib/seo/site'
 import { Header } from '@/components/layout/header'
 import { Footer } from '@/components/layout/footer'
 import { SectionHeader } from '@/components/home/section-header'
-import { CityAipaxCalendar } from '@/components/seo/city-aipax-calendar'
 import { CityVideo } from '@/components/seo/city-video'
 import { ExpandableGallery } from '@/components/seo/expandable-gallery'
 import { CLUB_CONTACT } from '@/lib/content/cities'
@@ -557,8 +556,21 @@ export function CampView({ data: camp, currentPath, parents = [] }: CampViewProp
               Zapisz dziecko <span className="gradient-text">na Air Camp.</span>
             </h2>
           </div>
-          <div className="mx-auto mt-8 max-w-2xl overflow-hidden rounded-3xl border-2 border-dashed border-amber/50 bg-amber/5">
-            <CityAipaxCalendar formId={camp.aipaxFormId} cityName="Air Camp 2027" />
+          {/* Formularz zapisów 2027 jeszcze niegotowy — zamiast widgetu AIPAX
+              (pokazywał stary formularz edycji 2026) komunikat „wkrótce".
+              Gdy formularz będzie gotowy: przywrócić
+              <CityAipaxCalendar formId={camp.aipaxFormId} cityName="Air Camp 2027" /> */}
+          <div className="mx-auto mt-8 flex max-w-2xl flex-col items-center gap-3 rounded-3xl border-2 border-dashed border-amber/50 bg-amber/5 px-6 py-14 text-center">
+            <span className="relative flex h-3 w-3">
+              <span className="absolute inline-flex h-full w-full animate-pulse-ping rounded-full bg-amber opacity-75" />
+              <span className="relative inline-flex h-3 w-3 rounded-full bg-amber" />
+            </span>
+            <p className="display-bold m-0 text-3xl text-white md:text-4xl" style={{ fontWeight: 400 }}>
+              W tym miejscu już wkrótce będzie formularz.
+            </p>
+            <p className="m-0 font-mono text-xs font-bold uppercase tracking-[0.16em] text-amber">
+              Promocja do 31.10.2026
+            </p>
           </div>
           <p className="mx-auto mt-4 max-w-2xl text-center font-mono text-[11px] leading-relaxed text-muted-foreground">
             Pytania: {CLUB_CONTACT.phone} · {CLUB_CONTACT.email}
