@@ -49,6 +49,27 @@ function AipaxCalendarWidget({
   view: AipaxWidgetView
 }) {
   const hostRef = useRef<HTMLDivElement>(null)
+  // Po komunikacie AIPAX_ENROLMENT_LAUNCHER_RESIZE (karta zna już swoją wysokość,
+  // ~190px) zdejmujemy rezerwę 320px — inaczej pod kartą zostaje ~130px pustego pasa.
+  const [sized, setSized] = useState(false)
+
+  useEffect(() => {
+    if (view !== 'launcher') return
+    const onMessage = (e: MessageEvent) => {
+      if (!String(e.origin).endsWith('aipax.pro')) return
+      // Kilka launcherów na jednej stronie (np. /jaslo/) — reagujemy tylko na własny iframe.
+      const own = hostRef.current?.querySelector('iframe')?.contentWindow
+      if (!own || e.source !== own) return
+      try {
+        const data = typeof e.data === 'string' ? JSON.parse(e.data) : e.data
+        if (data?.type === 'AIPAX_ENROLMENT_LAUNCHER_RESIZE') setSized(true)
+      } catch {
+        /* nie-JSON — nie nasz komunikat */
+      }
+    }
+    window.addEventListener('message', onMessage)
+    return () => window.removeEventListener('message', onMessage)
+  }, [view])
 
   useEffect(() => {
     const host = hostRef.current
@@ -110,7 +131,11 @@ function AipaxCalendarWidget({
       // min-height rezerwuje miejsce na czas ładowania iframe'a, więc musi być
       // dopasowany do wybranego widoku: dla launchera dawne 680px generowałoby
       // ~460px pustki, czyli dokładnie to, co usuwamy.
-      className={view === 'calendar' ? 'min-h-[680px] w-full' : `${LAUNCHER_MIN_HEIGHT} w-full`}
+      className={
+        view === 'calendar'
+          ? 'min-h-[680px] w-full'
+          : `${sized ? '' : LAUNCHER_MIN_HEIGHT} w-full`
+      }
     />
   )
 }

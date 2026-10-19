@@ -136,7 +136,8 @@ export const LETNI_EVENT: Event = {
   ],
   includes: null,
   form_url: null,
-  aipaxFormId: '71f55506-fe65-46b1-a777-2ce1660b0c32',
+  // Formularz zapisów Air Camp 2027 (AIPAX, tryb launcher) — od 2026-10-19.
+  aipaxFormId: '7a2bc6fc-3c8f-43b1-a472-53de24925acc',
   faq: [
     { question: 'Od jakiego wieku dziecko może jechać na Air Camp?', answer: 'Obóz jest dla dzieci i młodzieży od 8 do 16 lat. Grupy dobierane są wg wieku i poziomu sprawności.' },
     { question: 'Co jest wliczone w cenę?', answer: 'Nocleg, pełne wyżywienie, opieka trenerów 24h, sprzęt do wszystkich aktywności, transport na atrakcje oraz koszulka i pamiątki obozowe.', chapterT: 566, chapterLabel: 'Koszulki obozowe' },
