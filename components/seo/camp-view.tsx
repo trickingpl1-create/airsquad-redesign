@@ -253,10 +253,22 @@ export function CampView({ data: camp, currentPath, parents = [] }: CampViewProp
                       .map((p, i) => (
                         <span key={p.badge}>
                           {i > 0 && ' / '}
-                          <strong>{p.promoPrice} zł</strong> ({p.badge.toLowerCase()}, zamiast {p.price} zł)
+                          <strong className="whitespace-nowrap">{p.promoPrice} zł</strong> ({p.badge.toLowerCase()}, zamiast{' '}
+                          <span className="whitespace-nowrap">{p.price} zł</span>)
                         </span>
                       ))}
-                    .
+                    {promo.code ? (
+                      <>
+                        {' '}
+                        z kodem{' '}
+                        <strong className="whitespace-nowrap rounded-md bg-amber-950/15 px-1.5 py-0.5 font-mono tracking-[0.08em]">
+                          {promo.code}
+                        </strong>
+                        .
+                      </>
+                    ) : (
+                      '.'
+                    )}
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-2.5">
@@ -486,6 +498,14 @@ export function CampView({ data: camp, currentPath, parents = [] }: CampViewProp
                             <div className="mt-1 font-mono text-sm text-muted-foreground line-through">
                               {tier.price} PLN
                             </div>
+                            {promo.code && (
+                              <div className="mt-2 font-mono text-xs text-white/80">
+                                z kodem:{' '}
+                                <strong className="whitespace-nowrap rounded-md border border-amber/60 bg-amber/15 px-2 py-0.5 tracking-[0.1em] text-amber">
+                                  {promo.code}
+                                </strong>
+                              </div>
+                            )}
                           </PromoGate>
                         )
                       })()}
@@ -563,8 +583,34 @@ export function CampView({ data: camp, currentPath, parents = [] }: CampViewProp
               AIPAX nie raportuje wysokości treści (FORM_RESIZE = wysokość ramki),
               stąd stała wysokość; dłuższe kroki przewijają się wewnątrz ramki.
               Krzyżyk w nagłówku formularza (zamknij modal) nic tu nie robi. */}
+          {/* Kod promocji premierowej tuż nad formularzem — rodzic wpisuje go w AIPAX. */}
+          {promo?.code && pricingTiers.some((p) => p.promoPrice) && (
+            <PromoGate until={promo.until}>
+              <div className="mx-auto mt-8 flex max-w-5xl flex-wrap items-center justify-center gap-x-4 gap-y-2 rounded-2xl border border-amber/45 bg-gradient-to-r from-amber/15 to-blue-deep/15 px-5 py-4 text-center">
+                <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-amber">
+                  Promocja premierowa do 31.10
+                </span>
+                <span className="text-[14.5px] text-white/85">
+                  Wpisz w formularzu kod{' '}
+                  <strong className="whitespace-nowrap rounded-md border border-amber/60 bg-amber/15 px-2 py-0.5 font-mono tracking-[0.1em] text-amber">
+                    {promo.code}
+                  </strong>{' '}
+                  —{' '}
+                  {pricingTiers
+                    .filter((p) => p.promoPrice)
+                    .map((p, i) => (
+                      <span key={p.badge}>
+                        {i > 0 && ' / '}
+                        <strong className="whitespace-nowrap text-white">{p.promoPrice} zł</strong>{' '}
+                        <span className="whitespace-nowrap text-white/60">({p.badge.toLowerCase()})</span>
+                      </span>
+                    ))}
+                </span>
+              </div>
+            </PromoGate>
+          )}
           {camp.aipaxFormId && (
-            <div className="mx-auto mt-8 max-w-5xl overflow-hidden rounded-3xl border-2 border-dashed border-amber/50 bg-white">
+            <div className="mx-auto mt-4 max-w-5xl overflow-hidden rounded-3xl border-2 border-dashed border-amber/50 bg-white">
               <iframe
                 src={`https://aipax.pro/pl/external/enrolment-form-v2/${camp.aipaxFormId}?embedMode=modal`}
                 title="Formularz zapisów — Air Camp 2027"

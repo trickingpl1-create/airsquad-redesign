@@ -320,7 +320,7 @@ export interface Event {
   }
   /** Promocja czasowa — ceny z pricing[].promoPrice obowiązują do `until`
    *  (ISO, włącznie). Po tej dacie przeglądarka chowa promocję; rebuild usuwa ją z HTML. */
-  promo?: { until: string; label: string }
+  promo?: { until: string; label: string; /** Kod rabatowy do wpisania w formularzu AIPAX. */ code?: string }
   faq?: { question: string; answer: string; chapterT?: number; chapterLabel?: string }[]
   aipaxFormId?: string
   is_active: boolean

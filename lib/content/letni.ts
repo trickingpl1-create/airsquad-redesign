@@ -106,7 +106,7 @@ export const LETNI_EVENT: Event = {
     testimonialsT: 712,
   },
   // Cena premierowa: dwa tygodnie od premiery filmu (17.10), do końca października.
-  promo: { until: '2026-10-31', label: 'Cena premierowa do 31.10' },
+  promo: { until: '2026-10-31', label: 'Cena premierowa do 31.10', code: 'CAMP27' },
   program: [],
   pricing: [
     {
