@@ -172,17 +172,19 @@ export const FALLBACK_CITY_PAGES: Record<string, CityPage> = {
     // Dębica trenuje w salach szkolnych (SP nr 4 i nr 10), więc plan Basic (1×/tydz.)
     // doprecyzowujemy „tylko w szkołach" — tylko tutaj, inne miasta bez zmian.
     pricing_feature_overrides: { '1 trening / tydzień': '1 trening / tydzień tylko w szkołach' },
-    // Grafik 1:1 z kalendarzy AIPAX Dębica (sezon 2026/27): nabór + kontynuacja.
+    // Grafik 1:1 z formularzy AIPAX Dębica (stan 2026-10-20): nabór (aipax_form_id)
+    // + kontynuacja (aipax_form_id_continuation).
     groups_info: [
       { name: 'AcroDębica NABÓR (Air Space)', days: 'wt · czw', hours: '16:00–17:00', level: 'nowe dzieci', enrolling: true },
-      { name: 'AcroDębica NABÓR (SP4)', days: 'pn / śr', hours: '16:00–17:00', level: 'nowe dzieci · 1x w tyg. do wyboru', enrolling: true },
+      { name: 'AcroDębica NABÓR (SP4)', days: 'pn', hours: '16:00–17:00', level: 'nowe dzieci', enrolling: true },
+      { name: 'AcroDębica NABÓR 3 (SP4)', days: 'pn', hours: '17:00–18:00', level: 'nowe dzieci', enrolling: true },
       { name: 'AcroDębica NABÓR 2 (SP10)', days: 'pt', hours: '16:00–17:00', level: 'nowe dzieci', enrolling: true },
       { name: 'AcroDębica 1', days: 'wt · czw', hours: '17:00–18:00', level: 'kontynuacja · podstawa' },
       { name: 'AcroDębica 1.1 (SP10)', days: 'pt', hours: '17:00–18:00', level: 'kontynuacja · podstawa 1x w tyg.' },
       { name: 'AcroDębica 1.2', days: 'wt · czw', hours: '18:00–19:00', level: 'kontynuacja · średniozaawansowana' },
       { name: 'AcroDębica 2', days: 'pn · śr · pt', hours: '17:00–18:00', level: 'kontynuacja · 2 lub 3 treningi w tyg.' },
       { name: 'AcroDębica 3', days: 'pn · śr · pt', hours: '18:00–19:00', level: 'kontynuacja · zaawansowani' },
-      { name: 'Szarfy / Dorośli', days: 'śr · pt', hours: '19:00–20:00', age: 'dorośli', level: 'karnet miesięczny' },
+      { name: 'Akro Dorośli', days: 'pt', hours: '19:00–20:00', age: 'dorośli', level: 'zapisy otwarte · termin startu wkrótce' },
     ],
     faq: [
       {
@@ -202,7 +204,7 @@ export const FALLBACK_CITY_PAGES: Record<string, CityPage> = {
         answer: 'Płatność do 10. dnia miesiąca z góry (po terminie doliczane jest 30 zł), przelewem na konto Stowarzyszenia Air Squad.',
       },
     ],
-    aipax_form_id: 'b5fed283-fe1d-422f-b9aa-ab5a02c89176',
+    aipax_form_id: 'd6e6c70e-8b26-406e-8f0c-aa8e60d336d8',
     aipax_form_id_continuation: '0d83a047-6a6c-4114-b825-8d3da95a2ffc',
     is_published: true,
     created_at: '',
