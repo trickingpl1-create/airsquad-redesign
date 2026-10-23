@@ -54,19 +54,20 @@ export const FALLBACK_CITY_PAGES: Record<string, CityPage> = {
     main_content:
       '<h2>Akrobatyka dla dzieci w Rzeszowie</h2><p>Nabór prowadzimy od 7. roku życia. Dzieci zaczynają od przewrotów, mostków i równowagi, a przez rundak i przerzuty dochodzą do flik-flaka i salt. Grupy dobieramy według poziomu, nie rocznika, więc nikt nie zostaje w tyle ani się nie nudzi.</p><p>Zajęcia w Tyczynie są zawieszone — zapraszamy do sali AIR SPACE w Rzeszowie.</p><p><strong>Tricking</strong> to połączenie akrobatyki z elementami sztuk walki (np. kopnięcia) oraz elementami breakdance&rsquo;u — widowiskowa forma ruchu dla młodzieży i dorosłych.</p><p><strong>Tumbling</strong>, czyli skoki na ścieżce, to nauka przewrotów, przerzutów i salt — od podstaw po zaawansowane akrobacje.</p>',
     schedule_content: null,
-    // Grafik 1:1 z kalendarzy AIPAX Rzeszów (sezon 2026/27): formularz naborowy
+    // Grafik 1:1 z kalendarzy AIPAX Rzeszów (stan 2026-10-23): formularz naborowy
     // (aipax_form_id) + formularz kontynuacji (aipax_form_id_continuation).
     // Warianty dni tej samej grupy (2x/3x w tyg.) zwinięte do jednej karty —
     // dokładny wybór wariantu robi się w kalendarzu AIPAX w sekcji #zapisy.
     groups_info: [
       { name: 'AcroRzeszów NABÓR 7+', days: 'wt · czw', hours: '16:00–17:00', age: 'od 7 lat', level: 'nowe dzieci', enrolling: true },
       { name: 'AcroRzeszów NABÓR 9+', days: 'pn / śr / pt', hours: '16:00–17:00', age: 'od 9 lat', level: 'nowe dzieci · 2 lub 3 treningi w tyg.', enrolling: true },
+      { name: 'AcroRzeszów NABÓR podstawa', days: 'pn / śr / pt', hours: '17:00–18:00', level: 'nowe dzieci · podstawa · 2 lub 3 treningi w tyg.', enrolling: true },
       { name: 'Tricking NABÓR Rzeszów 9+', days: 'wt · czw', hours: '18:00–19:00', age: 'od 9 lat', level: 'tricking · nowe osoby', enrolling: true },
       { name: 'Acro Kids Rzeszów', days: 'wt · czw', hours: '17:00–18:00', level: 'kontynuacja zajęć' },
       { name: 'Acro Junior Rzeszów', days: 'pn / śr / pt', hours: '18:00–19:00', level: 'kontynuacja · 2 lub 3 treningi w tyg.' },
       { name: 'Acro Junior PRO Rzeszów', days: 'pn · śr · pt', hours: '19:00–20:15', level: 'kontynuacja · grupa zaawansowana' },
       { name: 'Tricking PRO Rzeszów', days: 'wt · czw', hours: '18:00–19:00', level: 'kontynuacja · zaawansowani' },
-      { name: 'Akrobatyka Dorośli', days: 'pn · śr', hours: '20:00–21:15', age: 'dorośli', level: 'karnet miesięczny' },
+      { name: 'Akrobatyka Dorośli', days: 'pn · śr', hours: '20:15–21:30', age: 'dorośli', level: 'karnet miesięczny' },
     ],
     faq: [
       {
@@ -175,10 +176,10 @@ export const FALLBACK_CITY_PAGES: Record<string, CityPage> = {
     // Grafik 1:1 z formularzy AIPAX Dębica (stan 2026-10-20): nabór (aipax_form_id)
     // + kontynuacja (aipax_form_id_continuation).
     groups_info: [
-      { name: 'AcroDębica NABÓR (Air Space)', days: 'wt · czw', hours: '16:00–17:00', level: 'nowe dzieci', enrolling: true },
-      { name: 'AcroDębica NABÓR (SP4)', days: 'pn', hours: '16:00–17:00', level: 'nowe dzieci', enrolling: true },
-      { name: 'AcroDębica NABÓR 3 (SP4)', days: 'pn', hours: '17:00–18:00', level: 'nowe dzieci', enrolling: true },
-      { name: 'AcroDębica NABÓR 2 (SP10)', days: 'pt', hours: '16:00–17:00', level: 'nowe dzieci', enrolling: true },
+      { name: 'AcroDębica NABÓR (Air Space)', days: 'wt · czw', hours: '16:00–17:00', level: 'nowe dzieci', enrolling: true, waitlist: true },
+      { name: 'AcroDębica NABÓR (SP4)', days: 'pn', hours: '16:00–17:00', level: 'nowe dzieci', enrolling: true, waitlist: true },
+      { name: 'AcroDębica NABÓR 3 (SP4)', days: 'pn', hours: '17:00–18:00', level: 'nowe dzieci', enrolling: true, waitlist: true },
+      { name: 'AcroDębica NABÓR 2 (SP10)', days: 'pt', hours: '16:00–17:00', level: 'nowe dzieci', enrolling: true, waitlist: true },
       { name: 'AcroDębica 1', days: 'wt · czw', hours: '17:00–18:00', level: 'kontynuacja · podstawa' },
       { name: 'AcroDębica 1.1 (SP10)', days: 'pt', hours: '17:00–18:00', level: 'kontynuacja · podstawa 1x w tyg.' },
       { name: 'AcroDębica 1.2', days: 'wt · czw', hours: '18:00–19:00', level: 'kontynuacja · średniozaawansowana' },
@@ -263,13 +264,14 @@ export const FALLBACK_CITY_PAGES: Record<string, CityPage> = {
     main_content:
       '<p>Regularne treningi akrobatyki poprawiają sylwetkę i pomagają eliminować wady postawy. Dzieci rozwijają zdolności motoryczne, równowagę i orientację w przestrzeni, a praca w grupie uczy koncentracji, zaangażowania i dyscypliny.</p>',
     schedule_content: null,
-    // Grafik 1:1 z kalendarzy AIPAX Jasło (sezon 2026/27): nabór + kontynuacja.
+    // Grafik 1:1 z kalendarzy AIPAX Jasło (stan 2026-10-23): nabór + kontynuacja.
     groups_info: [
       { name: 'AcroJasło NABÓR (nowe dzieci)', days: 'śr', hours: '16:45–17:45', level: 'nowe dzieci', enrolling: true },
       { name: 'AcroJasło NABÓR 2', days: 'pt', hours: '16:45–17:45', level: 'nowe dzieci', enrolling: true },
+      { name: 'AcroJasło NABÓR 3', days: 'pt', hours: '17:45–18:45', level: 'nowe dzieci', enrolling: true },
       { name: 'AcroJasło 1', days: 'pn', hours: '16:00–17:00', level: 'kontynuacja · podstawa' },
       { name: 'AcroJasło 2', days: 'śr · pt', hours: '15:45–16:45', level: 'kontynuacja' },
-      { name: 'AcroJasło 3', days: 'pn · śr · pt', hours: '16:00–17:15', level: 'kontynuacja · zaawansowani (pn do 17:00)' },
+      { name: 'AcroJasło 3', days: 'pn · śr · pt', hours: '16:00–17:15', level: 'kontynuacja · zaawansowani (pn 15:45–16:45)' },
     ],
     faq: [
       {
@@ -300,8 +302,8 @@ export const FALLBACK_CITY_PAGES: Record<string, CityPage> = {
     hero_image_url: '/images/miasta/jaslo-hero.webp',
     // Rolka z zajęć w Jaśle (YouTube Short, pion 9:16) — grana jako tło hero
     hero_youtube_id: 'cVqSuMi2WEc',
-    // Zapisy jako pełny formularz AIPAX (bez ?mode=calendar) — decyzja 2026-08-13
-    aipax_embed_view: 'form',
+    // Zapisy jako kalendarz AIPAX (desktop; na mobile launcher) — decyzja 2026-10-23
+    aipax_embed_view: 'calendar',
     hall: {
       name: 'Podkarpackie Centrum Sportów Walki',
       address: 'Podkarpackie Centrum Sportów Walki',
@@ -345,8 +347,8 @@ export const FALLBACK_CITY_PAGES: Record<string, CityPage> = {
       '<p>Sekcja w Bieczu prowadzi pełną ścieżkę rozwoju: od pierwszych przewrotów w grupach naborowych, przez grupę podstawową i średniozaawansowaną, aż po treningi zawodnicze w poniedziałki i środy.</p>',
     schedule_content: null,
     groups_info: [
-      { name: 'Acro Biecz NABÓR (nowe dzieci)', days: 'pn', hours: '17:20–18:20', age: 'od 7 lat', level: 'grupa początkująca', enrolling: true },
-      { name: 'Acro Biecz NABÓR 2 (nowe dzieci)', days: 'śr', hours: '17:20–18:20', age: 'od 7 lat', level: 'grupa początkująca', enrolling: true },
+      { name: 'Acro Biecz NABÓR (nowe dzieci)', days: 'pn', hours: '17:20–18:20', age: 'od 7 lat', level: 'grupa początkująca', enrolling: true, waitlist: true },
+      { name: 'Acro Biecz NABÓR 2 (nowe dzieci)', days: 'śr', hours: '17:20–18:20', age: 'od 7 lat', level: 'grupa początkująca', enrolling: true, waitlist: true },
       { name: 'Acro Biecz 1', days: 'pn', hours: '18:20–19:20', age: 'od 7 lat', level: 'grupa podstawowa (kontynuacja)' },
       { name: 'Acro Biecz 1.1', days: 'śr', hours: '18:20–19:20', age: 'od 7 lat', level: 'grupa podstawowa (kontynuacja)' },
       { name: 'Acro Biecz 2', days: 'pn · śr', hours: '18:20–19:20', level: 'średniozaawansowana (kontynuacja)' },
@@ -496,15 +498,16 @@ export const FALLBACK_CITY_PAGES: Record<string, CityPage> = {
       '<p>Trening akrobatyki w Pilźnie to poprawa postawy, rozwój motoryki i orientacji przestrzennej, a przy tym nauka pracy zespołowej, koncentracji i dyscypliny — od 7. roku życia po grupy zaawansowane.</p>',
     schedule_content: null,
     groups_info: [
-      { name: 'ACRO Pilzno NABÓR', days: 'wt', hours: '18:00–19:00', age: 'od 7 lat', level: 'grupa naborowa', enrolling: true },
-      { name: 'ACRO Pilzno 1', days: 'wt', hours: '18:00–19:00', age: 'od 7 lat', level: 'poziom podstawowy' },
-      { name: 'ACRO Pilzno 2', days: 'wt', hours: '19:00–20:00', age: 'od 10 lat', level: 'średnio zaawansowana' },
-      { name: 'ACRO Pilzno 3', days: 'wt', hours: '19:00–20:00', age: 'od 10 lat', level: 'grupa zaawansowana' },
+      // Grafik 1:1 z kalendarza AIPAX Pilzno/Strzegocice (stan 2026-10-23).
+      { name: 'ACRO Pilzno NABÓR', days: 'wt', hours: '16:30–17:30', age: 'od 7 lat', level: 'grupa naborowa', enrolling: true },
+      { name: 'ACRO Pilzno 1', days: 'wt', hours: '16:30–17:30', age: 'od 7 lat', level: 'kontynuacja · poziom podstawowy' },
+      { name: 'ACRO Pilzno 1.2', days: 'wt', hours: '17:30–18:30', level: 'kontynuacja · średniozaawansowani' },
+      { name: 'ACRO Pilzno 2', days: 'wt', hours: '17:30–18:30', age: 'od 10 lat', level: 'kontynuacja · zaawansowani' },
     ],
     faq: [
       {
         question: 'Kiedy odbywają się treningi w Pilźnie?',
-        answer: 'We wtorki: grupy młodsze 18:00–19:00, grupy starsze 19:00–20:00 — w Szkole Podstawowej w Strzegocicach.',
+        answer: 'We wtorki: nabór i grupa podstawowa 16:30–17:30, grupy średniozaawansowana i zaawansowana 17:30–18:30 — w Szkole Podstawowej w Strzegocicach.',
       },
       {
         question: 'Od ilu lat można zapisać dziecko?',
@@ -529,6 +532,9 @@ export const FALLBACK_CITY_PAGES: Record<string, CityPage> = {
     city_name: 'Pilzno',
     city_locative: 'w Pilźnie',
     hero_image_url: '/images/miasta/pilzno-hero.webp',
+    // Pilzno bez planu Premium; najczęściej wybierany jest Basic (decyzja 2026-10-23).
+    pricing_hide_plans: ['Premium'],
+    pricing_popular_plan: 'Basic',
     hall: {
       name: 'Szkoła Podstawowa w Strzegocicach',
       address: 'Strzegocice 54',

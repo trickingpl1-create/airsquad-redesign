@@ -42,7 +42,6 @@ const plans = [
 const dropIn: ReadonlyArray<readonly [string, string, string]> = [
   ['Pojedynczy trening', '40 zł', '60 min zajęć'],
   ['Trening w małej grupie', '300 zł', '60 min · 2–3 osoby'],
-  ['Pakiet 4 treningi', '270 zł', 'bez umowy'],
   ['Trial — pierwsze zajęcia', '40 zł', 'jednorazowo'],
 ]
 
@@ -54,14 +53,25 @@ interface PricingSectionProps {
   /** Per-miasto podmiana treści cech planów: mapa „oryginalna cecha" → „nowa treść".
    *  Np. Dębica: { '1 trening / tydzień': '1 trening / tydzień tylko w szkołach' }. */
   featureOverrides?: Record<string, string>
+  /** Per-miasto plan z badge „Najpopularniejszy" (dopasowanie po `name`, np. 'Basic') — domyślnie Standard */
+  popularPlan?: string
 }
 
 export function PricingSection({
   hidePlans = [],
   hideDropIns = [],
   featureOverrides = {},
+  popularPlan,
 }: PricingSectionProps = {}) {
-  const visiblePlans = plans.filter((p) => !hidePlans.includes(p.name))
+  const visiblePlans = plans
+    .filter((p) => !hidePlans.includes(p.name))
+    .map((p) => {
+      if (!popularPlan) return p
+      const popular = p.name === popularPlan
+      // Opis Standardu („Najczęściej wybierany…") kłóciłby się z badge na innym planie.
+      const desc = !popular && p.name === 'Standard' ? 'Pełen rozwój — dwa treningi w tygodniu' : p.desc
+      return { ...p, popular, desc }
+    })
   const visibleDropIns = dropIn.filter(([name]) => !hideDropIns.includes(name))
   return (
     <section

@@ -41,6 +41,8 @@ interface CityGroup {
   age?: string
   level?: string
   enrolling?: boolean
+  /** Nabór bez wolnych miejsc — zapis trafia na listę rezerwową (szary badge) */
+  waitlist?: boolean
 }
 
 // Akceptuje nowy kształt fallbacków ({name, days, hours, age, level, enrolling})
@@ -56,6 +58,7 @@ function normalizeGroups(raw: Record<string, unknown>[] = []): CityGroup[] {
       age: g.age ? String(g.age) : undefined,
       level: g.level ? String(g.level) : undefined,
       enrolling: Boolean(g.enrolling),
+      waitlist: Boolean(g.waitlist),
     }))
     .filter((g) => g.name)
 }
@@ -407,12 +410,16 @@ export function CityPageView({ data: city, currentPath, parents = [] }: CityView
                         : undefined
                     }
                     className={`group rounded-3xl border p-6 transition-transform hover:-translate-y-1 ${
-                      group.enrolling
+                      group.enrolling && !group.waitlist
                         ? 'border-emerald/45 bg-emerald/5'
                         : 'border-border bg-card'
                     }`}
                   >
-                    {group.enrolling ? (
+                    {group.enrolling && group.waitlist ? (
+                      <span className="rounded-full bg-muted px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-muted-foreground">
+                        Zapisy na listy rezerwowe
+                      </span>
+                    ) : group.enrolling ? (
                       <span className="rounded-full bg-emerald px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-emerald-950">
                         Nabór — wolne miejsca
                       </span>
@@ -634,6 +641,7 @@ export function CityPageView({ data: city, currentPath, parents = [] }: CityView
           hidePlans={city.pricing_hide_plans}
           hideDropIns={city.pricing_hide_drop_ins}
           featureOverrides={city.pricing_feature_overrides}
+          popularPlan={city.pricing_popular_plan}
         />
 
         {/* Zajawki + zapisy */}

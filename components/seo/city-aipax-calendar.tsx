@@ -185,7 +185,7 @@ function ResponsiveAipaxWidget({
     )
   }
 
-  // Na mobile zawsze launcher. Wariant 'form' (jedyne miasto: Jasło — lib/content/cities.ts)
+  // Na mobile zawsze launcher. Wariant 'form' (obecnie żadne miasto go nie używa — Jasło przeszło na kalendarz 2026-10-23)
   // idzie w launcher również na
   // desktopie i NIE jest to zmiana zachowania: skrypt AIPAX i tak mapuje 'form' na
   // mode=launcher, więc ten wariant od początku renderował kartę z przyciskiem,

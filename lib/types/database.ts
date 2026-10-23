@@ -221,6 +221,8 @@ export interface CityPage {
   /** Per-miasto podmiana treści cech planów w #cennik: mapa „oryginalna cecha" → „nowa treść"
    *  (np. Dębica: { '1 trening / tydzień': '1 trening / tydzień tylko w szkołach' }) */
   pricing_feature_overrides?: Record<string, string>
+  /** Plan z badge „Najpopularniejszy" w #cennik dla tego miasta (np. 'Basic'); domyślnie Standard */
+  pricing_popular_plan?: string
   /** Gdy true, przyciski planów w #cennik prowadzą do formularza AIPAX tego miasta (aipax_form_id)
    *  zamiast /kontakt, a etykieta traci nazwę planu */
   pricing_enrol_via_aipax?: boolean
