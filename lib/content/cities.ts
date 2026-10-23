@@ -425,13 +425,13 @@ export const FALLBACK_CITY_PAGES: Record<string, CityPage> = {
     main_content:
       '<p>Zapisy online obowiązują wszystkich uczestników — zarówno nowe dzieci, jak i kontynuujących. O ostatecznej kwalifikacji do grupy decyduje trener prowadzący sekcję.</p>',
     schedule_content: null,
-    // Grafik 1:1 z kalendarza AIPAX Brzostek (sezon 2026/27) — jeden wspólny
+    // Grafik 1:1 z kalendarza AIPAX Brzostek (stan 2026-10-23) — jeden wspólny
     // formularz dla naboru i kontynuacji.
     groups_info: [
       { name: 'AcroBrzostek NABÓR (nowe dzieci)', days: 'wt', hours: '15:45–16:45', level: 'nowe dzieci', enrolling: true },
       { name: 'AcroBrzostek 1', days: 'czw', hours: '16:00–17:00', level: 'kontynuacja' },
       { name: 'AcroBrzostek 2', days: 'czw', hours: '17:00–18:00', level: 'kontynuacja' },
-      { name: 'AcroBrzostek 3', days: 'wt 16:30–17:45 · czw 18:00–19:00', hours: '', level: 'kontynuacja · zaawansowani' },
+      { name: 'AcroBrzostek 3', days: 'wt 16:30–17:45 · czw 18:00–19:15', hours: '', level: 'kontynuacja · zaawansowani' },
     ],
     faq: [
       {
