@@ -6,7 +6,6 @@ import { BackgroundVideo } from '@/components/background-video'
 import { YouTubeFacade } from '@/components/youtube-facade'
 import { generateSEOMetadata } from '@/lib/seo/metadata'
 import { CLUB_CONTACT } from '@/lib/content/cities'
-import { LETNI_EVENT } from '@/lib/content/letni'
 
 // Dedykowana, stylizowana podstrona AkroNocek (slug /airnocka) — zastępuje
 // generyczny EventView, bo klient chciał hero z filmem w tle i layout spójny
@@ -15,8 +14,6 @@ import { LETNI_EVENT } from '@/lib/content/letni'
 // ścieżki wywaliłoby build eksportu statycznego. Wpis w sitemapie dodany ręcznie
 // (app/sitemap.ts). Strona evergreen: bez stałej daty, kieruje do trenera.
 const YOUTUBE_ID = 'HDsJ4MABaCk'
-// Film premierowy z Air Campu 2026 — jedno źródło z landingiem /letni.
-const PREMIERE_YOUTUBE_ID = LETNI_EVENT.premiere?.youtubeId ?? 'sua-i7vdkZs'
 
 export const metadata: Metadata = generateSEOMetadata({
   title: 'AkroNocki — klubowa noc na sali treningowej',
@@ -63,8 +60,7 @@ const TERMINY: {
   soldOut: boolean
   spots?: string
 }[] = [
-  { day: '16.10', year: '2026', weekday: 'piątek', city: 'AIRSPACE Dębica', soldOut: true },
-  { day: '17.10', year: '2026', weekday: 'sobota', city: 'AIRSPACE Rzeszów', soldOut: true },
+  { day: '21.11', year: '2026', weekday: 'sobota', city: 'AIRSPACE Rzeszów', soldOut: false, spots: 'Zapisy otwarte' },
 ]
 
 export default function AirNockaPage() {
@@ -203,7 +199,7 @@ export default function AirNockaPage() {
                             /\s/g,
                             '',
                           )}?body=${encodeURIComponent(
-                            `Zapisy AkroNocka [Imię i Nazwisko] ${t.city}, ${t.day}.${t.year}`,
+                            'Akronocka [Imię i Nazwisko dziecka]',
                           )}`}
                           className="rounded-full bg-gradient-to-r from-blue-deep to-violet-soft px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-[0.1em] text-white transition-transform hover:scale-[1.03]"
                         >
@@ -215,10 +211,29 @@ export default function AirNockaPage() {
                 </div>
               ))}
             </div>
-            <p className="mt-4 font-mono text-[11px] leading-relaxed text-muted-foreground">
-              ↳ Zapisy przez SMS do biura ({CLUB_CONTACT.phoneTrainer}) — podaj
-              imię dziecka i wybrany termin.
-            </p>
+            {/* Ważna informacja (prośba klienta 2026-11-16) — wyróżniona ramką,
+                numer jako klikalny link SMS. */}
+            <div className="mt-5 flex flex-col gap-3 rounded-3xl border border-blue-deep/40 bg-blue-deep/10 p-5 md:flex-row md:items-center md:gap-5 md:p-6">
+              <span
+                aria-hidden
+                className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-blue-deep text-xl text-white"
+              >
+                ✉
+              </span>
+              <p className="text-base leading-relaxed text-foreground md:text-lg">
+                <b className="font-semibold">Zapisy przez SMS do biura</b>{' '}
+                <a
+                  href={`sms:+48${CLUB_CONTACT.phoneTrainer.replace(/\s/g, '')}`}
+                  className="whitespace-nowrap font-mono font-bold text-blue-deep underline-offset-4 hover:underline"
+                >
+                  {CLUB_CONTACT.phoneTrainer}
+                </a>{' '}
+                — w treści wpisz:{' '}
+                <b className="whitespace-nowrap font-semibold">
+                  „Akronocka Imię i Nazwisko dziecka”
+                </b>
+              </p>
+            </div>
           </div>
         </section>
 
@@ -257,45 +272,6 @@ export default function AirNockaPage() {
                   </p>
                 </div>
               ))}
-            </div>
-          </div>
-        </section>
-
-        {/* PREMIERA FILMU Z AIR CAMPU — zapowiedź z „ekranem kina" (Wariant B).
-            Film = ten sam co na /letni (LETNI_EVENT.premiere.youtubeId). */}
-        <section className="relative px-6 pb-4 md:px-10 md:pb-6">
-          <div className="mx-auto max-w-6xl">
-            <div className="flex flex-col gap-8 overflow-hidden rounded-3xl border border-amber/30 bg-gradient-to-br from-amber/15 to-amber/5 p-6 md:flex-row md:items-center md:gap-10 md:p-10">
-              <div className="flex-1">
-                <div className="flex items-center gap-2.5">
-                  <span className="relative flex h-2.5 w-2.5">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber opacity-75" />
-                    <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-amber" />
-                  </span>
-                  <span className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-amber">
-                    Premiera filmu
-                  </span>
-                </div>
-                <h2
-                  className="display-bold mt-3 text-3xl text-foreground md:text-4xl"
-                  style={{ fontWeight: 400 }}
-                >
-                  Film z Air Campu —{' '}
-                  <span className="text-amber">premiera na AkroNocce</span>.
-                </h2>
-                <p className="mt-3 max-w-md leading-relaxed text-muted-foreground">
-                  Wieczorny seans premierowy podczas najbliższej nocy na sali —
-                  na dużym ekranie.
-                </p>
-              </div>
-
-              <div className="aspect-video w-full overflow-hidden rounded-2xl border border-amber/30 bg-black/60 md:w-[320px] md:shrink-0 lg:w-[380px]">
-                <YouTubeFacade
-                  youtubeId={PREMIERE_YOUTUBE_ID}
-                  title="Air Camp 2026 — film z obozu"
-                  ccLang="pl"
-                />
-              </div>
             </div>
           </div>
         </section>
