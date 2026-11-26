@@ -10,6 +10,8 @@ import { CityAipaxCalendar } from '@/components/seo/city-aipax-calendar'
 import { CityVideo } from '@/components/seo/city-video'
 import { BackgroundVideo } from '@/components/background-video'
 import { CoverImage } from '@/components/cover-image'
+import { LevelChip, LevelDetails, LevelLegend } from '@/components/seo/level-legend'
+import { GROUP_LEVELS, TIER_ORDER, isGroupTier, type GroupTier } from '@/lib/content/levels'
 import { CLUB_CONTACT, PAYMENT_INFO } from '@/lib/content/cities'
 import { cn } from '@/lib/utils'
 import type { CityPage } from '@/lib/types/database'
@@ -43,6 +45,11 @@ interface CityGroup {
   enrolling?: boolean
   /** Nabór bez wolnych miejsc — zapis trafia na listę rezerwową (szary badge) */
   waitlist?: boolean
+  /** Poziom z legendy (lib/content/levels.ts) — znaczek na karcie i legenda pod siatką */
+  tier?: GroupTier
+  /** Link do podstrony grupy (np. landing dla dorosłych) pod kartą */
+  more_href?: string
+  more_label?: string
 }
 
 // Akceptuje nowy kształt fallbacków ({name, days, hours, age, level, enrolling})
@@ -59,6 +66,9 @@ function normalizeGroups(raw: Record<string, unknown>[] = []): CityGroup[] {
       level: g.level ? String(g.level) : undefined,
       enrolling: Boolean(g.enrolling),
       waitlist: Boolean(g.waitlist),
+      tier: isGroupTier(g.tier) ? g.tier : undefined,
+      more_href: g.more_href ? String(g.more_href) : undefined,
+      more_label: g.more_label ? String(g.more_label) : undefined,
     }))
     .filter((g) => g.name)
 }
@@ -112,6 +122,8 @@ export function CityPageView({ data: city, currentPath, parents = [] }: CityView
   ]
 
   const groups = normalizeGroups(city.groups_info)
+  // Poziomy obecne w tym mieście, w kolejności legendy — legenda pokazuje tylko je.
+  const groupTiers = TIER_ORDER.filter((t) => groups.some((g) => g.tier === t))
   const faqItems = (city.faq ?? [])
     .map((item) => ({
       question: String(item.question ?? ''),
@@ -383,7 +395,7 @@ export function CityPageView({ data: city, currentPath, parents = [] }: CityView
               gradientFontWeight={400}
               className="mb-8 md:mb-10"
             />
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div id="grupy-siatka" className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {groups.map((group) => {
                 // Grupy kontynuujące (bez `enrolling`) zapisują się przez osobny
                 // formularz kontynuacji, jeśli miasto go ma.
@@ -393,9 +405,21 @@ export function CityPageView({ data: city, currentPath, parents = [] }: CityView
                 const enrolUrl = groupFormId
                   ? `${AIPAX_ENROLMENT_BASE}/${groupFormId}`
                   : '#zapisy'
+                const T = group.tier ? GROUP_LEVELS[group.tier] : null
+                // Karta = obudowa (podświetlenie z legendy) + link do AIPAX + osobne
+                // „Co ćwiczymy”. <details> nie może siedzieć w <a> — klik w podsumowanie
+                // otwierałby formularz zamiast rozwijać listę.
                 return (
-                  <TrackedEnrolLink
+                  <div
                     key={group.name}
+                    data-tier={group.tier}
+                    className={cn(
+                      'flex flex-col rounded-3xl border transition-[transform,opacity,box-shadow] duration-200 hover:-translate-y-1 data-[dim=true]:opacity-30 data-[hl=true]:ring-2',
+                      T?.tone.ring,
+                      group.enrolling && !group.waitlist ? 'border-emerald/45 bg-emerald/5' : 'border-border bg-card'
+                    )}
+                  >
+                  <TrackedEnrolLink
                     href={enrolUrl}
                     {...(groupFormId
                       ? { target: '_blank', rel: 'noopener noreferrer' }
@@ -409,25 +433,24 @@ export function CityPageView({ data: city, currentPath, parents = [] }: CityView
                           }
                         : undefined
                     }
-                    className={`group rounded-3xl border p-6 transition-transform hover:-translate-y-1 ${
-                      group.enrolling && !group.waitlist
-                        ? 'border-emerald/45 bg-emerald/5'
-                        : 'border-border bg-card'
-                    }`}
+                    className="group block p-6 pb-4"
                   >
-                    {group.enrolling && group.waitlist ? (
-                      <span className="rounded-full bg-muted px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-muted-foreground">
-                        Zapisy na listy rezerwowe
-                      </span>
-                    ) : group.enrolling ? (
-                      <span className="rounded-full bg-emerald px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-emerald-950">
-                        Nabór — wolne miejsca
-                      </span>
-                    ) : (
-                      <span className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">
-                        Kontynuacja
-                      </span>
-                    )}
+                    <span className="flex flex-wrap items-center gap-2">
+                      {group.enrolling && group.waitlist ? (
+                        <span className="rounded-full bg-muted px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-muted-foreground">
+                          Zapisy na listy rezerwowe
+                        </span>
+                      ) : group.enrolling ? (
+                        <span className="rounded-full bg-emerald px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-emerald-950">
+                          Nabór — wolne miejsca
+                        </span>
+                      ) : (
+                        <span className="py-1 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">
+                          Kontynuacja
+                        </span>
+                      )}
+                      {group.tier && <LevelChip tier={group.tier} />}
+                    </span>
                     <p className="display-bold mt-4 text-xl text-foreground" style={{ fontWeight: 500 }}>
                       {group.name}
                     </p>
@@ -443,6 +466,16 @@ export function CityPageView({ data: city, currentPath, parents = [] }: CityView
                       Zapisz się <span aria-hidden>→</span>
                     </p>
                   </TrackedEnrolLink>
+                  {group.more_href && (
+                    <a
+                      href={group.more_href}
+                      className="mx-6 mb-4 font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-blue-deep hover:underline"
+                    >
+                      {group.more_label ?? 'Więcej o grupie'} <span aria-hidden>→</span>
+                    </a>
+                  )}
+                  {group.tier && <LevelDetails tier={group.tier} />}
+                  </div>
                 )
               })}
             </div>
@@ -453,6 +486,26 @@ export function CityPageView({ data: city, currentPath, parents = [] }: CityView
             <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.12em] text-accent">
               ↳ O przydziale do grupy ostatecznie decyduje trener · tel. {CLUB_CONTACT.phoneTrainer}
             </p>
+            {city.promo && (
+              <a
+                href={city.promo.href}
+                className="group mt-8 flex flex-col gap-4 rounded-3xl border border-blue-deep/40 bg-gradient-to-br from-blue-deep/20 to-violet-soft/10 p-6 transition-transform hover:-translate-y-1 md:flex-row md:items-center md:justify-between md:p-8"
+              >
+                <span>
+                  <span className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-blue-deep">
+                    {city.promo.kicker}
+                  </span>
+                  <span className="display-bold mt-1 block text-3xl text-foreground" style={{ fontWeight: 400 }}>
+                    {city.promo.title}
+                  </span>
+                  <span className="mt-1 block text-muted-foreground">{city.promo.text}</span>
+                </span>
+                <span className="shrink-0 self-start rounded-full bg-gradient-to-r from-blue-deep to-violet-soft px-6 py-3 font-mono text-xs font-bold uppercase tracking-[0.12em] text-white md:self-center">
+                  {city.promo.cta} <span aria-hidden>→</span>
+                </span>
+              </a>
+            )}
+            {groupTiers.length > 0 && <LevelLegend tiers={groupTiers} gridId="grupy-siatka" />}
           </section>
         )}
 

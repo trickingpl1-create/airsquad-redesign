@@ -234,6 +234,8 @@ export interface CityPage {
   pricing_feature_overrides?: Record<string, string>
   /** Plan z badge „Najpopularniejszy" w #cennik dla tego miasta (np. 'Basic'); domyślnie Standard */
   pricing_popular_plan?: string
+  /** Baner promocyjny pod grafikiem grup (np. Dębica → landing grupy dla dorosłych) */
+  promo?: { kicker: string; title: string; text: string; href: string; cta: string }
   /** Gdy true, przyciski planów w #cennik prowadzą do formularza AIPAX tego miasta (aipax_form_id)
    *  zamiast /kontakt, a etykieta traci nazwę planu */
   pricing_enrol_via_aipax?: boolean

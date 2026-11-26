@@ -99,6 +99,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.6,
     },
     {
+      // Landing grupy dla dorosłych w Dębicy (app/akrobatyka-dla-doroslych-debica/).
+      url: `${SITE_URL}/akrobatyka-dla-doroslych-debica/`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
+    {
       url: `${SITE_URL}/sklep/`,
       lastModified: new Date(),
       changeFrequency: 'weekly',
