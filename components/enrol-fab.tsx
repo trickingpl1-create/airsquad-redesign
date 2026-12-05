@@ -1,36 +1,18 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { X } from 'lucide-react'
 import { AipaxModal } from '@/components/aipax-modal'
 import { EnrolPicker } from '@/components/enrol-picker'
 import type { EnrolCity } from '@/lib/content/enrol-cities'
 
 // Pływający przycisk zapisów, montowany w root layout — widoczny na każdej
-// stronie. Klik → panel wyboru miasta/wydarzenia; miasto otwiera modal
+// stronie od lg w górę; poniżej tę rolę pełni środkowy przycisk dolnego paska
+// (components/layout/mobile-tab-bar.tsx). Klik → panel wyboru miasta/wydarzenia; miasto otwiera modal
 // z kalendarzem AIPAX (lazy iframe — nic nie ładuje się przed klikiem).
 export function EnrolFab({ cities }: { cities: EnrolCity[] }) {
   const [open, setOpen] = useState(false)
   const [selected, setSelected] = useState<EnrolCity | null>(null)
-  const [hidden, setHidden] = useState(false)
-  const lastScrollY = useRef(0)
-
-  // Na mobile przycisk chowa się przy scrollu w dół, wraca przy scrollu w górę
-  useEffect(() => {
-    const onScroll = () => {
-      const y = window.scrollY
-      const isMobile = window.matchMedia('(max-width: 767px)').matches
-      if (isMobile && y > 300) {
-        setHidden(y > lastScrollY.current)
-      } else {
-        setHidden(false)
-      }
-      lastScrollY.current = y
-    }
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
   const closeAll = useCallback(() => {
     setSelected(null)
     setOpen(false)
@@ -56,17 +38,7 @@ export function EnrolFab({ cities }: { cities: EnrolCity[] }) {
         />
       )}
 
-      {/*
-        data-enrol-fab: uchwyt dla reguły w globals.css, która chowa przycisk przy
-        otwartym menu mobilnym (flagę `data-mobile-nav-open` ustawia
-        components/layout/header.tsx). Bez tego FAB siada na CTA w drawerze.
-      */}
-      <div
-        data-enrol-fab
-        className={`fixed bottom-4 right-4 z-[60] transition-transform duration-300 md:bottom-6 md:right-6 ${
-          hidden && !open ? 'translate-y-24' : 'translate-y-0'
-        }`}
-      >
+      <div className="fixed bottom-6 right-6 z-[60] hidden lg:block">
         {open && !selected && (
           <div className="absolute bottom-full right-0 mb-3 w-[19rem] rounded-3xl border border-border bg-card p-5 shadow-2xl">
             <EnrolPicker cities={cities} onCity={setSelected} onNavigate={closeAll} />

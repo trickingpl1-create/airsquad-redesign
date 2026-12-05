@@ -3,7 +3,6 @@ import { Header } from '@/components/layout/header'
 import { Footer } from '@/components/layout/footer'
 import { SectionHeader } from '@/components/home/section-header'
 import { TrackedEnrolLink } from '@/components/tracked-enrol-link'
-import { AIPAX_ENROLMENT_BASE } from '@/components/aipax-modal'
 import { generateSEOMetadata, StructuredData, Breadcrumb } from '@/lib/seo/metadata'
 import { CLUB_CONTACT, FALLBACK_CITY_PAGES, PAYMENT_INFO } from '@/lib/content/cities'
 
@@ -17,6 +16,10 @@ import { CLUB_CONTACT, FALLBACK_CITY_PAGES, PAYMENT_INFO } from '@/lib/content/c
 const SLUG = '/akrobatyka-dla-doroslych-debica/'
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://airsquad.pl'
 const DEBICA = FALLBACK_CITY_PAGES.debica
+// Stała lokalnie, NIE import z components/aipax-modal ('use client'): w komponencie
+// serwerowym taki import daje referencję klienta zamiast stringa i href się psuje
+// (błąd na produkcji 2026-11-26 → 2026-12-05). Ten sam wzorzec co city-view.tsx.
+const AIPAX_ENROLMENT_BASE = 'https://aipax.pro/pl/external/enrolment-form-v2'
 const ENROL_URL = `${AIPAX_ENROLMENT_BASE}/${DEBICA.aipax_form_id_continuation}`
 const GROUP = {
   day: 'Wtorek',

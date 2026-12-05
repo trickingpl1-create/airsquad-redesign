@@ -9,6 +9,7 @@ import '@fontsource-variable/jetbrains-mono'
 import '@fontsource/covered-by-your-grace'
 import { ThemeProvider } from '@/components/theme-provider'
 import { EnrolFab } from '@/components/enrol-fab'
+import { MobileTabBar } from '@/components/layout/mobile-tab-bar'
 import { ENROL_CITIES } from '@/lib/content/enrol-cities'
 import { SITE_URL } from '@/lib/seo/site'
 import { DEFAULT_OG_IMAGE, DEFAULT_SOCIAL, SITE_NAME } from '@/lib/seo/metadata'
@@ -161,8 +162,15 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           {children}
+          {/* Zapisy: na desktopie pływający przycisk, poniżej lg dolny pasek nawigacji */}
           <EnrolFab cities={ENROL_CITIES} />
+          <MobileTabBar cities={ENROL_CITIES} />
         </ThemeProvider>
+        {/* Czat AI (public/chat-widget.js → public/api/chat.php). Skrypt sam sprawdza
+            host i startuje tylko na hostach ze swojej listy (airsquad.pl, new.airsquad.pl).
+            lazyOnload: nie spowalnia strony.
+            Na telefonie otwiera go zakładka „Zapytaj" dolnego paska (window.airsquadChat). */}
+        <Script id="airsquad-chat" src="/chat-widget.js" strategy="lazyOnload" />
         {/* Bez <Analytics /> z @vercel/analytics — skrypt ładuje się z
             /_vercel/insights/script.js, które istnieje tylko na Vercelu.
             Na docelowym serwerze statycznym dawał 404 przy każdym wejściu.

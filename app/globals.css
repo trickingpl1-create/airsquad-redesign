@@ -281,6 +281,21 @@
   body {
     @apply bg-background text-foreground;
     font-feature-settings: 'cv11', 'ss01';
+    /* Podkładka pod dolny pasek nawigacji (components/layout/mobile-tab-bar.tsx),
+       żeby stopka i koniec treści nie chowały się pod nim. */
+    padding-bottom: var(--tabbar-h);
+  }
+}
+
+/* Miejsce zajmowane przez dolny pasek nawigacji (pływająca kapsuła): 64px kapsuły
+   + 14px odstępu od krawędzi + strefa gestów iPhone'a. Od lg pasek znika (jest menu
+   w nagłówku), więc 0. Czytają to: <body> i pasek koszyka w /sklep. */
+:root {
+  --tabbar-h: calc(4.875rem + env(safe-area-inset-bottom));
+}
+@media (min-width: 1024px) {
+  :root {
+    --tabbar-h: 0px;
   }
 }
 

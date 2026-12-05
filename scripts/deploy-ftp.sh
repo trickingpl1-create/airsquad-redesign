@@ -128,6 +128,8 @@ fi
 #                  (ten sam ETag pod airsquad.pl/new/ i new.airsquad.pl).
 #                  Bez tego pierwszy deploy produkcyjny skasowałby staging.
 #  public_html_wp/ — katalog, do którego w dniu podmiany trafia stary WordPress.
+#  _chat/        — prywatny katalog czatu AI (klucz API, wiedza, limity); wysyła go
+#                  scripts/deploy-chat-private.sh, nie ten mirror.
 #  .well-known/  — walidacja ACME przy odnawianiu certyfikatu Let's Encrypt.
 #  *.html w korzeniu o losowej nazwie — pliki weryfikacji domeny (zastane na
 #                  serwerze 2026-10-02); skasowanie unieważnia weryfikację.
@@ -138,6 +140,7 @@ MIRROR="--reverse --delete --perms --verbose --parallel=4 \
   --exclude-glob new/ \
   --exclude-glob public_html_wp/ \
   --exclude-glob .well-known/ \
+  --exclude-glob _chat/ \
   --exclude-glob qqo1u10feqoy353e9bs3hjimex4ek7.html \
   --exclude-glob 5x9t82plju2orf9n5cozmu7uzvozh5.html"
 [ "$DRY" = "--dry-run" ] && MIRROR="$MIRROR --dry-run"

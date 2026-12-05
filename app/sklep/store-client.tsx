@@ -414,11 +414,12 @@ export function StoreClient() {
         />
       </div>
 
-      {/* Pasek mobilny — nie zasłania treści, bo pod spodem jest podkładka. */}
+      {/* Pasek mobilny — nie zasłania treści, bo pod spodem jest podkładka. Siada nad
+          dolnym paskiem nawigacji (--tabbar-h, components/layout/mobile-tab-bar.tsx). */}
       {cart.length > 0 && (
         <>
           <div
-            className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/95 px-4 py-3 backdrop-blur-md lg:hidden"
+            className="fixed inset-x-0 bottom-[var(--tabbar-h)] z-40 border-t border-border bg-card/95 px-4 py-3 backdrop-blur-md lg:hidden"
             role="region"
             aria-label="Podsumowanie koszyka"
           >
