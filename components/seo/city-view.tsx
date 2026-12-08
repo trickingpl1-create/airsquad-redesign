@@ -483,7 +483,7 @@ export function CityPageView({ data: city, currentPath, parents = [] }: CityView
                 Spośród akcentów tylko `accent` (królewski błękit) trzyma
                 kontrast WCAG AA w obu motywach (≈6.4:1 ciemny, ≈4.9:1 jasny);
                 cyan/pink/emerald padają w jasnym, primary w ciemnym. */}
-            <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.12em] text-accent">
+            <p className="mt-4 font-sans text-[13px] leading-snug text-accent">
               ↳ O przydziale do grupy ostatecznie decyduje trener · tel. {CLUB_CONTACT.phoneTrainer}
             </p>
             {city.promo && (

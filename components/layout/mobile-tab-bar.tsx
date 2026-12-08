@@ -113,8 +113,9 @@ export function MobileTabBar({ cities }: { cities: EnrolCity[] }) {
   const toggle = (s: Exclude<Sheet, null>) => setSheet((cur) => (cur === s ? null : s))
 
   // Pływająca kapsuła (wariant zaakceptowany 2026-12-05, kolory wg wariantu „B"):
-  // aktywna strona = subtelna szara pigułka; fiolet tylko dla „Zapytaj" (stale)
-  // i jako obwódka kafelka „Zapisz się". Obwódka fokusu tylko z klawiatury
+  // aktywna strona = subtelna szara pigułka; fiolet tylko jako obwódka kafelka
+  // „Zapisz się"; „Zapytaj" stale zielone — ten sam zielony co przycisk
+  // „Zapytaj Flika" na komputerze (public/chat-widget.js). Obwódka fokusu tylko z klawiatury
   // (focus-visible) — po dotknięciu nie zostaje prostokątna ramka.
   const base =
     'flex h-[52px] min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-full text-[10.5px] leading-none outline-none transition-colors focus-visible:ring-2 focus-visible:ring-violet-soft/60'
@@ -170,7 +171,7 @@ export function MobileTabBar({ cities }: { cities: EnrolCity[] }) {
                 setSheet(null)
                 window.airsquadChat?.open()
               }}
-              className={cn(base, 'font-medium text-violet-soft hover:text-violet-soft/80')}
+              className={cn(base, 'font-medium text-[#129c4a] hover:text-[#129c4a]/80 dark:text-[#3ddc5f] dark:hover:text-[#3ddc5f]/80')}
             >
               <MessageCircle className={icon} strokeWidth={stroke} aria-hidden />
               Zapytaj

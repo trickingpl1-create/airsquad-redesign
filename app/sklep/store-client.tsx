@@ -692,7 +692,7 @@ function CartPanel({
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
             Wybierz coś z listy — rozmiar i kolor ustawisz w oknie produktu.
           </p>
-          <p className="mt-4 border-t border-violet-soft/30 pt-4 font-mono text-[11px] leading-relaxed text-muted-foreground">
+          <p className="mt-4 border-t border-violet-soft/30 pt-4 font-sans text-[13px] leading-relaxed text-muted-foreground">
             ↳ Informacje o płatności u trenera sekcji.
           </p>
         </div>
@@ -783,7 +783,7 @@ function CartPanel({
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
               {PAYMENT_NOTICE_SHORT}
             </p>
-            <p className="mt-2 font-mono text-[11px] leading-relaxed text-muted-foreground">
+            <p className="mt-2 font-sans text-[13px] leading-relaxed text-muted-foreground">
               ↳ {ORDER_IS_RESERVATION}
             </p>
           </div>
@@ -989,7 +989,7 @@ function ProductDialog({
         >
           Dodaj do koszyka <span aria-hidden>→</span>
         </button>
-        <p className="mt-3 font-mono text-[11px] leading-relaxed text-muted-foreground">
+        <p className="mt-3 font-sans text-[13px] leading-relaxed text-muted-foreground">
           ↳ {PAYMENT_NOTICE_SHORT}
         </p>
       </div>
@@ -1154,7 +1154,7 @@ function CheckoutDialog({
           </p>
           <ol className="mt-3 space-y-1.5">
             {ORDER_NEXT_STEPS.map((step, index) => (
-              <li key={step} className="font-mono text-[11px] leading-relaxed text-muted-foreground">
+              <li key={step} className="font-sans text-[13px] leading-relaxed text-muted-foreground">
                 <span className="text-emerald">{String(index + 1).padStart(2, '0')}</span> — {step}
               </li>
             ))}
@@ -1251,7 +1251,7 @@ function CheckoutDialog({
               value={formData.notes}
               onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
             />
-            <p className="mt-1.5 font-mono text-[11px] leading-relaxed text-muted-foreground">
+            <p className="mt-1.5 font-sans text-[13px] leading-relaxed text-muted-foreground">
               ↳ {PICKUP_INFO}
             </p>
           </div>
@@ -1305,7 +1305,7 @@ function CheckoutDialog({
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
               {PAYMENT_NOTICE_LONG}
             </p>
-            <p className="mt-2 font-mono text-[11px] leading-relaxed text-muted-foreground">
+            <p className="mt-2 font-sans text-[13px] leading-relaxed text-muted-foreground">
               ↳ {ORDER_IS_RESERVATION}
             </p>
           </div>

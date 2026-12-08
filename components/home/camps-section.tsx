@@ -186,18 +186,22 @@ export function CampsSection() {
           ))}
         </div>
 
-        {/* Stats */}
-        <div className="mt-14 flex flex-wrap items-end justify-center gap-x-12 gap-y-6">
+        {/* Stats — na ciemnym, rozmytym panelu jak kafelki atrakcji: leżą na filmie,
+            więc bez tła etykiety ginęły w jasnych kadrach (poprawka 2026-12-08). */}
+        <div
+          className="mx-auto mt-14 flex w-fit max-w-full flex-wrap items-end justify-center gap-x-8 gap-y-6 rounded-3xl border border-white/15 px-6 py-6 backdrop-blur-md md:gap-x-12 md:px-10"
+          style={{ backgroundColor: 'oklch(0.13 0.02 280 / 0.72)' }}
+        >
           {stats.map(([value, label], i) => (
-            <div key={label} className="flex items-end gap-12">
+            <div key={label} className="flex items-end gap-8 md:gap-12">
               <div className="text-center">
                 <div className="stat-number gradient-text text-5xl md:text-6xl" style={{ fontWeight: 400 }}>{value}</div>
-                <div className="mt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+                <div className="mt-1.5 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-white/90">
                   {label}
                 </div>
               </div>
               {i < stats.length - 1 && (
-                <span aria-hidden className="hidden h-12 w-px bg-border md:block" />
+                <span aria-hidden className="hidden h-12 w-px bg-white/20 md:block" />
               )}
             </div>
           ))}

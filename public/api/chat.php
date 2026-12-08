@@ -67,6 +67,18 @@ if ($key === '') fail('Czat jest chwilowo niedostępny.' . $OFFICE);
 $dataDir = $priv . '/data';
 if (!is_dir($dataDir)) @mkdir($dataDir, 0700, true);
 
+// Sprzątanie (okresy podane w polityce prywatności, sekcja o czacie — zmieniasz
+// tu, zmień i tam): ślady limitu IP po 1 dniu, liczniki dzienne po 40 dniach,
+// statystyki bez treści po 12 miesiącach. Co ~50. zapytanie, żeby nie skanować za każdym razem.
+if (random_int(1, 50) === 1) {
+    $now = time();
+    foreach ([['rl-*.json', 86400], ['day-*.txt', 40 * 86400], ['log-*.jsonl', 366 * 86400]] as [$pattern, $maxAge]) {
+        foreach (glob($dataDir . '/' . $pattern) ?: [] as $f) {
+            if ($now - (int) @filemtime($f) > $maxAge) @unlink($f);
+        }
+    }
+}
+
 function log_line(string $dataDir, array $row): void {
     @file_put_contents($dataDir . '/log-' . date('Y-m') . '.jsonl',
         json_encode(['t' => date('c')] + $row, JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND | LOCK_EX);

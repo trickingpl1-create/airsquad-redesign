@@ -63,7 +63,7 @@ export default function EnrolPage() {
               <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald" />
             </span>
             <span className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-foreground/90">
-              Dla dzieci, młodzieży i dorosłych · Sezon 2025/26 · zapisy otwarte
+              Dla dzieci, młodzieży i dorosłych · Sezon 2026/27 · zapisy otwarte
             </span>
           </div>
 

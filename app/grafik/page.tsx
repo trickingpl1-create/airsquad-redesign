@@ -62,7 +62,7 @@ export default function SchedulePage() {
                 <div className="display-bold mt-3 text-2xl text-foreground" style={{ fontWeight: 500 }}>
                   {tile.city}
                 </div>
-                <div className="mt-1 font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
+                <div className="mt-1 font-sans text-[13px] leading-snug text-muted-foreground">
                   ↳ {tile.detail}
                 </div>
                 <span className="mt-3 inline-block rounded-md border border-cyan/25 bg-cyan/10 px-2 py-0.5 font-mono text-[11px] text-cyan">

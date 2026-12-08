@@ -99,7 +99,7 @@ export function HeroSection() {
                 <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald" />
               </span>
               <span className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-foreground/90">
-                SEZON 2025/26 · ZAPISY OTWARTE
+                SEZON 2026/27 · ZAPISY OTWARTE
               </span>
             </div>
 

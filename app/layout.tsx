@@ -4,8 +4,10 @@ import Script from 'next/script'
 // Fonts). Powody: build nie zależy od sieci (next/font/google pobiera CSS
 // z fonts.googleapis.com w czasie builda i wywala się offline/za firewallem),
 // a pliki i tak serwujemy z własnej domeny. Zmienne CSS ustawia globals.css.
-import '@fontsource-variable/inter'
-import '@fontsource-variable/jetbrains-mono'
+// Tekst (klasa font-sans): Work Sans zamiast Intera (decyzja 2026-12-08)
+import '@fontsource-variable/work-sans'
+// Etykiety/menu/przyciski (klasa font-mono): Shantell Sans zamiast JetBrains Mono (decyzja 2026-12-08)
+import '@fontsource-variable/shantell-sans'
 import '@fontsource/covered-by-your-grace'
 import { ThemeProvider } from '@/components/theme-provider'
 import { EnrolFab } from '@/components/enrol-fab'
@@ -170,7 +172,9 @@ export default function RootLayout({
             host i startuje tylko na hostach ze swojej listy (airsquad.pl, new.airsquad.pl).
             lazyOnload: nie spowalnia strony.
             Na telefonie otwiera go zakładka „Zapytaj" dolnego paska (window.airsquadChat). */}
-        <Script id="airsquad-chat" src="/chat-widget.js" strategy="lazyOnload" />
+        {/* ?v= — serwer trzyma pliki statyczne w cache przeglądarki przez 7 dni;
+            po każdej zmianie public/chat-widget.js podbij wersję. */}
+        <Script id="airsquad-chat" src="/chat-widget.js?v=2026-12-08" strategy="lazyOnload" />
         {/* Bez <Analytics /> z @vercel/analytics — skrypt ładuje się z
             /_vercel/insights/script.js, które istnieje tylko na Vercelu.
             Na docelowym serwerze statycznym dawał 404 przy każdym wejściu.

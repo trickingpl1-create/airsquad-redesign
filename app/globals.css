@@ -6,8 +6,10 @@
 /* Rodziny fontow self-hosted (@fontsource) — patrz komentarz w app/layout.tsx.
    Wczesniej te zmienne wstrzykiwal next/font/google przez klasy na <html>. */
 :root {
-  --font-inter: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-jetbrains-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, monospace;
+  /* Nazwa zmiennej historyczna: od 2026-12-08 font-sans = Work Sans (decyzja użytkownika). */
+  --font-inter: 'Work Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  /* Nazwa zmiennej historyczna: od 2026-12-08 font-mono = Shantell Sans (decyzja użytkownika). */
+  --font-jetbrains-mono: 'Shantell Sans Variable', ui-sans-serif, system-ui, sans-serif;
   --font-covered-by-your-grace: 'Covered By Your Grace', cursive;
 }
 
@@ -280,7 +282,8 @@
   }
   body {
     @apply bg-background text-foreground;
-    font-feature-settings: 'cv11', 'ss01';
+    /* cv11/ss01 były cechami Intera; w innych fontach te same numery podmieniają litery. */
+    font-feature-settings: normal;
     /* Podkładka pod dolny pasek nawigacji (components/layout/mobile-tab-bar.tsx),
        żeby stopka i koniec treści nie chowały się pod nim. */
     padding-bottom: var(--tabbar-h);

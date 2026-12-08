@@ -23,7 +23,7 @@
     'Co zabrać na pierwszy trening?',
   ]
   var GREETING =
-    'Cześć! 👋 Jestem asystentem **Air Squad**. Zapytaj o grupy, grafik, ceny, zapisy albo Air Camp — odpowiadam na podstawie strony i formularzy AIPAX.'
+    'Cześć, tu **Flik**, asystent AI klubu Air Squad. Pomogę dobrać miasto, grupę i termin pierwszego treningu. Zapytaj o grafik, ceny, zapisy albo Air Camp.'
 
   var CSS = `
   :host { all: initial; }
@@ -32,7 +32,7 @@
     --blue-deep: #3b34d6; --violet: #7b5cf0; --pink: #c2418f; --link: #3b34d6; --key: #2e27b8; --key-bg: #e6e0ff;
     --user: linear-gradient(135deg, #3b34d6, #7b5cf0);
     --shadow: 0 24px 60px -12px rgba(40, 20, 120, .35);
-    font-family: "Inter Variable", Inter, system-ui, sans-serif; color: var(--fg);
+    font-family: "Work Sans Variable", system-ui, sans-serif; color: var(--fg);
     -webkit-font-smoothing: antialiased;
   }
   .w.dark {
@@ -43,21 +43,23 @@
   [hidden] { display: none !important; }
 
   .launcher {
-    position: fixed; left: 16px; bottom: 16px; z-index: 58; display: flex; align-items: center; gap: 10px;
-    border: 0; cursor: pointer; padding: 10px 18px 10px 10px; border-radius: 999px;
-    background: var(--user); color: #fff; box-shadow: var(--shadow);
-    font: 600 14px/1 "Inter Variable", Inter, system-ui, sans-serif; transition: transform .15s;
+    /* Komputer: prawy dolny róg, nad przyciskiem „Zapisz się" (EnrolFab: bottom 24px, ~46px wys.) */
+    position: fixed; right: 24px; bottom: 82px; z-index: 58; display: flex; align-items: center; gap: 10px;
+    border: 0; cursor: pointer; padding: 8px 18px 8px 8px; border-radius: 999px;
+    background: linear-gradient(135deg, #16c45a 0%, #3ddc5f 45%, #b6f03c 100%); color: #06301a;
+    box-shadow: 0 14px 34px -10px rgba(22, 196, 90, .65);
+    font: 600 14px/1 "Work Sans Variable", system-ui, sans-serif; transition: transform .15s;
   }
   .launcher:hover { transform: scale(1.04); }
-  .launcher .dot { width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.18); display: grid; place-items: center; font-size: 17px; }
-  @media (min-width: 768px) { .launcher { left: 24px; bottom: 24px; } }
+  .launcher .dot { width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.45); display: grid; place-items: center; font-size: 17px; }
+  .launcher .dot svg { width: 20px; height: 20px; display: block; }
   @media (max-width: 1023px) { .launcher { display: none !important; } }
 
   .panel {
-    position: fixed; left: 24px; bottom: 24px; z-index: 70; width: 390px; height: min(640px, calc(100vh - 48px));
+    position: fixed; right: 24px; bottom: 24px; z-index: 70; width: 390px; height: min(640px, calc(100vh - 48px));
     display: flex; flex-direction: column; overflow: hidden;
     background: var(--card); border: 1px solid var(--border); border-radius: 28px; box-shadow: var(--shadow);
-    transform-origin: bottom left; animation: pop .18s ease-out;
+    transform-origin: bottom right; animation: pop .18s ease-out;
   }
   @keyframes pop { from { opacity: 0; transform: scale(.94) translateY(8px); } }
   .scrim { display: none; }
@@ -75,7 +77,8 @@
   @keyframes fade { from { opacity: 0; } }
 
   header { display: flex; align-items: center; gap: 12px; padding: 16px 18px; border-bottom: 1px solid var(--border); }
-  .avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--user); color: #fff; display: grid; place-items: center; font-weight: 600; font-size: 15px; flex: none; }
+  .avatar { width: 42px; height: 42px; display: grid; place-items: center; flex: none; }
+  .avatar svg { width: 100%; height: 100%; display: block; }
   .t { flex: 1; min-width: 0; }
   .name { font-weight: 600; font-size: 17px; line-height: 1.2; letter-spacing: -.01em; }
   .sub { font-size: 12.5px; line-height: 1.35; color: var(--muted); margin-top: 3px; }
@@ -104,14 +107,14 @@
   .chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 16px 10px; }
   .chips button {
     border: 1px solid var(--border); background: var(--card); color: var(--fg); cursor: pointer;
-    font: 500 12px/1.2 "Inter Variable", Inter, system-ui, sans-serif; padding: 7px 11px; border-radius: 999px;
+    font: 500 12px/1.2 "Work Sans Variable", system-ui, sans-serif; padding: 7px 11px; border-radius: 999px;
   }
   .chips button:hover { border-color: var(--violet); color: var(--violet); }
 
   form { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--border); margin: 0; }
   textarea {
     flex: 1; resize: none; border: 1px solid var(--border); border-radius: 18px; padding: 10px 14px; max-height: 120px;
-    font: 16px/1.4 "Inter Variable", Inter, system-ui, sans-serif; background: var(--bg); color: var(--fg); outline: none;
+    font: 16px/1.4 "Work Sans Variable", system-ui, sans-serif; background: var(--bg); color: var(--fg); outline: none;
   }
   @media (min-width: 1024px) { textarea { font-size: 14px; } }
   textarea:focus { border-color: var(--violet); }
@@ -127,29 +130,29 @@
 
   var HTML = `
   <div class="w">
-    <button class="launcher" type="button" aria-label="Otwórz czat z asystentem Air Squad">
-      <span class="dot" aria-hidden="true">💬</span><span class="label">Zapytaj Air Squad</span>
+    <button class="launcher" type="button" aria-label="Otwórz czat z Flikiem, asystentem AI Air Squad">
+      <span class="dot" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 8H54a8 8 0 0 1 8 8V40a8 8 0 0 1-8 8H28L16 60V48H10a8 8 0 0 1-8-8V16a8 8 0 0 1 8-8Z" fill="#fff"/><path d="M18 36C18 16 46 16 46 32" fill="none" stroke="#0f8a3c" stroke-width="5" stroke-linecap="round"/><path d="M38 28l8 6 7-8" fill="none" stroke="#0f8a3c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="label">Zapytaj Flika</span>
     </button>
     <div class="scrim" hidden></div>
-    <section class="panel" hidden role="dialog" aria-label="Czat z asystentem Air Squad">
+    <section class="panel" hidden role="dialog" aria-label="Czat z Flikiem, asystentem AI Air Squad">
       <header>
-        <div class="avatar" aria-hidden="true">AS</div>
+        <div class="avatar" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 8H54a8 8 0 0 1 8 8V40a8 8 0 0 1-8 8H28L16 60V48H10a8 8 0 0 1-8-8V16a8 8 0 0 1 8-8Z" fill="#6d4ff0"/><path d="M18 36C18 16 46 16 46 32" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M38 28l8 6 7-8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <div class="t">
-          <div class="name">Asystent Air Squad</div>
-          <div class="sub">AI · wie to, co strona i grafik AIPAX</div>
+          <div class="name">Flik</div>
+          <div class="sub">Asystent AI Air Squad · wie to, co strona i grafik AIPAX</div>
         </div>
         <button class="close" type="button" aria-label="Zamknij czat">×</button>
       </header>
       <div class="log" aria-live="polite"></div>
       <div class="chips"></div>
       <form>
-        <textarea rows="1" maxlength="800" placeholder="Napisz pytanie…" aria-label="Twoje pytanie"></textarea>
+        <textarea rows="1" maxlength="800" placeholder="Napisz do Flika…" aria-label="Twoje pytanie"></textarea>
         <button class="mic" type="button" hidden aria-label="Powiedz pytanie" title="Powiedz pytanie">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v5"/></svg>
         </button>
         <button class="send" type="submit" aria-label="Wyślij">➤</button>
       </form>
-      <div class="foot">Asystent AI może się pomylić. Zapisy i przydział do grup potwierdza biuro: 728 559 101.</div>
+      <div class="foot">Flik to asystent AI i może się pomylić. Zapisy i przydział do grup potwierdza biuro: 728 559 101.</div>
     </section>
   </div>`
 

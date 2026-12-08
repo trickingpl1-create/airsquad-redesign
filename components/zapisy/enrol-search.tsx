@@ -128,7 +128,7 @@ export function EnrolSearch({ cities }: { cities: EnrolCityCard[] }) {
                 >
                   {c.name}
                 </h3>
-                <div className="grid gap-1 font-mono text-xs leading-relaxed text-muted-foreground">
+                <div className="grid gap-1 font-sans text-[13px] leading-relaxed text-muted-foreground">
                   {c.hallName && (
                     <span className="flex gap-2">
                       <span aria-hidden className="flex-none text-cyan">
