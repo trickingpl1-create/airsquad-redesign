@@ -4,7 +4,7 @@ import { Footer } from '@/components/layout/footer'
 import { SectionHeader } from '@/components/home/section-header'
 import { TrackedEnrolLink } from '@/components/tracked-enrol-link'
 import { generateSEOMetadata, StructuredData, Breadcrumb } from '@/lib/seo/metadata'
-import { CLUB_CONTACT, FALLBACK_CITY_PAGES, PAYMENT_INFO } from '@/lib/content/cities'
+import { CLUB_CONTACT, DEBICA_ADULT_ENROL_URL, FALLBACK_CITY_PAGES } from '@/lib/content/cities'
 
 // Landing grupy „Akro Dorośli (Dębica)” — decyzja klienta 2026-11-19: osobna
 // podstrona do promocji grupy, linkowana z /debica/ (karta grupy + baner).
@@ -12,19 +12,23 @@ import { CLUB_CONTACT, FALLBACK_CITY_PAGES, PAYMENT_INFO } from '@/lib/content/c
 // pierwszeństwo nad [slug]; wpis w sitemapie dodany ręcznie (app/sitemap.ts).
 //
 // Dane z formularza kontynuacji AIPAX Dębica (stan 2026-11-19; dzień zmieniony przez klienta 2026-11-26 na wtorek): wtorek
-// 19:00–20:15, cena 160 zł / mies. (decyzja klienta 2026-11-19; AIPAX pokazuje 240 zł), planowane rozpoczęcie: grudzień.
+// 19:00–20:15, cena 150 zł (decyzja klienta 2026-12-17 = karnet 4 wejść w AIPAX; wcześniej 160 zł / mies.), planowane rozpoczęcie: grudzień.
 const SLUG = '/akrobatyka-dla-doroslych-debica/'
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://airsquad.pl'
 const DEBICA = FALLBACK_CITY_PAGES.debica
 // Stała lokalnie, NIE import z components/aipax-modal ('use client'): w komponencie
 // serwerowym taki import daje referencję klienta zamiast stringa i href się psuje
 // (błąd na produkcji 2026-11-26 → 2026-12-05). Ten sam wzorzec co city-view.tsx.
-const AIPAX_ENROLMENT_BASE = 'https://aipax.pro/pl/external/enrolment-form-v2'
-const ENROL_URL = `${AIPAX_ENROLMENT_BASE}/${DEBICA.aipax_form_id_continuation}`
+// Własny formularz grupy dorosłych, od razu na kroku 2 — opis przy stałej w cities.ts.
+const ENROL_URL = DEBICA_ADULT_ENROL_URL
 const GROUP = {
   day: 'Wtorek',
   hours: '19:00–20:15',
-  price: '160 zł',
+  price: '150 zł',
+  // Karnet z AIPAX (regulamin treningów dorosłych 2026/27) — nie opłata miesięczna
+  pass: 'karnet 4 wejść',
+  passValidity: '35 dni',
+  single: '40 zł',
   start: 'grudzień 2026',
   place: 'AIR SPACE Dębica',
   address: 'ul. Lwowska 51, Dębica',
@@ -118,7 +122,7 @@ const FAQ = [
   },
   {
     question: 'Ile kosztują zajęcia?',
-    answer: `${GROUP.price} miesięcznie za jeden trening w tygodniu. ${PAYMENT_INFO.deadline} ${PAYMENT_INFO.lateFee}`,
+    answer: `Karnet 4 wejść kosztuje ${GROUP.price} i jest ważny ${GROUP.passValidity} — to cztery wtorkowe treningi. Pojedyncze wejście to ${GROUP.single}. Płacisz przed treningiem: gotówką na miejscu albo przelewem. Wejście zużywa się tylko wtedy, gdy jesteś na treningu, a trening odwołany przez klub go nie zużywa.`,
   },
   {
     question: 'Co zabrać na pierwszy trening?',
@@ -174,7 +178,7 @@ export default function AdultAcroDebicaPage() {
             offers: {
               '@type': 'Offer',
               category: 'Paid',
-              price: 160,
+              price: 150,
               priceCurrency: 'PLN',
               url: ENROL_URL,
               availability: 'https://schema.org/InStock',
@@ -262,7 +266,7 @@ export default function AdultAcroDebicaPage() {
             <dl className="mt-7 grid max-w-xl grid-cols-3 gap-2">
               {[
                 { k: 'Kiedy', v: `${GROUP.day}`, s: GROUP.hours },
-                { k: 'Cena', v: GROUP.price, s: 'miesięcznie' },
+                { k: 'Cena', v: GROUP.price, s: GROUP.pass },
                 { k: 'Start', v: 'Grudzień', s: 'zapisz się już teraz' },
               ].map((f) => (
                 <div key={f.k} className="rounded-2xl border border-border bg-card/80 px-4 py-3 backdrop-blur">
@@ -444,10 +448,11 @@ export default function AdultAcroDebicaPage() {
               <div className="rounded-2xl border border-border bg-card p-6">
                 <p className="display-bold text-5xl leading-none text-foreground" style={{ fontWeight: 400 }}>
                   {GROUP.price}
-                  <span className="ml-2 font-sans text-base text-muted-foreground">/ miesiąc</span>
+                  <span className="ml-2 font-sans text-base text-muted-foreground">/ 4 wejścia</span>
                 </p>
                 <ul className="mt-4 space-y-1.5 text-sm text-foreground">
-                  <li>✓ 1 trening w tygodniu, {GROUP.day.toLowerCase()} {GROUP.hours}</li>
+                  <li>✓ karnet ważny {GROUP.passValidity} · pojedyncze wejście {GROUP.single}</li>
+                  <li>✓ {GROUP.day.toLowerCase()} {GROUP.hours}</li>
                   <li>✓ {GROUP.place}, maty AirTrack</li>
                   <li>✓ każdy poziom, także od zera</li>
                 </ul>

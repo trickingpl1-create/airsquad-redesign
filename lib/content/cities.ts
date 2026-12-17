@@ -29,6 +29,16 @@ export const PAYMENT_INFO = {
     'Zapłacisz przelewem, gotówką u trenera albo w aplikacji AIPAX — dane do przelewu są w potwierdzeniu zapisu.',
 } as const
 
+/**
+ * Akro Dorośli Dębica ma własny formularz AIPAX (nie wspólny formularz
+ * kontynuacji miasta). `eventId` = kurs „Akro Dorośli (Dębica)” — formularz
+ * otwiera się od razu na kroku 2 (sposób rozliczenia). Karnetu nie da się
+ * wybrać z adresu: formularz czyta tylko formId, mode, eventId, catalogueView
+ * i embedMode (sprawdzone 2026-12-17) — domyślny karnet ustawia się w AIPAX.
+ */
+export const DEBICA_ADULT_ENROL_URL =
+  'https://aipax.pro/pl/external/enrolment-form-v2/34020c74-7dd5-45ba-8615-6848307cbf7d?eventId=c57ab0cd-50c0-4599-a977-1b8745f97b1d'
+
 const WP_UPLOADS = 'https://airsquad.pl/wp-content/uploads'
 
 export const FALLBACK_CITY_PAGES: Record<string, CityPage> = {
@@ -193,7 +203,7 @@ export const FALLBACK_CITY_PAGES: Record<string, CityPage> = {
       { name: 'AcroDębica 1.2', days: 'wt · czw', hours: '18:00–19:00', level: 'kontynuacja · średniozaawansowana', tier: 'l12' },
       { name: 'AcroDębica 2', days: 'pn · śr · pt', hours: '17:00–18:00', level: 'kontynuacja · 2 lub 3 treningi w tyg.', tier: 'l2' },
       { name: 'AcroDębica 3', days: 'pn · śr · pt', hours: '18:00–19:00', level: 'kontynuacja · zaawansowani', tier: 'l3' },
-      { name: 'Akro Dorośli', days: 'wt', hours: '19:00–20:15', age: 'dorośli', level: 'zapisy otwarte · start w grudniu', tier: 'adult', more_href: '/akrobatyka-dla-doroslych-debica/', more_label: 'Wszystko o grupie dla dorosłych' },
+      { name: 'Akro Dorośli', days: 'wt', hours: '19:00–20:15', age: 'dorośli', level: 'zapisy otwarte · start w grudniu', tier: 'adult', enrol_url: DEBICA_ADULT_ENROL_URL, more_href: '/akrobatyka-dla-doroslych-debica/', more_label: 'Wszystko o grupie dla dorosłych' },
     ],
     faq: [
       {

@@ -47,6 +47,8 @@ interface CityGroup {
   waitlist?: boolean
   /** Poziom z legendy (lib/content/levels.ts) — znaczek na karcie i legenda pod siatką */
   tier?: GroupTier
+  /** Własny link zapisu grupy (zamiast formularza naboru/kontynuacji miasta) */
+  enrol_url?: string
   /** Link do podstrony grupy (np. landing dla dorosłych) pod kartą */
   more_href?: string
   more_label?: string
@@ -67,6 +69,7 @@ function normalizeGroups(raw: Record<string, unknown>[] = []): CityGroup[] {
       enrolling: Boolean(g.enrolling),
       waitlist: Boolean(g.waitlist),
       tier: isGroupTier(g.tier) ? g.tier : undefined,
+      enrol_url: g.enrol_url ? String(g.enrol_url) : undefined,
       more_href: g.more_href ? String(g.more_href) : undefined,
       more_label: g.more_label ? String(g.more_label) : undefined,
     }))
@@ -402,9 +405,9 @@ export function CityPageView({ data: city, currentPath, parents = [] }: CityView
                 const groupFormId = group.enrolling
                   ? city.aipax_form_id
                   : (city.aipax_form_id_continuation ?? city.aipax_form_id)
-                const enrolUrl = groupFormId
-                  ? `${AIPAX_ENROLMENT_BASE}/${groupFormId}`
-                  : '#zapisy'
+                const enrolUrl = group.enrol_url
+                  ?? (groupFormId ? `${AIPAX_ENROLMENT_BASE}/${groupFormId}` : '#zapisy')
+                const isExternal = Boolean(group.enrol_url || groupFormId)
                 const T = group.tier ? GROUP_LEVELS[group.tier] : null
                 // Karta = obudowa (podświetlenie z legendy) + link do AIPAX + osobne
                 // „Co ćwiczymy”. <details> nie może siedzieć w <a> — klik w podsumowanie
@@ -421,14 +424,14 @@ export function CityPageView({ data: city, currentPath, parents = [] }: CityView
                   >
                   <TrackedEnrolLink
                     href={enrolUrl}
-                    {...(groupFormId
+                    {...(isExternal
                       ? { target: '_blank', rel: 'noopener noreferrer' }
                       : {})}
                     tracking={
-                      groupFormId
+                      isExternal
                         ? {
                             city: city.slug,
-                            type: groupFormId === city.aipax_form_id ? 'nabor' : 'kontynuacja',
+                            type: group.enrolling ? 'nabor' : 'kontynuacja',
                             source: 'city_group',
                           }
                         : undefined
