@@ -39,7 +39,7 @@ export function HowAudienceSection() {
     >
       <div className="relative mx-auto max-w-7xl">
         <div className="mb-8 md:mb-10">
-          <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-pink md:text-xs">
+          <p className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-pink md:text-[13px]">
             Dla kogo
           </p>
           <h2 className="display-bold mt-2.5 text-balance text-3xl text-foreground md:text-4xl lg:text-5xl" style={{ fontWeight: 400 }}>
@@ -86,7 +86,7 @@ export function HowAudienceSection() {
                 >
                   {a.title}
                 </span>
-                <span className="mt-2 block max-w-[24rem] text-[13px] leading-relaxed text-white/95 [text-shadow:0_1px_6px_rgba(0,0,0,0.85)] transition-opacity duration-300 md:opacity-0 md:group-hover/slice:opacity-100 motion-reduce:transition-none">
+                <span className="mt-2 block max-w-[24rem] text-[15px] leading-relaxed text-white [text-shadow:0_1px_6px_rgba(0,0,0,0.85)] transition-opacity duration-300 md:opacity-0 md:group-hover/slice:opacity-100 motion-reduce:transition-none">
                   {a.desc}
                 </span>
               </span>

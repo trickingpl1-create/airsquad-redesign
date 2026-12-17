@@ -73,7 +73,7 @@ export function HowStepsSection({ cities }: { cities: EnrolCity[] }) {
                     background: 'linear-gradient(135deg, var(--primary), var(--accent))',
                   }}
                 >
-                  <span className="stat-number text-foreground" style={{ fontSize: '18px', fontWeight: 400 }}>
+                  <span className="stat-number text-foreground" style={{ fontSize: '20px', fontWeight: 400 }}>
                     {s.n}
                   </span>
                 </div>
@@ -81,10 +81,10 @@ export function HowStepsSection({ cities }: { cities: EnrolCity[] }) {
                   {s.title}
                 </h3>
               </div>
-              <p className="mb-0 mt-2.5 text-xs leading-relaxed text-muted-foreground">
+              <p className="mb-0 mt-2.5 text-sm leading-relaxed text-foreground/80 md:text-[15px]">
                 {s.desc}
               </p>
-              <span className="mt-2.5 inline-block font-mono text-[10px] uppercase tracking-[0.12em] text-violet-soft opacity-70 transition-opacity group-hover:opacity-100">
+              <span className="mt-2.5 inline-block font-mono text-xs font-bold uppercase tracking-[0.12em] text-violet-soft opacity-90 transition-opacity group-hover:opacity-100">
                 Formularz zgłoszeniowy →
               </span>
             </button>

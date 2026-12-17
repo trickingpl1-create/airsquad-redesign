@@ -47,7 +47,7 @@ export function TeamSection() {
             (WCAG 2.5.3). */}
         {TEAM_REST.length > 0 && (
           <div className="mt-8">
-            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-violet-soft">
+            <p className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-violet-soft">
               Pozostali trenerzy
             </p>
             <ul className="mt-4 flex flex-wrap gap-2.5">
@@ -56,7 +56,7 @@ export function TeamSection() {
                   <Link
                     href="/trenerzy/"
                     aria-label={`${m.name} — ${m.role}`}
-                    className="inline-flex min-h-6 items-center rounded-full border border-border bg-card px-4 py-2 font-mono text-[11px] tracking-[0.08em] text-foreground/75 transition-colors hover:border-foreground/30 hover:text-foreground"
+                    className="inline-flex min-h-6 items-center rounded-full border border-border bg-card px-4 py-2 font-mono text-xs tracking-[0.08em] text-foreground/85 transition-colors hover:border-foreground/30 hover:text-foreground"
                   >
                     {m.name}
                   </Link>

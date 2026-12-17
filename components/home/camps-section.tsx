@@ -118,7 +118,7 @@ export function CampsSection() {
           />
         </div>
 
-        <p className="text-center font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-cyan md:text-xs">
+        <p className="text-center font-mono text-xs font-bold uppercase tracking-[0.18em] text-cyan md:text-[13px]">
           Obóz letni · zapisy otwarte
         </p>
 
@@ -144,7 +144,7 @@ export function CampsSection() {
                   <span aria-hidden className="text-white/40">
                     ·
                   </span>
-                  <span className="text-sm text-white/80">{miastoObozu}</span>
+                  <span className="text-[15px] text-white/90">{miastoObozu}</span>
                 </>
               )}
             </span>
@@ -170,7 +170,7 @@ export function CampsSection() {
                 style={{ color: a.accent }}
               />
               <div
-                className="relative font-mono text-[11px] font-bold uppercase tracking-[0.14em]"
+                className="relative font-mono text-xs font-bold uppercase tracking-[0.14em]"
                 style={{ color: a.accent }}
               >
                 <span className="hidden md:inline">◆ </span>0{i + 1}
@@ -215,7 +215,7 @@ export function CampsSection() {
         <div className="mt-14 text-center">
           <Link
             href="/letni/"
-            className="inline-block rounded-2xl px-10 py-5 text-sm font-bold tracking-tight text-primary-foreground shadow-[0_14px_36px_oklch(0.58_0.24_290/0.35)] transition-transform hover:-translate-y-0.5"
+            className="inline-block rounded-2xl px-10 py-5 text-base font-bold tracking-tight text-primary-foreground shadow-[0_14px_36px_oklch(0.58_0.24_290/0.35)] transition-transform hover:-translate-y-0.5"
             style={{
               background: 'linear-gradient(135deg, var(--primary), var(--accent))',
             }}

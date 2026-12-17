@@ -29,7 +29,7 @@ export function ShopBanner() {
             }}
           />
           <div className="relative flex min-h-[260px] flex-col justify-center gap-3 p-8 md:min-h-[340px] md:p-12">
-            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-violet-soft">
+            <span className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-violet-soft">
               Sklep Air Squad
             </span>
             <span
@@ -42,10 +42,10 @@ export function ShopBanner() {
               </span>
               .
             </span>
-            <span className="max-w-md text-sm leading-relaxed text-white/80 md:text-base">
+            <span className="max-w-md text-[15px] leading-relaxed text-white/90 md:text-base">
               Koszulki, bluzy, kubki i akcesoria klubu. Odbiór i płatność u trenera.
             </span>
-            <span className="mt-2 inline-flex w-fit items-center gap-2 rounded-full bg-gradient-to-r from-primary to-accent px-6 py-3 font-mono text-xs font-bold uppercase tracking-[0.12em] text-white transition-transform group-hover:scale-[1.03]">
+            <span className="mt-2 inline-flex w-fit items-center gap-2 rounded-full bg-gradient-to-r from-primary to-accent px-6 py-3 font-mono text-sm font-bold uppercase tracking-[0.12em] text-white transition-transform group-hover:scale-[1.03]">
               Do sklepu →
             </span>
           </div>

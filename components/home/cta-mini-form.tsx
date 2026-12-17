@@ -13,7 +13,7 @@ const LEVELS = [
 ] as const
 
 const FIELD_CLASS =
-  'w-full appearance-none rounded-2xl border border-border bg-background px-5 py-4 text-sm text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan'
+  'w-full appearance-none rounded-2xl border border-border bg-background px-5 py-4 text-base text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan'
 
 // Mini-formularz sekcji CTA: miasto + poziom → "Prześlij" otwiera właściwy
 // formularz zgłoszeniowy AIPAX w modalu.
@@ -52,7 +52,7 @@ export function CtaMiniForm({ cities }: { cities: EnrolCity[] }) {
       <div className="mb-4">
         <label
           htmlFor="cta-city"
-          className="mb-2 block font-mono text-[10px] font-extrabold uppercase tracking-[0.18em] text-muted-foreground"
+          className="mb-2 block font-mono text-xs font-extrabold uppercase tracking-[0.16em] text-foreground/75"
         >
           Miasto
         </label>
@@ -84,7 +84,7 @@ export function CtaMiniForm({ cities }: { cities: EnrolCity[] }) {
       <div className="mb-4">
         <label
           htmlFor="cta-level"
-          className="mb-2 block font-mono text-[10px] font-extrabold uppercase tracking-[0.18em] text-muted-foreground"
+          className="mb-2 block font-mono text-xs font-extrabold uppercase tracking-[0.16em] text-foreground/75"
         >
           Poziom
         </label>
@@ -105,14 +105,14 @@ export function CtaMiniForm({ cities }: { cities: EnrolCity[] }) {
       <button
         type="button"
         onClick={submit}
-        className="mt-3 block w-full rounded-2xl px-6 py-5 text-center text-sm font-bold tracking-tight text-primary-foreground shadow-[0_12px_32px_oklch(0.58_0.24_290/0.35)] transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan"
+        className="mt-3 block w-full rounded-2xl px-6 py-5 text-center text-base font-bold tracking-tight text-primary-foreground shadow-[0_12px_32px_oklch(0.58_0.24_290/0.35)] transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan"
         style={{
           background: 'linear-gradient(135deg, var(--primary), var(--accent))',
         }}
       >
         Prześlij
       </button>
-      <p className="mb-0 mt-3 text-center text-xs text-muted-foreground/70">
+      <p className="mb-0 mt-3 text-center text-[13px] text-foreground/70">
         Otworzy się kalendarz zapisów AIPAX wybranego miasta.
       </p>
 

@@ -98,7 +98,7 @@ export function HeroSection() {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald opacity-75" />
                 <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald" />
               </span>
-              <span className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-foreground/90">
+              <span className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-foreground">
                 SEZON 2026/27 · ZAPISY OTWARTE
               </span>
             </div>
@@ -145,7 +145,7 @@ export function HeroSection() {
             <div className="mt-9 flex flex-wrap items-center gap-3 md:gap-4">
               <Link
                 href="/kontakt"
-                className="rounded-full px-7 py-4 font-mono text-xs font-bold uppercase tracking-[0.1em] text-primary-foreground shadow-[0_12px_32px_oklch(0.58_0.24_290/0.35)] transition-transform hover:-translate-y-0.5"
+                className="rounded-full px-7 py-4 font-mono text-sm md:text-[15px] font-bold uppercase tracking-[0.1em] text-primary-foreground shadow-[0_12px_32px_oklch(0.58_0.24_290/0.35)] transition-transform hover:-translate-y-0.5"
                 style={{
                   background: 'linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%)',
                 }}
@@ -154,7 +154,7 @@ export function HeroSection() {
               </Link>
               <Link
                 href="/grafik"
-                className="flex items-center gap-2 rounded-full border border-foreground/20 bg-foreground/5 px-7 py-4 font-mono text-xs font-bold uppercase tracking-[0.1em] text-foreground transition-colors hover:border-foreground/40 hover:bg-foreground/10"
+                className="flex items-center gap-2 rounded-full border border-foreground/20 bg-foreground/5 px-7 py-4 font-mono text-sm md:text-[15px] font-bold uppercase tracking-[0.1em] text-foreground transition-colors hover:border-foreground/40 hover:bg-foreground/10"
               >
                 SPRAWDŹ GRAFIK
                 <span aria-hidden>→</span>
@@ -189,7 +189,7 @@ export function HeroSection() {
                 <div className="mt-3 font-[family-name:var(--font-display)] text-7xl font-black text-white md:text-8xl" style={{ fontWeight: 400 }}>
                   06
                 </div>
-                <div className="mt-3 max-w-xs text-sm leading-relaxed text-white/80">
+                <div className="mt-3 max-w-xs text-[15px] leading-relaxed text-white/90 md:text-base">
                   Akrobatyka · Tricking · Longboard · Tumbling · Showdance · Snowboard
                 </div>
               </div>
@@ -214,7 +214,7 @@ export function HeroSection() {
                   <div className="mt-2 font-[family-name:var(--font-display)] text-6xl font-black text-white" style={{ fontWeight: 400 }}>
                     {LICZBA_TRENEROW}
                   </div>
-                  <div className="mt-1 text-xs text-white/75">
+                  <div className="mt-1 text-sm leading-snug text-white/90">
                     {odmianaTrener(LICZBA_TRENEROW)}
                   </div>
                 </div>
@@ -257,7 +257,7 @@ export function HeroSection() {
                           ekranach zostaje w jednej linii. */}
                       @airsquad_<wbr />akrobatyka
                     </div>
-                    <div className="mt-1 text-xs text-white/75">
+                    <div className="mt-1 text-sm leading-snug text-white/90">
                       Zobacz profil →
                     </div>
                   </div>

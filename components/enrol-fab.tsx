@@ -49,7 +49,7 @@ export function EnrolFab({ cities }: { cities: EnrolCity[] }) {
           type="button"
           onClick={() => (open ? closeAll() : setOpen(true))}
           aria-expanded={open}
-          className="flex items-center gap-2.5 rounded-full px-5 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.12em] text-white shadow-lg md:px-6"
+          className="flex items-center gap-2.5 rounded-full px-5 py-3.5 font-mono text-sm font-bold uppercase tracking-[0.12em] text-white shadow-lg md:px-6"
           style={{
             background: open
               ? 'oklch(0.35 0.05 290)'

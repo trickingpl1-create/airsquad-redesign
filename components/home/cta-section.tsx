@@ -40,7 +40,7 @@ export function CTASection({ cities }: { cities: EnrolCity[] }) {
       <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-14">
         {/* LEFT — heading + stats */}
         <div>
-          <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-violet-soft md:text-xs">
+          <p className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-violet-soft md:text-[13px]">
             Dołącz do treningu
           </p>
           <h2 className="display-bold mt-3 text-balance text-4xl text-foreground md:text-5xl lg:text-6xl" style={{ fontWeight: 400 }}>
@@ -57,7 +57,7 @@ export function CTASection({ cities }: { cities: EnrolCity[] }) {
               <div key={s.label}>
                 <dt className="sr-only">{s.label}</dt>
                 <dd className={`stat-number text-3xl md:text-4xl ${s.color}`} style={{ fontWeight: 400 }}>{s.value}</dd>
-                <div className="mt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+                <div className="mt-1 font-mono text-xs uppercase tracking-[0.14em] text-foreground/75">
                   {s.label}
                 </div>
               </div>

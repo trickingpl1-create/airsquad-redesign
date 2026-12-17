@@ -124,7 +124,7 @@ export function Header() {
             <ThemeToggleButton />
             <Link
               href="/kontakt"
-              className="flex items-center gap-1.5 rounded-full px-5 py-2 font-mono text-[10.5px] font-bold uppercase tracking-[0.12em] text-white transition-all hover:opacity-90"
+              className="flex items-center gap-1.5 rounded-full px-5 py-2 font-mono text-xs font-bold uppercase tracking-[0.12em] text-white transition-all hover:opacity-90"
               style={{
                 background: 'linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%)',
               }}

@@ -168,7 +168,7 @@ export function PricingSection({
         </div>
 
         <div className="mb-8">
-          <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-amber md:text-xs">
+          <p className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-amber md:text-[13px]">
             Wejścia jednorazowe
           </p>
           <h3 className="display-bold mt-3 text-balance text-3xl text-foreground md:text-4xl" style={{ fontWeight: 500 }}>
@@ -219,7 +219,7 @@ export function PricingSection({
         <div className="mt-24 overflow-hidden rounded-3xl border border-border bg-gradient-to-r from-emerald/10 to-cyan/10 p-10 md:p-14">
           <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-[1fr_1.2fr]">
             <div>
-              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-emerald md:text-xs">
+              <p className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-emerald md:text-[13px]">
                 Letnie przygody
               </p>
               <h3 className="display-bold mt-3 text-3xl text-foreground md:text-4xl" style={{ fontWeight: 400 }}>
@@ -231,7 +231,7 @@ export function PricingSection({
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link
                   href="/letni/"
-                  className="rounded-full px-6 py-3 font-mono text-xs font-bold uppercase tracking-[0.12em] text-white"
+                  className="rounded-full px-6 py-3 font-mono text-sm font-bold uppercase tracking-[0.12em] text-white"
                   style={{
                     background: 'linear-gradient(135deg, var(--emerald), var(--cyan))',
                   }}
@@ -242,7 +242,7 @@ export function PricingSection({
                     na stronach miast klik nic nie robił. */}
                 <Link
                   href="/obozy-sportowe/"
-                  className="rounded-full border border-emerald/40 bg-emerald/5 px-6 py-3 font-mono text-xs font-bold uppercase tracking-[0.12em] text-emerald hover:border-emerald/60"
+                  className="rounded-full border border-emerald/40 bg-emerald/5 px-6 py-3 font-mono text-sm font-bold uppercase tracking-[0.12em] text-emerald hover:border-emerald/60"
                 >
                   Dowiedz się więcej
                 </Link>

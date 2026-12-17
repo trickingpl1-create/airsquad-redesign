@@ -63,7 +63,7 @@ export function DisciplinesReveal({ disciplines }: { disciplines: readonly Disci
             className="halftone-overlay absolute inset-0 text-black opacity-[0.06]"
           />
           <span className="relative">
-            <span className="block font-mono text-[10px] tracking-[0.16em] text-cyan [text-shadow:0_1px_5px_rgba(0,0,0,0.9)]">
+            <span className="block font-mono text-xs tracking-[0.16em] text-cyan [text-shadow:0_1px_5px_rgba(0,0,0,0.9)]">
               {d.num} · {d.age}
             </span>
             <span
@@ -72,7 +72,7 @@ export function DisciplinesReveal({ disciplines }: { disciplines: readonly Disci
             >
               {d.name}
             </span>
-            <span className="mt-2 block max-w-[22rem] text-[13px] leading-relaxed text-white/95 [text-shadow:0_1px_6px_rgba(0,0,0,0.85)] transition-opacity duration-300 md:opacity-0 md:group-hover/slice:opacity-100 md:group-focus-visible/slice:opacity-100 motion-reduce:transition-none">
+            <span className="mt-2 block max-w-[22rem] text-[15px] leading-relaxed text-white [text-shadow:0_1px_6px_rgba(0,0,0,0.85)] transition-opacity duration-300 md:opacity-0 md:group-hover/slice:opacity-100 md:group-focus-visible/slice:opacity-100 motion-reduce:transition-none">
               {d.desc}
             </span>
           </span>

@@ -58,7 +58,7 @@ export function Footer() {
                 className="h-[64px] w-auto object-contain drop-shadow-[0_0_12px_rgba(168,85,247,0.45)]"
               />
             </Link>
-            <address className="mt-4 font-mono text-[11px] not-italic uppercase leading-[1.7] tracking-[0.1em] text-muted-foreground">
+            <address className="mt-4 font-mono text-xs not-italic uppercase leading-[1.7] tracking-[0.1em] text-foreground/75">
               ul. Wojtyły 227b/6
               <br />
               35-304 Rzeszów
@@ -90,7 +90,7 @@ export function Footer() {
                   <li key={link.label}>
                     <Link
                       href={link.href}
-                      className="font-mono text-[13px] text-foreground/80 transition-colors hover:text-cyan"
+                      className="font-mono text-sm text-foreground/85 transition-colors hover:text-cyan"
                     >
                       → {link.label}
                     </Link>
@@ -109,7 +109,7 @@ export function Footer() {
             nieklikalny na telefonach (zmierzone na produkcji 2026-10-08).
             Na desktopie kolizji nie ma — ikony siedzą wtedy po prawej stronie. */}
         <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-border pb-20 pt-7 md:pb-0 md:pr-48">
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground/70">
+          <p className="font-mono text-xs uppercase tracking-[0.14em] text-foreground/70">
             © {year} Air/Squad · Wszystkie prawa zastrzeżone
             {/* Zmiana/wycofanie zgody na cookies — polityka prywatności odsyła tutaj. */}
             <span aria-hidden> · </span>

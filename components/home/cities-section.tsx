@@ -61,7 +61,7 @@ export function CitiesSection() {
               <div className="display-bold mt-5 text-3xl text-foreground md:text-[2rem]">
                 {hall.city}
               </div>
-              <div className="mt-2 font-sans text-[13px] leading-snug text-muted-foreground">
+              <div className="mt-2 font-sans text-base leading-snug text-foreground/90 md:text-[17px]">
                 ↳ {hall.detail}
               </div>
             </Link>
@@ -80,7 +80,7 @@ export function CitiesSection() {
                 <div className="display-bold text-xl text-foreground md:text-2xl">
                   {c.city}
                 </div>
-                <div className="mt-2 font-sans text-xs leading-snug text-muted-foreground">
+                <div className="mt-2 font-sans text-[15px] leading-snug text-foreground/90">
                   ↳ {c.venue}
                 </div>
               </Link>
@@ -107,7 +107,7 @@ export function CitiesSection() {
             >
               Otwórz salę Air Squad
             </div>
-            <div className="mt-1 font-mono text-[11px] text-emerald/80">
+            <div className="mt-1 font-mono text-xs text-emerald">
               /franczyza/
             </div>
           </Link>

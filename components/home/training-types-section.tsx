@@ -85,7 +85,7 @@ export function TrainingTypesSection({ trainingTypes }: TrainingTypesSectionProp
                   >
                     {stat}
                   </div>
-                  <div className="mt-0.5 font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-muted-foreground">
+                  <div className="mt-0.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">
                     {statLabel}
                   </div>
                 </div>
@@ -108,12 +108,12 @@ export function TrainingTypesSection({ trainingTypes }: TrainingTypesSectionProp
                   {type.name}
                 </h3>
                 {type.description && (
-                  <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted-foreground">
+                  <p className="mt-2 line-clamp-3 text-[15px] leading-relaxed text-foreground/80">
                     {type.description}
                   </p>
                 )}
 
-                <div className="mt-5 flex items-center justify-between font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-muted-foreground transition-colors group-hover:text-foreground">
+                <div className="mt-5 flex items-center justify-between font-mono text-xs font-bold uppercase tracking-[0.12em] text-foreground/75 transition-colors group-hover:text-foreground">
                   <span>Czytaj więcej</span>
                   <span className="transition-transform group-hover:translate-x-1">→</span>
                 </div>

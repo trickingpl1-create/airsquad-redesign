@@ -55,7 +55,7 @@ export function SectionHeader({
       <div>
         <p
           className={cn(
-            'font-mono text-[11px] font-bold uppercase tracking-[0.18em] md:text-xs',
+            'font-mono text-xs font-bold uppercase tracking-[0.18em] md:text-[13px]',
             kickerColorClass,
           )}
         >
@@ -77,7 +77,7 @@ export function SectionHeader({
         </Heading>
       </div>
       {meta && (
-        <p className="max-w-xs font-mono text-xs text-muted-foreground md:text-right">
+        <p className="max-w-xs font-mono text-sm text-foreground/75 md:text-right">
           {meta}
         </p>
       )}

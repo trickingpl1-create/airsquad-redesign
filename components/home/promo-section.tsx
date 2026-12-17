@@ -62,7 +62,7 @@ export function PromoSection() {
                 }}
               />
 
-              <p className={`font-mono text-[11px] font-bold uppercase tracking-[0.18em] ${card.kickerColor} md:text-xs`}>
+              <p className={`font-mono text-xs font-bold uppercase tracking-[0.18em] ${card.kickerColor} md:text-[13px]`}>
                 {card.kicker}
               </p>
               
@@ -70,13 +70,13 @@ export function PromoSection() {
                 {card.title}
               </h3>
 
-              <p className="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
+              <p className="mt-3 max-w-md text-[15px] leading-relaxed text-foreground/80 md:text-base">
                 {card.desc}
               </p>
 
               <Link
                 href={card.href}
-                className="mt-5 inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-[0.12em] text-primary-foreground transition-transform hover:-translate-y-0.5"
+                className="mt-5 inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-mono text-sm font-bold uppercase tracking-[0.12em] text-primary-foreground transition-transform hover:-translate-y-0.5"
                 style={{
                   background: `linear-gradient(135deg, ${card.accentColor}, var(--accent))`,
                   boxShadow: `0 8px 24px color-mix(in oklch, ${card.accentColor} 30%, transparent)`,
