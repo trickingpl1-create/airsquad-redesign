@@ -23,10 +23,10 @@ export const CLUB_CONTACT = {
 
 /** Zasady płatności — treść oryginalna z airsquad.pl */
 export const PAYMENT_INFO = {
-  deadline: 'Płatność za zajęcia do 10. dnia każdego miesiąca.',
-  lateFee: 'Po terminie doliczane jest 30 zł.',
+  deadline: 'Płatność za zajęcia do 10. dnia każdego miesiąca, za bieżący miesiąc.',
+  lateFee: 'Po terminie obowiązuje pełna stawka z regulaminu (zwykle o 30 zł wyższa).',
   account:
-    'Przelew na konto Stowarzyszenia Air Squad — dane w potwierdzeniu zapisu AIPAX.',
+    'Zapłacisz przelewem, gotówką u trenera albo w aplikacji AIPAX — dane do przelewu są w potwierdzeniu zapisu.',
 } as const
 
 const WP_UPLOADS = 'https://airsquad.pl/wp-content/uploads'
@@ -88,7 +88,7 @@ export const FALLBACK_CITY_PAGES: Record<string, CityPage> = {
       {
         question: 'Ile kosztują zajęcia i jak płacić?',
         answer:
-          'Płatność za zajęcia do 10. dnia każdego miesiąca (po terminie doliczane jest 30 zł). Szczegóły płatności otrzymasz w potwierdzeniu zapisu AIPAX.',
+          'Płatność do 10. dnia każdego miesiąca za bieżący miesiąc — przelewem, gotówką u trenera albo w aplikacji AIPAX (dane do przelewu są w potwierdzeniu zapisu AIPAX). Po terminie obowiązuje pełna stawka: 270 zł zamiast 240 zł (2 treningi w tygodniu) i 310 zł zamiast 280 zł (3 treningi).',
       },
       {
         question: 'W czym dziecko ma ćwiczyć?',
@@ -210,7 +210,7 @@ export const FALLBACK_CITY_PAGES: Record<string, CityPage> = {
       },
       {
         question: 'Jak wyglądają płatności?',
-        answer: 'Płatność do 10. dnia miesiąca z góry (po terminie doliczane jest 30 zł), przelewem na konto Stowarzyszenia Air Squad.',
+        answer: 'Do 10. dnia miesiąca za bieżący miesiąc — przelewem, gotówką u trenera albo w aplikacji AIPAX (dane do przelewu są w potwierdzeniu zapisu AIPAX). Po terminie obowiązuje pełna stawka: 270 zł zamiast 240 zł (2 treningi w tygodniu), 310 zł zamiast 280 zł (3 treningi), 180 zł zamiast 150 zł w grupach raz w tygodniu.',
       },
     ],
     aipax_form_id: 'd6e6c70e-8b26-406e-8f0c-aa8e60d336d8',
@@ -296,7 +296,7 @@ export const FALLBACK_CITY_PAGES: Record<string, CityPage> = {
       },
       {
         question: 'Ile kosztują zajęcia i jak płacić?',
-        answer: 'Płatność do 10. dnia każdego miesiąca (po terminie +30 zł), przelewem na konto Stowarzyszenia Air Squad.',
+        answer: 'Do 10. dnia miesiąca za bieżący miesiąc — przelewem, gotówką u trenera albo w aplikacji AIPAX (dane do przelewu są w potwierdzeniu zapisu AIPAX). Po terminie obowiązuje pełna stawka, o 30 zł wyższa.',
       },
     ],
     aipax_form_id: 'f39a476f-ecf2-49e0-8f14-68aad8f6e0e8',
@@ -377,7 +377,7 @@ export const FALLBACK_CITY_PAGES: Record<string, CityPage> = {
       },
       {
         question: 'Jak płacić za zajęcia?',
-        answer: 'Do 10. dnia miesiąca przelewem na konto Stowarzyszenia Air Squad; po terminie doliczane jest 30 zł.',
+        answer: 'Do 10. dnia miesiąca za bieżący miesiąc — przelewem, gotówką u trenera albo w aplikacji AIPAX (dane do przelewu są w potwierdzeniu zapisu AIPAX). Po terminie obowiązuje pełna stawka: 150 zł zamiast 130 zł (1 trening w tygodniu) i 220 zł zamiast 190 zł (2 treningi).',
       },
     ],
     aipax_form_id: '6e3402f5-695a-41dd-92a1-790528a019b1',
@@ -456,7 +456,7 @@ export const FALLBACK_CITY_PAGES: Record<string, CityPage> = {
       },
       {
         question: 'Jak wyglądają płatności?',
-        answer: 'Do 10. dnia miesiąca za następny miesiąc (po terminie +30 zł) — przelew lub gotówka u trenera.',
+        answer: 'Do 10. dnia miesiąca za bieżący miesiąc — przelewem, gotówką u trenera albo w aplikacji AIPAX (dane do przelewu są w potwierdzeniu zapisu AIPAX). Po terminie obowiązuje pełna stawka, o 30 zł wyższa.',
       },
     ],
     aipax_form_id: '8454628d-c28f-4ccc-987f-74d0cc862f46',
@@ -527,7 +527,7 @@ export const FALLBACK_CITY_PAGES: Record<string, CityPage> = {
       },
       {
         question: 'Jak płacić za zajęcia?',
-        answer: 'Do 10. dnia miesiąca z góry (po terminie +30 zł), na konto Stowarzyszenia Air Squad.',
+        answer: 'Do 10. dnia miesiąca za bieżący miesiąc — przelewem, gotówką u trenera albo w aplikacji AIPAX (dane do przelewu są w potwierdzeniu zapisu AIPAX). Po terminie obowiązuje pełna stawka, o 30 zł wyższa.',
       },
     ],
     // Formularz AIPAX Pilzno istnieje, ale nie ma jeszcze aktywnych kursów
@@ -603,7 +603,7 @@ export const FALLBACK_CITY_PAGES: Record<string, CityPage> = {
       },
       {
         question: 'Jak wyglądają płatności?',
-        answer: 'Do 10. dnia miesiąca przelewem na konto Stowarzyszenia Air Squad; po terminie doliczane jest 30 zł.',
+        answer: 'Do 10. dnia miesiąca za bieżący miesiąc — przelewem, gotówką u trenera albo w aplikacji AIPAX (dane do przelewu są w potwierdzeniu zapisu AIPAX). Po terminie obowiązuje pełna stawka, o 30 zł wyższa.',
       },
     ],
     // Formularz z oryginalnej strony /tyczyn/ (WordPress, system AIPAX v1) —
