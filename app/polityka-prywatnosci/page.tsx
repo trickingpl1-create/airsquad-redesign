@@ -34,6 +34,7 @@ const SECTIONS: { heading: string; body: string[]; cookieButton?: boolean }[] = 
       'Zapisy na zajęcia, obozy i wydarzenia: imię i nazwisko uczestnika oraz rodzica/opiekuna, wiek uczestnika, numer telefonu i adres e-mail, wybrana lokalizacja i grupa. Dane podajesz w formularzu zapisów obsługiwanym przez zewnętrzny system rezerwacyjny AIPAX (aipax.pro). Podstawa: niezbędność do zawarcia i wykonania umowy o udział w zajęciach (art. 6 ust. 1 lit. b RODO).',
       'Zamówienia w sklepie klubowym: imię i nazwisko, adres e-mail, numer telefonu, zamówione produkty i Twoje uwagi do zamówienia. Służą do potwierdzenia i przekazania zamówienia — płatność następuje przy odbiorze u trenera, strona nie zbiera danych płatniczych. Podstawa: wykonanie umowy sprzedaży (art. 6 ust. 1 lit. b RODO).',
       'Czat z asystentem AI: treść pytań, które wpisujesz lub dyktujesz w okienku „Zapytaj Air Squad". Szczegóły w sekcji 3. Podstawa: nasz prawnie uzasadniony interes, czyli udzielanie odpowiedzi na pytania o zajęcia (art. 6 ust. 1 lit. f RODO).',
+      'Lista zainteresowanych franczyzą (formularz na stronie /franczyza/): imię i nazwisko, adres e-mail, opcjonalnie numer telefonu, miasto, informacja, kim jesteś (np. trener, klub, inwestor) i opcjonalna wiadomość. Dane z formularza wysyłamy e-mailem na skrzynkę Klubu (klub.airsquad@gmail.com) i używamy ich wyłącznie do kontaktu w sprawie oferty franczyzowej Air Squad — nie zapisujemy ich w bazie na stronie. Żeby chronić formularz przed nadużyciami, przez 1 dzień przechowujemy skrót kryptograficzny Twojego adresu IP. Podstawa: zgoda (art. 6 ust. 1 lit. a RODO), którą możesz wycofać w każdej chwili, pisząc na adres Klubu.',
       'Kontakt e-mailowy i telefoniczny: dane, które sam podasz w wiadomości. Podstawa: nasz prawnie uzasadniony interes, czyli obsługa korespondencji (art. 6 ust. 1 lit. f RODO).',
       'Statystyki odwiedzin i skuteczność reklam (Google Analytics, Meta Pixel): wyłącznie po wyrażeniu zgody w banerze cookies. Szczegóły w sekcji 7. Podstawa: zgoda (art. 6 ust. 1 lit. a RODO).',
       'Rozliczenia składek i opłat: dane niezbędne do wystawienia dokumentów księgowych. Podstawa: obowiązek prawny (art. 6 ust. 1 lit. c RODO).',
@@ -53,7 +54,7 @@ const SECTIONS: { heading: string; body: string[]; cookieButton?: boolean }[] = 
   {
     heading: '4. Komu przekazujemy dane',
     body: [
-      'Dane trafiają wyłącznie do podmiotów, które pomagają nam prowadzić Klub i działają na nasze zlecenie: operatora systemu zapisów AIPAX, dostawcy hostingu strony i poczty (cyber_Folks S.A.), dostawcy bazy danych sklepu (Supabase), dostawcy modelu AI obsługującego czat (Anthropic PBC), dostawcy narzędzia do zarządzania zgodami (Usercentrics A/S — Cookiebot), biura księgowego oraz — w zakresie e-maili — dostawcy skrzynki pocztowej (Google). Po wyrażeniu zgody na cookies dane o korzystaniu ze strony otrzymują także Google (Google Analytics, Google Tag Manager) i Meta Platforms (Meta Pixel).',
+      'Dane trafiają wyłącznie do podmiotów, które pomagają nam prowadzić Klub i działają na nasze zlecenie: operatora systemu zapisów AIPAX, dostawcy hostingu strony i poczty (cyber_Folks S.A.), dostawcy skrzynki e-mail Klubu (Google — Gmail), dostawcy bazy danych sklepu (Supabase), dostawcy modelu AI obsługującego czat (Anthropic PBC), dostawcy narzędzia do zarządzania zgodami (Usercentrics A/S — Cookiebot), biura księgowego oraz — w zakresie e-maili — dostawcy skrzynki pocztowej (Google). Po wyrażeniu zgody na cookies dane o korzystaniu ze strony otrzymują także Google (Google Analytics, Google Tag Manager) i Meta Platforms (Meta Pixel).',
       'Nie sprzedajemy danych i nie udostępniamy ich w celach marketingowych podmiotom trzecim.',
     ],
   },
@@ -66,7 +67,7 @@ const SECTIONS: { heading: string; body: string[]; cookieButton?: boolean }[] = 
   {
     heading: '6. Jak długo przechowujemy dane',
     body: [
-      'Dane z zapisów — przez czas udziału w zajęciach oraz okres przedawnienia ewentualnych roszczeń. Zamówienia ze sklepu — przez czas realizacji zamówienia oraz okres przedawnienia roszczeń, a dane potrzebne do rozliczeń — przez okres wymagany przepisami podatkowymi (5 lat). Korespondencję — do zakończenia sprawy, nie dłużej niż 2 lata. Statystyki techniczne czatu — do 12 miesięcy, skrót adresu IP — 1 dzień. Dane statystyczne Google Analytics — zgodnie z okresem ustawionym w usłudze, nie dłużej niż 14 miesięcy. Wizerunek — do wycofania zgody.',
+      'Dane z zapisów — przez czas udziału w zajęciach oraz okres przedawnienia ewentualnych roszczeń. Zamówienia ze sklepu — przez czas realizacji zamówienia oraz okres przedawnienia roszczeń, a dane potrzebne do rozliczeń — przez okres wymagany przepisami podatkowymi (5 lat). Korespondencję — do zakończenia sprawy, nie dłużej niż 2 lata. Zgłoszenia z listy zainteresowanych franczyzą — do wycofania zgody, nie dłużej niż 2 lata od ostatniego kontaktu. Statystyki techniczne czatu — do 12 miesięcy, skrót adresu IP — 1 dzień. Dane statystyczne Google Analytics — zgodnie z okresem ustawionym w usłudze, nie dłużej niż 14 miesięcy. Wizerunek — do wycofania zgody.',
     ],
   },
   {

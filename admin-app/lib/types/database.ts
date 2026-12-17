@@ -156,6 +156,22 @@ export interface Order {
   preferred_location?: Location
 }
 
+export type FranchiseLeadRole = 'trener' | 'klub' | 'inwestor' | 'inne'
+
+// Lista zainteresowanych franczyzą (scripts/006_franchise_leads.sql)
+export interface FranchiseLead {
+  id: string
+  created_at: string
+  name: string
+  email: string
+  phone: string | null
+  city: string
+  role: FranchiseLeadRole
+  message: string | null
+  consent: boolean
+  source: string | null
+}
+
 export interface ContentBlock {
   id: string
   page: string
@@ -387,6 +403,7 @@ export type TrainingSessionInput = Omit<TrainingSession, 'id' | 'created_at' | '
 export type CampInput = Omit<Camp, 'id' | 'created_at' | 'updated_at'>
 export type ProductInput = Omit<Product, 'id' | 'created_at' | 'updated_at'>
 export type OrderInput = Omit<Order, 'id' | 'order_number' | 'created_at' | 'updated_at' | 'preferred_location'>
+export type FranchiseLeadInput = Omit<FranchiseLead, 'id' | 'created_at'>
 export type ContentBlockInput = Omit<ContentBlock, 'id' | 'created_at' | 'updated_at'>
 export type InstagramPostInput = Omit<InstagramPost, 'id' | 'created_at'>
 

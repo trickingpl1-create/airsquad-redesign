@@ -25,3 +25,19 @@ export function trackEnrolOpen({ city, type, source }: EnrolTracking): void {
   w.dataLayer = w.dataLayer || []
   w.dataLayer.push({ event: 'enrol_open', enrol_city: city, enrol_type: type, enrol_source: source })
 }
+
+// Franczyza (/franczyza/): klik „Zapisz się na listę” w hero i udany zapis
+// na listę zainteresowanych. Bez danych osobowych — tylko rola.
+export function trackFranchiseCta(): void {
+  if (!hasStatisticsConsent()) return
+  const w = window as Window & { dataLayer?: unknown[] }
+  w.dataLayer = w.dataLayer || []
+  w.dataLayer.push({ event: 'franchise_cta' })
+}
+
+export function trackFranchiseLead({ role }: { role: string }): void {
+  if (!hasStatisticsConsent()) return
+  const w = window as Window & { dataLayer?: unknown[] }
+  w.dataLayer = w.dataLayer || []
+  w.dataLayer.push({ event: 'franchise_lead', franchise_role: role })
+}
