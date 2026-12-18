@@ -36,7 +36,7 @@ const SECTIONS: { heading: string; body: string[]; cookieButton?: boolean }[] = 
       'Czat z asystentem AI: treść pytań, które wpisujesz lub dyktujesz w okienku „Zapytaj Air Squad". Szczegóły w sekcji 3. Podstawa: nasz prawnie uzasadniony interes, czyli udzielanie odpowiedzi na pytania o zajęcia (art. 6 ust. 1 lit. f RODO).',
       'Lista zainteresowanych franczyzą (formularz na stronie /franczyza/): imię i nazwisko, adres e-mail, opcjonalnie numer telefonu, miasto, informacja, kim jesteś (np. trener, klub, inwestor) i opcjonalna wiadomość. Dane z formularza wysyłamy e-mailem na skrzynkę Klubu (klub.airsquad@gmail.com) i używamy ich wyłącznie do kontaktu w sprawie oferty franczyzowej Air Squad — nie zapisujemy ich w bazie na stronie. Żeby chronić formularz przed nadużyciami, przez 1 dzień przechowujemy skrót kryptograficzny Twojego adresu IP. Podstawa: zgoda (art. 6 ust. 1 lit. a RODO), którą możesz wycofać w każdej chwili, pisząc na adres Klubu.',
       'Kontakt e-mailowy i telefoniczny: dane, które sam podasz w wiadomości. Podstawa: nasz prawnie uzasadniony interes, czyli obsługa korespondencji (art. 6 ust. 1 lit. f RODO).',
-      'Statystyki odwiedzin i skuteczność reklam (Google Analytics, Meta Pixel): wyłącznie po wyrażeniu zgody w banerze cookies. Szczegóły w sekcji 7. Podstawa: zgoda (art. 6 ust. 1 lit. a RODO).',
+      'Statystyki odwiedzin, analiza korzystania ze strony i skuteczność reklam (Google Analytics, Microsoft Clarity, Meta Pixel): wyłącznie po wyrażeniu zgody w banerze cookies. Szczegóły w sekcji 7. Podstawa: zgoda (art. 6 ust. 1 lit. a RODO).',
       'Rozliczenia składek i opłat: dane niezbędne do wystawienia dokumentów księgowych. Podstawa: obowiązek prawny (art. 6 ust. 1 lit. c RODO).',
       'Wizerunek uczestników (zdjęcia i nagrania z zajęć, obozów i wydarzeń publikowane na stronie i w social mediach): wyłącznie na podstawie odrębnej zgody rodzica/opiekuna (art. 6 ust. 1 lit. a RODO). Zgodę można wycofać w każdej chwili.',
     ],
@@ -54,26 +54,27 @@ const SECTIONS: { heading: string; body: string[]; cookieButton?: boolean }[] = 
   {
     heading: '4. Komu przekazujemy dane',
     body: [
-      'Dane trafiają wyłącznie do podmiotów, które pomagają nam prowadzić Klub i działają na nasze zlecenie: operatora systemu zapisów AIPAX, dostawcy hostingu strony i poczty (cyber_Folks S.A.), dostawcy skrzynki e-mail Klubu (Google — Gmail), dostawcy bazy danych sklepu (Supabase), dostawcy modelu AI obsługującego czat (Anthropic PBC), dostawcy narzędzia do zarządzania zgodami (Usercentrics A/S — Cookiebot), biura księgowego oraz — w zakresie e-maili — dostawcy skrzynki pocztowej (Google). Po wyrażeniu zgody na cookies dane o korzystaniu ze strony otrzymują także Google (Google Analytics, Google Tag Manager) i Meta Platforms (Meta Pixel).',
+      'Dane trafiają wyłącznie do podmiotów, które pomagają nam prowadzić Klub i działają na nasze zlecenie: operatora systemu zapisów AIPAX, dostawcy hostingu strony i poczty (cyber_Folks S.A.), dostawcy skrzynki e-mail Klubu (Google — Gmail), dostawcy bazy danych sklepu (Supabase), dostawcy modelu AI obsługującego czat (Anthropic PBC), dostawcy narzędzia do zarządzania zgodami (Usercentrics A/S — Cookiebot), biura księgowego oraz — w zakresie e-maili — dostawcy skrzynki pocztowej (Google). Po wyrażeniu zgody na cookies dane o korzystaniu ze strony otrzymują także Google (Google Analytics, Google Tag Manager), Microsoft (Microsoft Clarity) i Meta Platforms (Meta Pixel).',
       'Nie sprzedajemy danych i nie udostępniamy ich w celach marketingowych podmiotom trzecim.',
     ],
   },
   {
     heading: '5. Przekazywanie danych poza Europejski Obszar Gospodarczy',
     body: [
-      'Część naszych dostawców (Anthropic, Google, Meta, Supabase) ma siedzibę lub serwery w Stanach Zjednoczonych. Przekazanie danych odbywa się na podstawie mechanizmów przewidzianych w rozdziale V RODO — decyzji Komisji Europejskiej w sprawie EU-US Data Privacy Framework (wobec certyfikowanych firm) lub standardowych klauzul umownych zatwierdzonych przez Komisję Europejską. Możesz poprosić nas o kopię stosowanych zabezpieczeń.',
+      'Część naszych dostawców (Anthropic, Google, Meta, Microsoft, Supabase) ma siedzibę lub serwery w Stanach Zjednoczonych. Przekazanie danych odbywa się na podstawie mechanizmów przewidzianych w rozdziale V RODO — decyzji Komisji Europejskiej w sprawie EU-US Data Privacy Framework (wobec certyfikowanych firm) lub standardowych klauzul umownych zatwierdzonych przez Komisję Europejską. Możesz poprosić nas o kopię stosowanych zabezpieczeń.',
     ],
   },
   {
     heading: '6. Jak długo przechowujemy dane',
     body: [
-      'Dane z zapisów — przez czas udziału w zajęciach oraz okres przedawnienia ewentualnych roszczeń. Zamówienia ze sklepu — przez czas realizacji zamówienia oraz okres przedawnienia roszczeń, a dane potrzebne do rozliczeń — przez okres wymagany przepisami podatkowymi (5 lat). Korespondencję — do zakończenia sprawy, nie dłużej niż 2 lata. Zgłoszenia z listy zainteresowanych franczyzą — do wycofania zgody, nie dłużej niż 2 lata od ostatniego kontaktu. Statystyki techniczne czatu — do 12 miesięcy, skrót adresu IP — 1 dzień. Dane statystyczne Google Analytics — zgodnie z okresem ustawionym w usłudze, nie dłużej niż 14 miesięcy. Wizerunek — do wycofania zgody.',
+      'Dane z zapisów — przez czas udziału w zajęciach oraz okres przedawnienia ewentualnych roszczeń. Zamówienia ze sklepu — przez czas realizacji zamówienia oraz okres przedawnienia roszczeń, a dane potrzebne do rozliczeń — przez okres wymagany przepisami podatkowymi (5 lat). Korespondencję — do zakończenia sprawy, nie dłużej niż 2 lata. Zgłoszenia z listy zainteresowanych franczyzą — do wycofania zgody, nie dłużej niż 2 lata od ostatniego kontaktu. Statystyki techniczne czatu — do 12 miesięcy, skrót adresu IP — 1 dzień. Dane statystyczne Google Analytics — zgodnie z okresem ustawionym w usłudze, nie dłużej niż 14 miesięcy. Dane Microsoft Clarity — odtworzenia wizyt do 30 dni, pozostałe statystyki do 13 miesięcy. Wizerunek — do wycofania zgody.',
     ],
   },
   {
     heading: '7. Pliki cookies i usługi zewnętrzne',
     body: [
-      'Przy pierwszej wizycie pokazujemy baner Cookiebot, w którym decydujesz, na co się zgadzasz. Pliki niezbędne (zapamiętanie Twojego wyboru w banerze) działają zawsze. Google Analytics i Meta Pixel uruchamiamy dopiero wtedy, gdy zaakceptujesz odpowiednią kategorię — bez zgody nie ładujemy ich wcale.',
+      'Przy pierwszej wizycie pokazujemy baner Cookiebot, w którym decydujesz, na co się zgadzasz. Pliki niezbędne (zapamiętanie Twojego wyboru w banerze) działają zawsze. Google Analytics, Microsoft Clarity i Meta Pixel uruchamiamy dopiero wtedy, gdy zaakceptujesz odpowiednią kategorię — bez zgody nie ładujemy ich wcale.',
+      'Microsoft Clarity pokazuje nam, jak odwiedzający korzystają ze strony: zapisuje ruchy myszy, kliknięcia i przewijanie, z których powstają mapy cieplne i odtworzenia wizyt. Treść wpisywana w formularze jest maskowana i nie trafia do Microsoftu. Używamy tych danych wyłącznie do poprawiania strony. Szczegóły: privacy.microsoft.com.',
       'Filmy w tle i odtwarzacze YouTube ładujemy z domeny youtube-nocookie.com, w trybie ograniczonego śledzenia. Elementy dostarczane przez podmioty zewnętrzne — widget zapisów AIPAX oraz osadzone treści z serwisów społecznościowych (Instagram, TikTok, Facebook) — mogą zapisywać własne pliki cookies zgodnie z politykami tych serwisów.',
       'Swoją decyzję możesz w każdej chwili zmienić lub wycofać — link „Ustawienia cookies" znajduje się w stopce każdej podstrony i poniżej. Plikami cookies możesz też zarządzać w ustawieniach przeglądarki.',
     ],

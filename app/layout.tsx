@@ -166,6 +166,54 @@ export default function RootLayout({
             }
           });
         `}</Script>
+        {/* Microsoft Clarity (nagrania sesji, heatmapy) — projekt „Air Squad"
+            na koncie Clarity, ID niżej. Wpięte bezpośrednio, nie przez GTM:
+            nie zależymy od dostępu do starego kontenera.
+
+            Zgoda: ten sam wzorzec co GTM — skrypt ładuje się dopiero po zgodzie
+            na „statistics". Od 31.10.2025 Clarity dla ruchu z EOG wymaga też jawnego
+            sygnału zgody (consentv2), inaczej działa bez ciasteczek i nie skleja
+            sesji — dlatego po załadowaniu przekazujemy stan zgód z Cookiebota.
+            Wycofanie zgody (CookiebotOnDecline) → clarity('consent', false),
+            które kasuje ciasteczka Clarity (_clck, _clsk).
+
+            Na stagingu Cookiebota nie ma (LOAD_COOKIEBOT), więc Clarity też tam
+            nie rusza — zbiera dane dopiero na produkcji. */}
+        <Script id="clarity-consented" strategy="afterInteractive">{`
+          function airsquadClarityConsent() {
+            var c = window.Cookiebot && window.Cookiebot.consent;
+            if (!c || !window.clarity) return;
+            window.clarity('consentv2', {
+              ad_Storage: c.marketing ? 'granted' : 'denied',
+              analytics_Storage: c.statistics ? 'granted' : 'denied'
+            });
+          }
+          function airsquadLoadClarity() {
+            if (window.__clarityLoaded) return;
+            window.__clarityLoaded = true;
+            (function(c,l,a,r,i,t,y){
+              c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+              t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;
+              y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+            })(window, document, 'clarity', 'script', 'zuz0ara8n2');
+            airsquadClarityConsent();
+          }
+          function airsquadClarityCheck() {
+            if (window.Cookiebot && window.Cookiebot.consent && window.Cookiebot.consent.statistics) {
+              airsquadLoadClarity();
+            }
+          }
+          airsquadClarityCheck();
+          window.addEventListener('CookiebotOnAccept', function () {
+            // Już załadowana (zmiana zgód w banerze) → tylko nowy sygnał zgody;
+            // inaczej ładowanie, które samo wysyła sygnał.
+            if (window.__clarityLoaded) airsquadClarityConsent();
+            else airsquadClarityCheck();
+          });
+          window.addEventListener('CookiebotOnDecline', function () {
+            if (window.clarity) window.clarity('consent', false);
+          });
+        `}</Script>
         <ThemeProvider
           attribute="class"
           defaultTheme="system"

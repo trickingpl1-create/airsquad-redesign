@@ -35,6 +35,7 @@ export function HeroSection() {
           poster="/video/hero-home-poster.webp"
           mobilePoster="/video/hero-home-poster-mobile.webp"
           className="pointer-events-none absolute inset-0 opacity-95"
+          pauseOffscreen={false}
         />
 
         {/* Darkening overlays */}

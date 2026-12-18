@@ -20,9 +20,12 @@ import { useEffect, useRef, useState } from 'react'
  * Kiedy film NIE startuje: prefers-reduced-motion (WCAG 2.2.2), tryb
  * oszczędzania danych, albo przeglądarka odmówi autoplay — zostaje poster.
  *
- * Pauza poza ekranem: obserwujemy najbliższą <section> (film w hero jest
- * `fixed`, więc sam z siebie zawsze jest „widoczny") — po jej opuszczeniu
+ * Pauza poza ekranem: obserwujemy najbliższą <section> — po jej opuszczeniu
  * film staje i nie dekoduje się pod kolejnymi sekcjami strony.
+ * WYJĄTEK — film `fixed` (hero strony głównej): prześwituje przez kolejne,
+ * przezroczyste sekcje (Lokalizacje, Jak zacząć…), więc opuszczenie własnej
+ * <section> NIE znaczy, że zniknął z ekranu. Pauza wg sekcji zamrażała go
+ * w tle Lokalizacji (zgłoszenie 2026-12-18) — dlatego pauseOffscreen={false}.
  */
 // Pliki kodujemy jako AV1 w WebM (najmniejsze) + H.264 w MP4 (zapas).
 // Pełny `codecs` w `type` jest konieczny: bez niego Safari bez dekodera AV1
@@ -39,6 +42,7 @@ export function LoopVideo({
   className,
   fadeMs = 900,
   activation = 'idle',
+  pauseOffscreen = true,
 }: {
   /** Ścieżka bez rozszerzenia, np. "/video/hero-home" → .webm (AV1) i .mp4 (H.264). */
   src: string
@@ -58,6 +62,12 @@ export function LoopVideo({
    *    przewinie do sekcji, nie pobiera z niej ani bajta.
    */
   activation?: 'idle' | 'visible'
+  /**
+   * Pauza, gdy najbliższa <section> wyjedzie z ekranu (domyślnie tak).
+   * false dla filmu `fixed`, który prześwituje przez kolejne sekcje.
+   * Kartę w tle i tak pauzuje sama przeglądarka.
+   */
+  pauseOffscreen?: boolean
 }) {
   const wrapRef = useRef<HTMLDivElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
@@ -114,7 +124,7 @@ export function LoopVideo({
   useEffect(() => {
     const video = videoRef.current
     const wrap = wrapRef.current
-    if (!mount || !video || !wrap || !('IntersectionObserver' in window)) return
+    if (!pauseOffscreen || !mount || !video || !wrap || !('IntersectionObserver' in window)) return
     const target = wrap.closest('section') ?? wrap
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) video.play().catch(() => {})
@@ -122,7 +132,7 @@ export function LoopVideo({
     })
     observer.observe(target)
     return () => observer.disconnect()
-  }, [mount])
+  }, [mount, pauseOffscreen])
 
   return (
     <div ref={wrapRef} aria-hidden className={className}>
