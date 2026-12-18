@@ -1,7 +1,5 @@
 import type { ReactNode } from 'react'
-import { BackgroundVideo } from '@/components/background-video'
-
-const YOUTUBE_ID = 'w4_uA0wOyak' // AIRMEETING 2026 (poziomy 16:9)
+import { LoopVideo } from '@/components/loop-video'
 
 /**
  * Pas sekcji z filmem w tle — ten sam efekt co hero na stronie głównej
@@ -21,20 +19,17 @@ export function SectionVideoBand({ children }: { children: ReactNode }) {
         aria-hidden
         className="pointer-events-none sticky top-0 -mb-[100vh] h-screen overflow-hidden"
       >
-        <div
-          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 scale-[1.4]"
-          style={{
-            width: 'max(100vw, calc(100vh * 16 / 9))',
-            height: 'max(100vh, calc(100vw * 9 / 16))',
-          }}
-        >
-          <BackgroundVideo
-            youtubeId={YOUTUBE_ID}
-            className="absolute inset-0 h-full w-full border-0 opacity-95"
-            title="Air Squad — tło sekcji: AIRMEETING 2026"
-            activation="visible"
-          />
-        </div>
+        {/* Wycinek 60–76 s filmu AIRMEETING 2026 (YouTube w4_uA0wOyak) z własnego
+            serwera. Film ma kinowe pasy 2,39:1 — w YouTube chowało je powiększenie
+            scale-[1.4], tu są wycięte już w plikach (kadr 16:9 i pionowy 9:16). */}
+        <LoopVideo
+          src="/video/band-airmeeting"
+          mobileSrc="/video/band-airmeeting-mobile"
+          poster="/video/band-airmeeting-poster.webp"
+          mobilePoster="/video/band-airmeeting-poster-mobile.webp"
+          activation="visible"
+          className="absolute inset-0 opacity-95"
+        />
         {/* Przyciemnienie dla czytelności treści nad filmem (jak w hero). */}
         <div
           className="absolute inset-0"

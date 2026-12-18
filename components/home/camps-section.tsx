@@ -1,10 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { LETNI_EVENT } from '@/lib/content/letni'
-import { BackgroundVideo } from '@/components/background-video'
-
-// Ta sama zajawka co na /letni/ (lib/content/letni.ts → LETNI_EVENT.youtubeId)
-const AIRCAMP_YOUTUBE_ID = '-P1J3YntBpY'
+import { LoopVideo } from '@/components/loop-video'
 
 const attractions = [
   { label: 'Longboardy', accent: 'var(--cyan)' },
@@ -87,17 +84,17 @@ export function CampsSection() {
           'radial-gradient(ellipse at 25% 30%, color-mix(in oklch, var(--primary) 32%, transparent), transparent 50%), radial-gradient(ellipse at 75% 70%, color-mix(in oklch, var(--accent) 28%, transparent), transparent 50%), var(--background)',
       }}
     >
-      {/* Wideo w tle (zamiast statycznego zdjęcia) — ta sama zajawka co na /letni/,
-          zapętlone i wyciszone; object-fit: cover kadruje iframe pod wysokość sekcji
-          (nie viewportu), więc działa niezależnie od tego, ile treści jest poniżej. */}
-      <div aria-hidden className="absolute inset-0 overflow-hidden">
-        <BackgroundVideo
-          youtubeId={AIRCAMP_YOUTUBE_ID}
-          className="pointer-events-none absolute inset-0 h-full w-full scale-150 border-0 opacity-70 md:scale-100"
-          title="Air Camp 2027 — wideo w tle"
-          activation="visible"
-        />
-      </div>
+      {/* Wideo w tle — wycinek 162–178 s zajawki AIR CAMP 2024 (YouTube -P1J3YntBpY,
+          ta sama co na /letni/): airtrack nad jeziorem. Z własnego serwera, z kadrem
+          na start; na telefonie pionowa wersja zamiast powiększania poziomego filmu. */}
+      <LoopVideo
+        src="/video/camps-aircamp"
+        mobileSrc="/video/camps-aircamp-mobile"
+        poster="/video/camps-aircamp-poster.webp"
+        mobilePoster="/video/camps-aircamp-poster-mobile.webp"
+        activation="visible"
+        className="pointer-events-none absolute inset-0 overflow-hidden opacity-70"
+      />
       <div
         aria-hidden
         className="halftone-overlay absolute inset-0 text-cyan opacity-[0.06]"

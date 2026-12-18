@@ -38,6 +38,7 @@ export function LoopVideo({
   mobilePoster,
   className,
   fadeMs = 900,
+  activation = 'idle',
 }: {
   /** Ścieżka bez rozszerzenia, np. "/video/hero-home" → .webm (AV1) i .mp4 (H.264). */
   src: string
@@ -49,6 +50,14 @@ export function LoopVideo({
   mobilePoster?: string
   className?: string
   fadeMs?: number
+  /**
+   * Kiedy montować film:
+   *  • 'idle' (domyślnie, hero) — po load i chwili bezczynności przeglądarki;
+   *  • 'visible' (sekcje niżej) — gdy sekcja zbliża się do ekranu (pół ekranu
+   *    zapasu). Poster ładuje się wtedy leniwie, więc wizyta, która nie
+   *    przewinie do sekcji, nie pobiera z niej ani bajta.
+   */
+  activation?: 'idle' | 'visible'
 }) {
   const wrapRef = useRef<HTMLDivElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
@@ -58,12 +67,28 @@ export function LoopVideo({
   const [mount, setMount] = useState<string | null>(null)
   const [playing, setPlaying] = useState(false)
 
-  // 1) Kiedy w ogóle montować <video>: po load + bezczynności, nie w trakcie LCP.
+  // 1) Kiedy w ogóle montować <video>: po load + bezczynności (nie w trakcie LCP),
+  //    a w trybie 'visible' dopiero przy zbliżeniu sekcji do ekranu.
   useEffect(() => {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const saveData =
       (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true
     if (reducedMotion || saveData) return
+
+    const pick = () => (mobileSrc && window.matchMedia(MOBILE_QUERY).matches ? mobileSrc : src)
+    const wrap = wrapRef.current
+    if (activation === 'visible' && wrap && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry.isIntersecting) return
+          observer.disconnect()
+          setMount(pick())
+        },
+        { rootMargin: '50% 0px' },
+      )
+      observer.observe(wrap.closest('section') ?? wrap)
+      return () => observer.disconnect()
+    }
 
     const w = window as Window & {
       requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number
@@ -71,8 +96,7 @@ export function LoopVideo({
     }
     let idleId = 0
     let timer = 0
-    const start = () =>
-      setMount(mobileSrc && window.matchMedia(MOBILE_QUERY).matches ? mobileSrc : src)
+    const start = () => setMount(pick())
     const schedule = () => {
       if (w.requestIdleCallback) idleId = w.requestIdleCallback(start, { timeout: 2500 })
       else timer = window.setTimeout(start, 1200)
@@ -84,7 +108,7 @@ export function LoopVideo({
       if (idleId && w.cancelIdleCallback) w.cancelIdleCallback(idleId)
       if (timer) window.clearTimeout(timer)
     }
-  }, [src, mobileSrc])
+  }, [src, mobileSrc, activation])
 
   // 2) Pauza, gdy sekcja z filmem wyjedzie z ekranu; wznowienie po powrocie.
   useEffect(() => {
@@ -108,6 +132,7 @@ export function LoopVideo({
         <img
           src={poster}
           alt=""
+          loading={activation === 'visible' ? 'lazy' : undefined}
           decoding="async"
           className="absolute inset-0 h-full w-full object-cover"
         />
