@@ -37,8 +37,12 @@ git log --oneline HEAD..@{u}   # co przyszło z serwera na bieżącą gałąź
   co przyszło (kto, czego dotyczy). Gdy fast-forward się nie da (rozjazd z lokalnymi
   commitami) albo pull zderzyłby się z niezacommitowanymi zmianami — zatrzymaj się
   i zapytaj.
-- Pulluj **bieżącą gałąź** (dziś `static-export`), nie `main` — `origin/main` stoi
-  od sierpnia 2026 i `git pull origin main` wciągnąłby stary stan.
+- Pulluj **bieżącą gałąź**. Od 2026-12-18 `main` i `static-export` wskazują ten sam
+  stan (`main` przesunięty fast-forwardem), ale pracuje się dalej na `static-export`.
+  Gdy na niej powstaną nowe commity, `main` zostaje w tyle aż do kolejnego
+  wyrównania — wtedy `git pull origin main` wciągnąłby stary stan. `main`
+  wyrównuj tylko fast-forwardem (`git push origin static-export:main`) i tylko na
+  polecenie użytkownika.
 - Przed każdym wdrożeniem (staging/produkcja) sprawdź to jeszcze raz, nawet jeśli
   było sprawdzone na początku rozmowy.
 
