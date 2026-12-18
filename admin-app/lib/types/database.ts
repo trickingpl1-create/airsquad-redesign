@@ -325,6 +325,9 @@ export interface Event {
   /** Pełny film z poprzedniej edycji z rozdziałami — sekcja #film. */
   premiere?: {
     youtubeId: string
+    /** Kadr przed kliknięciem ▶ z własnego serwera (z wariantami w
+     *  lib/images/variants.ts). Bez niego: maxresdefault.jpg z i.ytimg.com. */
+    poster?: string
     title: string
     /** Data premiery (ISO). */
     date: string

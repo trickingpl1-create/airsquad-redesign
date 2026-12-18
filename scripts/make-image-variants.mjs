@@ -47,6 +47,32 @@ const ZADANIA_PLIKI = [
   { file: 'old-site/dzieci-airtrack.webp', widths: [400, 800], quality: 72 },
   { file: 'old-site/hala-airspace.webp', widths: [280, 560], quality: 72 },
   { file: 'hero/instagram.webp', widths: [240, 480], quality: 72 },
+  // /letni/ (i te same zdjęcia na głównej): kafelki atrakcji ~350 px, karty
+  // rozdziałów filmu ≤440 px, galeria ≤1/3 kontenera. Oryginały 1600 px po
+  // 190–320 kB — Lighthouse liczył ~1,9 MB nadmiaru na jednej odsłonie.
+  // Mapa wariantów dla komponentów: lib/images/variants.ts (trzymać w zgodzie).
+  { file: 'old-site/longboard.jpg', widths: [480, 960], quality: 72 },
+  { file: 'old-site/dorosli-ekipa.jpg', widths: [480, 960], quality: 72 },
+  { file: 'old-site/aircamp-wodny.webp', widths: [480, 960], quality: 72 },
+  { file: 'old-site/mlodziez-oboz.webp', widths: [480, 960], quality: 72 },
+  { file: 'letni/galeria-paintball.jpg', widths: [480, 960], quality: 72 },
+  { file: 'letni/galeria-akro.jpg', widths: [480, 960], quality: 72 },
+  { file: 'letni/galeria-kajaki.jpg', widths: [480, 960], quality: 72 },
+  { file: 'letni/akro-airmeeting.webp', widths: [480], quality: 72 },
+  { file: 'letni/taniec-airmeeting.webp', widths: [480], quality: 72 },
+  // Tło hero /letni/ na całą szerokość, pod gradientem.
+  { file: 'letni/hero.webp', widths: [800, 1280], quality: 70 },
+  // Kadr filmu premierowego zamiast maxresdefault.jpg z i.ytimg.com (449 kB,
+  // wyświetlany na ~360 px). Źródło: miniatura filmu sua-i7vdkZs z YouTube.
+  { file: 'letni/film-premiera.jpg', widths: [640, 960], quality: 62 },
+  // Hero /akrobatyka/ (CoverImage priority). Pobierało się też na KAŻDEJ
+  // podstronie: link „akrobatyka” w stopce wstępnie renderuje stronę docelową
+  // (prefetch Next), a z nią to zdjęcie — 162 kB przy dojściu do stopki.
+  { file: 'akrobatyka/hero-salto.webp', widths: [800, 1280], quality: 70 },
+  // Kadr filmu na /airnocka/ (YouTubeFacade, do 1150 px szerokości na
+  // desktopie). Miniatura hqdefault.jpg z i.ytimg.com ma 480 px — była rozmyta.
+  // Źródło: maxresdefault filmu HDsJ4MABaCk.
+  { file: 'airnocka/film.jpg', widths: [640, 960, 1280], quality: 62 },
 ]
 
 const ZADANIA = [
@@ -153,6 +179,15 @@ await wypalPoswiate({
 await wypalPoswiate({
   file: 'aircamp-2026-logo.webp', out: 'aircamp-2026-logo-glow', pad: 100, sigma: 47,
   rgb: { r: 16, g: 185, b: 129 }, alpha: 0.4, widths: [640, 1040],
+})
+// components/seo/camp-view.tsx (hero /letni/) — pomarańczowa poświata zamiast
+// CSS drop-shadow(0 0 34px rgba(249,115,22,.5)) przy logo 440 px wysokości:
+// 17 px CSS × 880/440 = 34 px źródła. Logo stoi w pierwszym ekranie, więc filtr
+// kosztował przy każdym malowaniu. Szerokości: telefon ~345 px (×2–3),
+// desktop ~760 px.
+await wypalPoswiate({
+  file: 'aircamp-2026-logo.webp', out: 'aircamp-2026-logo-glow-orange', pad: 100, sigma: 34,
+  rgb: { r: 249, g: 115, b: 22 }, alpha: 0.5, widths: [480, 720, 960],
 })
 
 console.log(`warianty: ${zrobione} wygenerowane, ${pominiete} aktualne`)

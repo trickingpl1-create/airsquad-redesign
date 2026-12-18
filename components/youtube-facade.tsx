@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { Play } from 'lucide-react'
+import { variantSrc, variantSrcSet } from '@/lib/images/variants'
 
 /**
  * Fasada filmu YouTube: do kliknięcia pokazuje tylko miniaturę (zwykły obrazek,
@@ -16,6 +17,8 @@ export function YouTubeFacade({
   title,
   className = '',
   ccLang,
+  poster,
+  sizes = '(min-width: 768px) 50vw, 100vw',
 }: {
   youtubeId: string
   title: string
@@ -23,6 +26,11 @@ export function YouTubeFacade({
   /** Kod języka napisów (np. 'pl') — włącza napisy i ustawia je jako domyślne.
       Działa tylko, gdy film ma napisy w tym języku (własne lub auto-tłumaczone). */
   ccLang?: string
+  /** Kadr z własnego serwera (z wariantami w lib/images/variants.ts) zamiast
+      hqdefault.jpg z YouTube — ostrzejszy przy dużym odtwarzaczu. */
+  poster?: string
+  /** Szerokość wyświetlania dla srcset postera. */
+  sizes?: string
 }) {
   const [playing, setPlaying] = useState(false)
   const frameRef = useRef<HTMLIFrameElement>(null)
@@ -59,10 +67,12 @@ export function YouTubeFacade({
     >
       {/* eslint-disable-next-line @next/next/no-img-element -- eksport statyczny, images.unoptimized */}
       <img
-        src={`https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`}
+        src={poster ? variantSrc(poster) : `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`}
+        srcSet={poster ? variantSrcSet(poster) : undefined}
+        sizes={poster ? sizes : undefined}
         alt=""
-        width={480}
-        height={360}
+        width={poster ? 1280 : 480}
+        height={poster ? 720 : 360}
         loading="lazy"
         decoding="async"
         className="absolute inset-0 h-full w-full object-cover opacity-90 transition-opacity group-hover:opacity-100"

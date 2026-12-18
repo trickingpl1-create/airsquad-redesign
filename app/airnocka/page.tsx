@@ -341,6 +341,8 @@ export default function AirNockaPage() {
                 youtubeId="HDsJ4MABaCk"
                 title="AkroNocki — film"
                 ccLang="pl"
+                poster="/images/airnocka/film.jpg"
+                sizes="(min-width: 1280px) 1152px, calc(100vw - 48px)"
               />
             </div>
           </div>

@@ -346,7 +346,7 @@ export function CityPageView({ data: city, currentPath, parents = [] }: CityView
                     <>
                       {/* Poster pod iframe'em na czas ładowania playera */}
                       {city.hero_image_url && (
-                        <CoverImage src={city.hero_image_url} priority />
+                        <CoverImage src={city.hero_image_url} sizes="100vw" priority />
                       )}
                       <BackgroundVideo
                         youtubeId={city.hero_youtube_id}

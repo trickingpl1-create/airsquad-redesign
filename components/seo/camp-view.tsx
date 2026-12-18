@@ -155,7 +155,7 @@ export function CampView({ data: camp, currentPath, parents = [] }: CampViewProp
 
         {/* Hero */}
         <section className="relative mt-6 overflow-hidden">
-          {camp.image_url && <CoverImage src={camp.image_url} priority />}
+          {camp.image_url && <CoverImage src={camp.image_url} sizes="100vw" priority />}
           <div
             aria-hidden
             className="absolute inset-0"
@@ -176,14 +176,28 @@ export function CampView({ data: camp, currentPath, parents = [] }: CampViewProp
                 </span>
               </div>
             )}
-            <Image
-              src="/images/aircamp-2026-logo.webp"
-              alt="Air Camp 2027"
-              width={782}
-              height={600}
-              className="mx-auto mb-5 h-[200px] w-auto object-contain drop-shadow-[0_0_34px_rgba(249,115,22,0.5)] md:h-[440px]"
-              priority
-            />
+            {/* Poświata wypalona w pliku (scripts/make-image-variants.mjs,
+                aircamp-2026-logo-glow-orange), nie CSS drop-shadow — filtr na
+                elemencie LCP liczył się przy każdym malowaniu, a oryginał
+                1320×880 (179 kB) szedł też na telefony. Plik 1520×1080 = logo
+                + 100 px marginesu na poświatę z każdej strony; pudełko trzyma
+                dawne 200/440 px wysokości, obraz jest wyższy o margines
+                (1080/880 = 122,73%), więc samo logo ma ten sam rozmiar,
+                a poświata wystaje poza pudełko (wyśrodkowana przez flex). */}
+            <div className="mb-5 flex h-[200px] items-center justify-center md:h-[440px]">
+              {/* eslint-disable-next-line @next/next/no-img-element -- srcset przy images.unoptimized */}
+              <img
+                src="/images/aircamp-2026-logo-glow-orange-w480.webp"
+                srcSet="/images/aircamp-2026-logo-glow-orange-w480.webp 480w, /images/aircamp-2026-logo-glow-orange-w720.webp 720w, /images/aircamp-2026-logo-glow-orange-w960.webp 960w"
+                sizes="(min-width: 768px) 760px, 346px"
+                alt="Air Camp 2027"
+                width={1520}
+                height={1080}
+                fetchPriority="high"
+                className="pointer-events-none w-auto max-w-none shrink-0"
+                style={{ height: '122.73%' }}
+              />
+            </div>
             <h1
               className="display-italic m-0 text-5xl leading-[1] text-white md:text-7xl"
               style={{ fontWeight: 400 }}
@@ -359,7 +373,7 @@ export function CampView({ data: camp, currentPath, parents = [] }: CampViewProp
                     className="relative flex flex-col overflow-hidden rounded-[20px] border p-6"
                     style={{ borderColor: `color-mix(in oklch, ${card.accent} 40%, transparent)` }}
                   >
-                    <CoverImage src={card.img} className="opacity-55" />
+                    <CoverImage src={card.img} sizes="(min-width: 1280px) 290px, (min-width: 768px) 22vw, calc(50vw - 40px)" className="opacity-55" />
                     <div
                       aria-hidden
                       className="absolute inset-0"

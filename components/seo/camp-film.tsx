@@ -12,6 +12,7 @@ import {
 } from '@/lib/camp-film'
 import type { Event as CampEvent } from '@/lib/types/database'
 import { CoverImage } from '@/components/cover-image'
+import { variantSrc, variantSrcSet } from '@/lib/images/variants'
 
 type Premiere = NonNullable<CampEvent['premiere']>
 
@@ -173,7 +174,7 @@ export function PromoGate({
  * iframe z parametrem start.
  */
 export function PremiereFilm({ premiere }: { premiere: Premiere }) {
-  const { youtubeId, chapters } = premiere
+  const { youtubeId, chapters, poster } = premiere
   const [sel, setSel] = useState<SeekDetail | null>(null)
   const [playing, setPlaying] = useState(false)
   const [nonce, setNonce] = useState(0)
@@ -281,8 +282,13 @@ export function PremiereFilm({ premiere }: { premiere: Premiere }) {
               className="group absolute inset-0 flex cursor-pointer flex-col items-center justify-center gap-4 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-amber"
             >
               {/* eslint-disable-next-line @next/next/no-img-element -- eksport statyczny, images.unoptimized */}
+              {/* Kadr z własnego serwera (warianty WebP), gdy treść go podaje;
+                  maxresdefault.jpg z i.ytimg.com ważył 449 kB przy ~360 px
+                  wyświetlania i miał 2 h cache. */}
               <img
-                src={`https://i.ytimg.com/vi/${youtubeId}/maxresdefault.jpg`}
+                src={poster ? variantSrc(poster) : `https://i.ytimg.com/vi/${youtubeId}/maxresdefault.jpg`}
+                srcSet={poster ? variantSrcSet(poster) : undefined}
+                sizes={poster ? '(min-width: 768px) 768px, 100vw' : undefined}
                 alt=""
                 width={1280}
                 height={720}
@@ -468,7 +474,7 @@ function ChapterFilmstrip({
                 }`}
               >
                 <span className="relative block aspect-video overflow-hidden">
-                  <CoverImage src={h.img} className="opacity-85 transition-opacity group-hover:opacity-100" />
+                  <CoverImage src={h.img} sizes="(min-width: 1280px) 440px, (min-width: 768px) 400px, calc(100vw - 64px)" className="opacity-85 transition-opacity group-hover:opacity-100" />
                   <span
                     aria-hidden
                     className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/60"

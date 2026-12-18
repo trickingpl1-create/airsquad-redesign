@@ -63,6 +63,8 @@ export const LETNI_EVENT: Event = {
   // filmu na YouTube — jeśli klient je tam zmieni, zsynchronizuj tę listę.
   premiere: {
     youtubeId: 'sua-i7vdkZs',
+    // Miniatura filmu z YouTube przeniesiona na nasz serwer (warianty WebP).
+    poster: '/images/letni/film-premiera.jpg',
     title: 'Air Camp 2026 — film z obozu',
     date: '2026-10-17',
     durationSec: 780,

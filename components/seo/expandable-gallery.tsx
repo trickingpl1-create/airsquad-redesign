@@ -1,6 +1,13 @@
 'use client'
 
 import { useState } from 'react'
+import { imageAttrs } from '@/lib/images/variants'
+
+// srcset + width/height z lib/images/variants.ts: kafelki mają ≤1/3 kontenera,
+// a oryginały 1600 px. width/height rezerwują proporcje przed pobraniem;
+// w-full, bo z atrybutem width obraz chciałby mieć 1600 px szerokości.
+const SIZES_MAIN = '(min-width: 640px) 33vw, 100vw'
+const SIZES_WIDE = '(min-width: 640px) 66vw, 100vw'
 
 // Galeria obozu Air Camp — pierwsze 4 zdjęcia zawsze widoczne (masonry),
 // reszta montuje się dopiero po kliknięciu "Pokaż więcej zdjęć" (część
@@ -22,29 +29,35 @@ export function ExpandableGallery({
         {featured[0] && (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            src={featured[0]}
+            {...imageAttrs(featured[0])}
+            sizes={SIZES_MAIN}
             alt={`${cityLabel} — galeria`}
             loading="lazy"
-            className="min-h-[220px] rounded-3xl object-cover sm:row-span-2 sm:h-full"
+            decoding="async"
+            className="h-auto min-h-[220px] w-full rounded-3xl object-cover sm:row-span-2 sm:h-full"
           />
         )}
         {featured.slice(1, 3).map((src) => (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             key={src}
-            src={src}
+            {...imageAttrs(src)}
+            sizes={SIZES_MAIN}
             alt={`${cityLabel} — galeria`}
             loading="lazy"
-            className="min-h-[160px] rounded-3xl object-cover sm:h-full"
+            decoding="async"
+            className="h-auto min-h-[160px] w-full rounded-3xl object-cover sm:h-full"
           />
         ))}
         {featured[3] && (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            src={featured[3]}
+            {...imageAttrs(featured[3])}
+            sizes={SIZES_WIDE}
             alt={`${cityLabel} — galeria`}
             loading="lazy"
-            className="min-h-[160px] rounded-3xl object-cover sm:col-span-2 sm:h-full"
+            decoding="async"
+            className="h-auto min-h-[160px] w-full rounded-3xl object-cover sm:col-span-2 sm:h-full"
           />
         )}
       </div>
@@ -55,10 +68,12 @@ export function ExpandableGallery({
             // eslint-disable-next-line @next/next/no-img-element
             <img
               key={src}
-              src={src}
+              {...imageAttrs(src)}
+              sizes="(min-width: 640px) 33vw, 50vw"
               alt={`${cityLabel} — galeria`}
               loading="lazy"
-              className="min-h-[180px] rounded-3xl object-cover"
+              decoding="async"
+              className="h-auto min-h-[180px] w-full rounded-3xl object-cover"
             />
           ))}
         </div>

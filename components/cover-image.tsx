@@ -30,9 +30,15 @@
 // DOSTĘPNOŚĆ: to dekoracja, nie treść — stąd `alt=""` i `aria-hidden`.
 // Czytniki ekranu pomijały tła CSS i mają je pomijać dalej.
 //
+// WARIANTY: gdy `srcSet` nie jest podany, a dla `src` istnieją warianty
+// (lib/images/variants.ts), srcset dobiera się sam. Podaj wtedy `sizes` —
+// domyślne „50vw na desktopie, 100vw na telefonie” są ostrożne (raczej za duże).
+//
 // Zwykły <img>, nie next/image: `images.unoptimized: true` (wymuszone przez
 // `output: 'export'`) sprawia, że next/image i tak nie generuje srcset —
 // dokładałby tylko opakowanie bez korzyści.
+
+import { variantSrc, variantSrcSet } from '@/lib/images/variants'
 
 type CoverImageProps = {
   src: string
@@ -65,11 +71,13 @@ export function CoverImage({
   srcSet,
   sizes,
 }: CoverImageProps) {
+  const autoSrcSet = srcSet ? undefined : variantSrcSet(src)
+  const finalSrcSet = srcSet ?? autoSrcSet
   return (
     <img
-      src={src}
-      srcSet={srcSet}
-      sizes={srcSet ? sizes : undefined}
+      src={autoSrcSet ? variantSrc(src) : src}
+      srcSet={finalSrcSet}
+      sizes={finalSrcSet ? (sizes ?? '(min-width: 768px) 50vw, 100vw') : undefined}
       alt=""
       aria-hidden
       loading={priority || eager ? 'eager' : 'lazy'}

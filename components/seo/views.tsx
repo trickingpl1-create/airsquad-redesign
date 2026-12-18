@@ -102,7 +102,7 @@ export function DisciplineView({
         {/* Hero Section */}
         {discipline.hero_image_url ? (
           <div className="relative h-64 overflow-hidden md:h-96">
-            <CoverImage src={discipline.hero_image_url} priority />
+            <CoverImage src={discipline.hero_image_url} sizes="100vw" priority />
             <div className="absolute inset-0 bg-gradient-to-b from-background/40 to-background" />
             <div className="container mx-auto px-4 relative flex h-full flex-col justify-center">
               <h1 className="text-4xl font-bold text-white md:text-5xl">
@@ -471,7 +471,7 @@ export function EventView({
               górnego narożnika pliku 1600 px. `object-cover` pokazuje całe
               zdjęcie, tak jak w pozostałych hero. */}
           {event.image_url && (
-            <CoverImage src={event.image_url} priority className="opacity-30" />
+            <CoverImage src={event.image_url} sizes="100vw" priority className="opacity-30" />
           )}
           <div className="container mx-auto px-4 relative flex h-full flex-col justify-center">
             <h1 className="text-4xl font-bold text-white md:text-5xl">
