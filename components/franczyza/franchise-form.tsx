@@ -120,16 +120,26 @@ export function FranchiseForm({ variant = 'full' }: { variant?: 'compact' | 'ful
     errors[k] ? { 'aria-invalid': true, 'aria-describedby': `${id}-${k}-err` } : {}
 
   return (
-    <form onSubmit={onSubmit} noValidate className="space-y-4">
+    // WebMCP (lib/webmcp.ts): agent może WYPEŁNIĆ zgłoszenie, ale bez
+    // toolautosubmit — dane osobowe wysyła człowiek, klikając przycisk.
+    // `required` opisuje agentowi pola obowiązkowe; walidację i tak robimy sami
+    // (noValidate), z komunikatami pod polami.
+    <form
+      onSubmit={onSubmit}
+      noValidate
+      toolname="franchise_application"
+      tooldescription="Wypełnia zgłoszenie zainteresowania franczyzą Air Squad (otwarcie sekcji klubu w nowym mieście). Wysyła je użytkownik."
+      className="space-y-4"
+    >
       <div className={compact ? 'space-y-4' : 'grid gap-4 md:grid-cols-2'}>
         <div>
           <label htmlFor={`${id}-name`} className={labelCls}>Imię i nazwisko</label>
-          <input id={`${id}-name`} name="name" autoComplete="name" className={inputCls} {...aria('name')} />
+          <input id={`${id}-name`} name="name" required autoComplete="name" className={inputCls} {...aria('name')} />
           {err('name')}
         </div>
         <div>
           <label htmlFor={`${id}-email`} className={labelCls}>E-mail</label>
-          <input id={`${id}-email`} name="email" type="email" autoComplete="email" className={inputCls} {...aria('email')} />
+          <input id={`${id}-email`} name="email" type="email" required autoComplete="email" className={inputCls} {...aria('email')} />
           {err('email')}
         </div>
         {!compact && (
@@ -142,7 +152,7 @@ export function FranchiseForm({ variant = 'full' }: { variant?: 'compact' | 'ful
         )}
         <div>
           <label htmlFor={`${id}-city`} className={labelCls}>Miasto</label>
-          <input id={`${id}-city`} name="city" autoComplete="address-level2" className={inputCls} {...aria('city')} />
+          <input id={`${id}-city`} name="city" required autoComplete="address-level2" className={inputCls} {...aria('city')} />
           {err('city')}
         </div>
         <div className={compact ? '' : 'md:col-span-2'}>
@@ -150,6 +160,7 @@ export function FranchiseForm({ variant = 'full' }: { variant?: 'compact' | 'ful
           <select
             id={`${id}-role`}
             name="role"
+            required
             value={role}
             onChange={(e) => {
               setRole(e.target.value as FranchiseLeadRole)
@@ -183,7 +194,7 @@ export function FranchiseForm({ variant = 'full' }: { variant?: 'compact' | 'ful
       <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
         <label>
           Strona www
-          <input name="website" tabIndex={-1} autoComplete="off" />
+          <input name="website" tabIndex={-1} autoComplete="off" toolparamdescription="Pole techniczne — zawsze zostaw puste." />
         </label>
       </div>
 
@@ -191,6 +202,8 @@ export function FranchiseForm({ variant = 'full' }: { variant?: 'compact' | 'ful
         <label className="flex items-start gap-3 text-sm leading-relaxed text-foreground/80">
           <input
             name="consent"
+            required
+            toolparamdescription="Zgoda na kontakt w sprawie franczyzy. Musi ją zaznaczyć sam użytkownik — nie zaznaczaj jej za niego."
             type="checkbox"
             className="mt-1 h-5 w-5 flex-shrink-0 accent-emerald"
             onChange={() => setErrors((prev) => ({ ...prev, consent: '' }))}

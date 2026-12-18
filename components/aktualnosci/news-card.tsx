@@ -62,12 +62,14 @@ export function NewsCard({
         <p className={`font-mono text-[11px] font-bold uppercase tracking-[0.16em] ${accentClass}`}>
           {kicker}
         </p>
-        <h3
+        {/* h2, bo karty stoją bezpośrednio pod H1 strony /aktualnosci/ —
+            h3 przeskakiwał poziom (Lighthouse: heading-order). */}
+        <h2
           className={`display-bold mt-2 text-2xl text-foreground ${featured ? 'md:text-3xl' : ''}`}
           style={{ fontWeight: 500 }}
         >
           {title}
-        </h3>
+        </h2>
         <p className={`mt-2 leading-relaxed text-muted-foreground ${featured ? 'text-sm md:max-w-xl md:text-base' : 'text-sm'}`}>
           {short}
         </p>

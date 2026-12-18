@@ -120,7 +120,7 @@ export default async function DisciplinesPage() {
 
           {/* CTA band */}
           <div className="mt-20 border-2 border-foreground bg-foreground p-12 text-center text-background shadow-sticker-xl md:p-16">
-            <p className="text-xs font-black uppercase tracking-widest text-cyan">
+            <p className="text-xs font-black uppercase tracking-widest text-background/70">
               Pierwszy trening za 40 zł
             </p>
             <h2 className="mt-3 font-[family-name:var(--font-display)] text-4xl font-normal leading-none tracking-[0.025em] md:text-6xl">

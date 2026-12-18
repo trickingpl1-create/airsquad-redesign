@@ -117,7 +117,7 @@ export default function TrainersPage() {
                   ) : (
                     <span
                       aria-hidden
-                      className="display-bold grid h-full w-full place-items-center text-lg text-foreground/45"
+                      className="display-bold grid h-full w-full place-items-center text-lg text-foreground/70"
                       style={{ fontWeight: 400 }}
                     >
                       {initials(m.name)}

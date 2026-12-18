@@ -182,7 +182,7 @@ export function DisciplineView({
                     className="relative overflow-hidden rounded-3xl border border-border bg-card p-6"
                   >
                     <div
-                      className="text-5xl leading-none text-primary/30"
+                      className="text-5xl leading-none text-violet-soft/60"
                       style={{ fontFamily: 'var(--font-covered-by-your-grace)' }}
                     >
                       {lvl.num}

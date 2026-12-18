@@ -7,10 +7,59 @@
    Wczesniej te zmienne wstrzykiwal next/font/google przez klasy na <html>. */
 :root {
   /* Nazwa zmiennej historyczna: od 2026-12-08 font-sans = Work Sans (decyzja użytkownika). */
-  --font-inter: 'Work Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-inter: 'Work Sans Variable', 'Work Sans Fallback', ui-sans-serif, system-ui, sans-serif;
   /* Nazwa zmiennej historyczna: od 2026-12-08 font-mono = Shantell Sans (decyzja użytkownika). */
-  --font-jetbrains-mono: 'Shantell Sans Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-covered-by-your-grace: 'Covered By Your Grace', cursive;
+  --font-jetbrains-mono: 'Shantell Sans Variable', 'Shantell Sans Fallback', ui-sans-serif, system-ui, sans-serif;
+  --font-covered-by-your-grace: 'Covered By Your Grace', 'Covered By Your Grace Fallback', cursive;
+}
+
+/* Zastępcze fonty o wymiarach dopasowanych do docelowych — to, co next/font
+   robi sam (adjustFontFallback), a czego @fontsource nie daje. Zanim woff2 się
+   pobierze, tekst rysuje się Arialem przeskalowanym do szerokości i wysokości
+   linii docelowego kroju, więc po podmianie fontu nic nie przeskakuje.
+   Bez tego CLS na /airmeeting/, /airnocka/ i /akrobatyka-dla-doroslych-debica/
+   wynosił 0,12–0,16 (Lighthouse: „Web font loaded"). Wartości policzone
+   wzorem Nexta z jego metryk capsize:
+   node -e 'console.log(require("next/dist/server/font-utils").calculateSizeAdjustValues("Work Sans"))' */
+@font-face {
+  font-family: 'Work Sans Fallback';
+  src: local('Arial');
+  ascent-override: 83.09%;
+  descent-override: 21.71%;
+  line-gap-override: 0%;
+  size-adjust: 111.93%;
+}
+@font-face {
+  font-family: 'Shantell Sans Fallback';
+  src: local('Arial');
+  font-weight: 100 500;
+  ascent-override: 90.04%;
+  descent-override: 28.25%;
+  line-gap-override: 0%;
+  size-adjust: 113.28%;
+}
+/* Pogrubienia osobno: Shantell jest głównie w etykietach i przyciskach
+   font-bold + uppercase + tracking, a tam Arial Bold w skali ze wzoru był
+   ~3–5% za szeroki — na /airmeeting/ dwa przyciski hero (357 px w 364 px)
+   na foncie zastępczym zawijały się do dwóch linii i po podmianie fontu
+   przeskakiwały (CLS 0,2). 107% zmierzone na tych przyciskach (z zapasem
+   na strzałkę ↗, której Arial nie ma i bierze ją z szerszego fontu). */
+@font-face {
+  font-family: 'Shantell Sans Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 600 900;
+  ascent-override: 95.33%;
+  descent-override: 29.91%;
+  line-gap-override: 0%;
+  size-adjust: 107%;
+}
+@font-face {
+  font-family: 'Covered By Your Grace Fallback';
+  src: local('Arial');
+  ascent-override: 116.73%;
+  descent-override: 45.05%;
+  line-gap-override: 0%;
+  size-adjust: 83.24%;
 }
 
 
@@ -211,6 +260,22 @@
 .light select:focus {
   border-color: var(--primary);
   box-shadow: 0 0 0 3px oklch(0.48 0.26 290 / 0.12);
+}
+
+/* ========== Kontrast tekstu w ciemnym motywie (WCAG 4,5:1) ==========
+   --primary (#804efa) i --blue-deep (#005bd2) są dobrane pod tła, gradienty
+   i przyciski. Jako DROBNY TEKST na prawie czarnym tle dawały 3,1–4,2:1 —
+   Lighthouse oblewał na nich kontrast na kilkunastu podstronach. Tu, tylko
+   w ciemnym motywie i tylko dla klas text-*, ten sam odcień jest odrobinę
+   jaśniejszy (≈5:1). Tła, obramowania i gradienty zostają w kolorze marki.
+   :not(.bg-white) — na białym przycisku (/letni/) jaśniejszy fiolet spadał
+   do 3,6:1, a marka #804efa ma tam swoje 4,6:1.
+   Bez @layer celowo: reguła poza warstwą wygrywa z utility Tailwinda. */
+:root:not(.light) .text-primary:not(.bg-white) {
+  color: oklch(0.65 0.22 290);
+}
+:root:not(.light) .text-blue-deep:not(.bg-white) {
+  color: oklch(0.66 0.17 255);
 }
 
 /* Smooth transition between modes */

@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { AipaxModal } from '@/components/aipax-modal'
 import type { EnrolTracking } from '@/lib/analytics'
 import type { EnrolCity } from '@/lib/content/enrol-cities'
+import { respondToAgent } from '@/lib/webmcp'
 
 // Poziom mapuje się na typ formularza AIPAX: nabór (nowe osoby) albo
 // kontynuacja (już trenujący; miasto bez osobnego formularza → nabór).
@@ -27,12 +28,25 @@ export function CtaMiniForm({ cities }: { cities: EnrolCity[] }) {
     tracking: EnrolTracking
   } | null>(null)
 
-  const submit = () => {
-    const city = cities.find((c) => c.slug === citySlug)
+  // Wartości czytane z FormData, nie ze stanu: agent WebMCP wypełnia pola
+  // w DOM i od razu wysyła formularz, zanim React zdąży zsynchronizować stan.
+  const submit = (e: React.SubmitEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    const fd = new FormData(e.currentTarget)
+    const slug = String(fd.get('miasto') ?? '')
+    const lvl = fd.get('poziom') === 'kontynuacja' ? 'kontynuacja' : 'nabor'
+    setCitySlug(slug)
+    setLevel(lvl)
+    const city = cities.find((c) => c.slug === slug)
     if (!city) {
       setError(true)
+      respondToAgent(
+        e.nativeEvent,
+        'Nie wybrano miasta. Dostępne: ' + cities.map((c) => `${c.name} (${c.slug})`).join(', '),
+      )
       return
     }
+    const level = lvl
     const formId =
       level === 'kontynuacja' ? (city.formIdContinuation ?? city.formId) : city.formId
     const suffix = level === 'kontynuacja' ? 'kontynuacja' : 'nabór'
@@ -45,10 +59,27 @@ export function CtaMiniForm({ cities }: { cities: EnrolCity[] }) {
         source: 'cta_form',
       },
     })
+    respondToAgent(
+      e.nativeEvent,
+      `Otwarto kalendarz zapisów AIPAX: ${city.name} (${suffix}). Dalsze kroki (wybór grupy, dane uczestnika) są w okienku AIPAX na stronie.`,
+    )
   }
 
   return (
-    <div className="rounded-3xl border border-border bg-card p-7 md:p-9">
+    <>
+      {/* <form>, nie <div>: Enter wysyła, a WebMCP (lib/webmcp.ts) widzi formularz
+          jako narzędzie. noValidate — błąd „wybierz miasto" pokazujemy sami;
+          `required` zostaje, bo oznacza pole jako wymagane dla agenta.
+          toolautosubmit: wysłanie tylko otwiera kalendarz AIPAX, nic nie wychodzi.
+          Modal AIPAX renderowany obok formularza, nie w nim. */}
+    <form
+      onSubmit={submit}
+      noValidate
+      toolname="open_enrolment_calendar"
+      tooldescription="Otwiera kalendarz zapisów AIPAX klubu Air Squad dla wybranego miasta: nabór (nowa osoba) albo kontynuacja (osoba, która już trenuje)."
+      toolautosubmit=""
+      className="rounded-3xl border border-border bg-card p-7 md:p-9"
+    >
       <div className="mb-4">
         <label
           htmlFor="cta-city"
@@ -58,6 +89,8 @@ export function CtaMiniForm({ cities }: { cities: EnrolCity[] }) {
         </label>
         <select
           id="cta-city"
+          name="miasto"
+          required
           value={citySlug}
           onChange={(e) => {
             setCitySlug(e.target.value)
@@ -90,6 +123,7 @@ export function CtaMiniForm({ cities }: { cities: EnrolCity[] }) {
         </label>
         <select
           id="cta-level"
+          name="poziom"
           value={level}
           onChange={(e) => setLevel(e.target.value as (typeof LEVELS)[number]['value'])}
           className={FIELD_CLASS}
@@ -103,8 +137,7 @@ export function CtaMiniForm({ cities }: { cities: EnrolCity[] }) {
       </div>
 
       <button
-        type="button"
-        onClick={submit}
+        type="submit"
         className="mt-3 block w-full rounded-2xl px-6 py-5 text-center text-base font-bold tracking-tight text-primary-foreground shadow-[0_12px_32px_oklch(0.58_0.24_290/0.35)] transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan"
         style={{
           background: 'linear-gradient(135deg, var(--primary), var(--accent))',
@@ -115,15 +148,15 @@ export function CtaMiniForm({ cities }: { cities: EnrolCity[] }) {
       <p className="mb-0 mt-3 text-center text-[13px] text-foreground/70">
         Otworzy się kalendarz zapisów AIPAX wybranego miasta.
       </p>
-
-      {openForm && (
-        <AipaxModal
-          formId={openForm.formId}
-          title={openForm.title}
-          onClose={() => setOpenForm(null)}
-          tracking={openForm.tracking}
-        />
-      )}
-    </div>
+    </form>
+    {openForm && (
+      <AipaxModal
+        formId={openForm.formId}
+        title={openForm.title}
+        onClose={() => setOpenForm(null)}
+        tracking={openForm.tracking}
+      />
+    )}
+    </>
   )
 }

@@ -9,6 +9,7 @@ import { PricingSection } from '@/components/home/pricing-section'
 import { CityAipaxCalendar } from '@/components/seo/city-aipax-calendar'
 import { CityVideo } from '@/components/seo/city-video'
 import { BackgroundVideo } from '@/components/background-video'
+import { LoopVideo } from '@/components/loop-video'
 import { CoverImage } from '@/components/cover-image'
 import { LevelChip, LevelDetails, LevelLegend } from '@/components/seo/level-legend'
 import { GROUP_LEVELS, TIER_ORDER, isGroupTier, type GroupTier } from '@/lib/content/levels'
@@ -21,6 +22,19 @@ import type { CityPage } from '@/lib/types/database'
 // wiersz z DB) — zero zapytań i zero cookies(), żeby strona była statyczna.
 
 const AIPAX_ENROLMENT_BASE = 'https://aipax.pro/pl/external/enrolment-form-v2'
+
+// Własne pętle wideo zamiast YouTube w hero miast — klucz to hero_youtube_id,
+// więc gdy ktoś w bazie podmieni film na inny, strona wraca do odtwarzacza
+// YouTube zamiast grać nieaktualny plik. Źródło: pionowe shorty 1080×1920
+// (18 s); wersja desktopowa to środkowy pas 1080×608 — dokładnie ten kadr,
+// który pokazywał powiększony player (330vw), mobilna to cały kadr 720×1280.
+// Powód: player YouTube na starcie zmieniał rozmiar (CLS 0,35 na /rzeszow/)
+// i ciągnął ~1 MB skryptów; tu jest poster WebP i <video> bez skryptów.
+const CITY_HERO_LOOPS: Record<string, string> = {
+  yrYqJvyhZLA: 'rzeszow',
+  x3iyx0UW76w: 'debica',
+  cVqSuMi2WEc: 'jaslo',
+}
 
 interface BreadcrumbItem {
   name: string
@@ -315,15 +329,27 @@ export function CityPageView({ data: city, currentPath, parents = [] }: CityView
                     Kierunkowy gradient z --hero-scrim daje czytelność treści
                     w obu motywach. */}
                 <div aria-hidden className="fixed inset-0 z-0 overflow-hidden">
-                  {/* Poster pod iframe'em na czas ładowania playera */}
-                  {city.hero_image_url && (
-                    <CoverImage src={city.hero_image_url} priority />
+                  {CITY_HERO_LOOPS[city.hero_youtube_id] ? (
+                    <LoopVideo
+                      src={`/video/city-${CITY_HERO_LOOPS[city.hero_youtube_id]}`}
+                      mobileSrc={`/video/city-${CITY_HERO_LOOPS[city.hero_youtube_id]}-mobile`}
+                      poster={`/video/city-${CITY_HERO_LOOPS[city.hero_youtube_id]}-poster.webp`}
+                      mobilePoster={`/video/city-${CITY_HERO_LOOPS[city.hero_youtube_id]}-poster-mobile.webp`}
+                      className="absolute inset-0"
+                    />
+                  ) : (
+                    <>
+                      {/* Poster pod iframe'em na czas ładowania playera */}
+                      {city.hero_image_url && (
+                        <CoverImage src={city.hero_image_url} priority />
+                      )}
+                      <BackgroundVideo
+                        youtubeId={city.hero_youtube_id}
+                        className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 border-0"
+                        style={{ width: 'max(330vw, 178vh)', aspectRatio: '16 / 9' }}
+                      />
+                    </>
                   )}
-                  <BackgroundVideo
-                    youtubeId={city.hero_youtube_id}
-                    className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 border-0"
-                    style={{ width: 'max(330vw, 178vh)', aspectRatio: '16 / 9' }}
-                  />
                   <div
                     className="absolute inset-0"
                     style={{

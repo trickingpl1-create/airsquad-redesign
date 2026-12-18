@@ -119,7 +119,7 @@ export default async function LocationsPage() {
 
           {/* Contact CTA */}
           <div className="mt-20 border-2 border-foreground bg-foreground p-12 text-center text-background shadow-sticker-xl md:p-16">
-            <p className="text-xs font-black uppercase tracking-widest text-cyan">Masz pytania?</p>
+            <p className="text-xs font-black uppercase tracking-widest text-background/70">Masz pytania?</p>
             <h2 className="mt-3 font-[family-name:var(--font-display)] text-4xl font-normal leading-none tracking-[0.025em] md:text-6xl">
               Zadzwoń lub napisz
             </h2>

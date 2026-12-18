@@ -1029,8 +1029,13 @@ function CheckoutDialog({
   const [confirmation, setConfirmation] = useState<Confirmation | null>(null)
   const [formData, setFormData] = useState({ name: '', email: '', phone: '', notes: '' })
 
-  async function handleSubmit(event: React.FormEvent) {
+  async function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
+    // Dane klienta z pól formularza, nie ze stanu: agent WebMCP może wpisać je
+    // wprost w DOM, bez zdarzeń onChange. Dla człowieka to te same wartości.
+    // Czytane od razu — po pierwszym await currentTarget jest już null.
+    const fd = new FormData(event.currentTarget)
+    const field = (k: string) => String(fd.get(k) ?? '')
 
     if (!supabase) {
       setError(`${SHOP_UNAVAILABLE_NOTICE} Telefon: ${SHOP_PHONE}.`)
@@ -1060,12 +1065,12 @@ function CheckoutDialog({
 
       const { error: insertError } = await supabase.from('orders').insert({
         order_number: orderNumber,
-        customer_name: formData.name,
-        customer_email: formData.email,
-        customer_phone: formData.phone,
+        customer_name: field('name'),
+        customer_email: field('email'),
+        customer_phone: field('phone'),
         items,
         total_amount: total,
-        notes: formData.notes,
+        notes: field('notes'),
         status: 'pending',
       })
 
@@ -1192,7 +1197,14 @@ function CheckoutDialog({
         Bez płatności online.
       </h2>
 
-      <form onSubmit={handleSubmit} className="mt-6">
+      {/* WebMCP (lib/webmcp.ts): agent może wypełnić dane do zamówienia z koszyka,
+          ale bez toolautosubmit — zamówienie składa człowiek, klikając przycisk. */}
+      <form
+        onSubmit={handleSubmit}
+        toolname="shop_order_details"
+        tooldescription={`Wypełnia dane kontaktowe do zamówienia produktów z koszyka sklepu Air Squad. Zamówienie składa użytkownik. ${PAYMENT_NOTICE_SHORT}`}
+        className="mt-6"
+      >
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <div className="md:col-span-2">
             <label htmlFor="zam-imie" className={LABEL_CLASS}>

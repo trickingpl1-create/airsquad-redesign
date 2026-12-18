@@ -24,12 +24,17 @@ function scrollToFilm() {
  * Przycisk „Zobacz w filmie" — bez JS (i dla crawlera) to zwykły link do
  * YouTube w danej sekundzie; po hydracji przewija do sekcji #film i każe
  * odtwarzaczowi zacząć od tego momentu.
+ *
+ * Nazwa dostępna = widoczny tekst + `context` jako tekst tylko dla czytników.
+ * Wcześniej był tu aria-label, który ZASTĘPOWAŁ widoczny tekst („▶ 0:29"
+ * vs „Zobacz … w filmie, od 0:29") — Lighthouse oblewał label-in-name,
+ * a agent AI / sterowanie głosem nie trafiały w przycisk po tym, co widać.
  */
 export function ChapterButton({
   youtubeId,
   t,
   label,
-  ariaLabel,
+  context,
   className = '',
   style,
   children,
@@ -37,7 +42,8 @@ export function ChapterButton({
   youtubeId: string
   t: number
   label: string
-  ariaLabel?: string
+  /** Dopowiedzenie dla czytników ekranu — dołączane PO widocznym tekście. */
+  context?: string
   className?: string
   style?: CSSProperties
   children: ReactNode
@@ -47,7 +53,6 @@ export function ChapterButton({
       href={youtubeAt(youtubeId, t)}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={ariaLabel ?? `${label} — zobacz w filmie od ${fmtTime(t)}`}
       className={className}
       style={style}
       onClick={(e) => {
@@ -58,6 +63,7 @@ export function ChapterButton({
       }}
     >
       {children}
+      <span className="sr-only"> — {context ?? `${label}, zobacz w filmie od ${fmtTime(t)}`}</span>
     </a>
   )
 }
@@ -84,7 +90,7 @@ export function CardChapterButtons({
         youtubeId={youtubeId}
         t={card.chapterT}
         label={chapterLabel}
-        ariaLabel={`Zobacz ${card.label} w filmie, od ${fmtTime(card.chapterT)}`}
+        context={`${card.label}, zobacz w filmie od ${fmtTime(card.chapterT)}`}
         className={`${CARD_BTN} whitespace-nowrap px-2.5 lg:px-3`}
         style={{
           borderColor: `color-mix(in oklch, ${card.accent} 70%, transparent)`,
@@ -94,7 +100,7 @@ export function CardChapterButtons({
         {/* Karta w siatce 2×/4× ma na mobile i md ~110–120 px na przycisk —
             tam zostaje sam czas; pełna etykieta dopiero od lg/xl. Z drugim
             chipem obok miejsca jest mniej — wtedy krótsza forma. */}
-        ▶{' '}
+        <span aria-hidden>▶</span>{' '}
         <span className="hidden lg:inline">
           {card.chapterT2 != null ? (
             'W filmie'
@@ -272,7 +278,6 @@ export function PremiereFilm({ premiere }: { premiere: Premiere }) {
             <button
               type="button"
               onClick={() => seek(sel ?? { t: 0, label: chapters[0]?.label ?? '' }, true)}
-              aria-label={sel ? `Odtwórz film od ${fmtTime(sel.t)}: ${sel.label}` : `Odtwórz film: ${premiere.title}`}
               className="group absolute inset-0 flex cursor-pointer flex-col items-center justify-center gap-4 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-amber"
             >
               {/* eslint-disable-next-line @next/next/no-img-element -- eksport statyczny, images.unoptimized */}
@@ -295,6 +300,9 @@ export function PremiereFilm({ premiere }: { premiere: Premiere }) {
               <span className="relative rounded-full bg-black/55 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-white backdrop-blur-sm md:text-xs">
                 {sel ? `Odtwórz od ${fmtTime(sel.t)} · ${sel.label}` : 'Odtwórz · 13 min'}
               </span>
+              {/* Nazwa przycisku = widoczny napis + tytuł filmu (bez aria-label,
+                  który zastępowałby widoczny tekst — label-in-name). */}
+              <span className="sr-only">: {premiere.title}</span>
             </button>
           )}
         </div>
@@ -452,7 +460,7 @@ function ChapterFilmstrip({
                 youtubeId={youtubeId}
                 t={h.t}
                 label={labelFor(h.t)}
-                ariaLabel={`Zobacz ${h.title} w filmie, od ${fmtTime(h.t)}`}
+                context={`zobacz w filmie od ${fmtTime(h.t)}`}
                 className={`group flex h-full flex-col overflow-hidden rounded-[20px] border bg-white/[0.04] text-left no-underline transition-colors ${
                   active
                     ? 'border-amber/70 ring-[3px] ring-amber/25'

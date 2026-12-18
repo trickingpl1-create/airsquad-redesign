@@ -720,6 +720,12 @@ export function CampView({ data: camp, currentPath, parents = [] }: CampViewProp
                       href="https://instagram.com/airsquad_akrobatyka"
                       target="_blank"
                       rel="noopener noreferrer"
+                      // Sześć kafelków prowadzi pod ten sam adres co „Obserwuj →"
+                      // niżej — dla myszy zostają klikalne, ale z klawiatury,
+                      // czytnika i drzewa agenta znikają (były to linki bez nazwy:
+                      // sam obrazek z alt="", 6× ten sam cel).
+                      tabIndex={-1}
+                      aria-hidden
                       className="relative block aspect-square overflow-hidden"
                     >
                       <CoverImage src={src} />

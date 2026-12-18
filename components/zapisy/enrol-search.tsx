@@ -4,6 +4,7 @@ import { useId, useState } from 'react'
 import Link from 'next/link'
 import { SectionHeader } from '@/components/home/section-header'
 import type { Audience, EnrolCityCard } from '@/lib/content/enrol-cities'
+import { respondToAgent } from '@/lib/webmcp'
 
 // Normalizacja pod wyszukiwarkę: bez ogonków i wielkości liter, ł→l — żeby
 // „debica", „Dębica" i „DĘBICA" trafiały tak samo. NFD rozkłada znak na literę
@@ -58,10 +59,31 @@ export function EnrolSearch({ cities }: { cities: EnrolCityCard[] }) {
   return (
     <section id="miasta" className="mt-4">
       {/* Wyszukiwarka miejscowości — „Wpisz miejscowość, a zobaczysz grupy" */}
+      {/* WebMCP (lib/webmcp.ts): agent może szukać sam — nic nie wychodzi
+          z przeglądarki, a w odpowiedzi dostaje listę pasujących lokalizacji. */}
       <form
-        onSubmit={(e) => e.preventDefault()}
+        onSubmit={(e) => {
+          e.preventDefault()
+          const v = norm(String(new FormData(e.currentTarget).get('miejscowosc') ?? '').trim())
+          const hits = v ? cities.filter((c) => norm(c.haystack).includes(v)) : cities
+          respondToAgent(
+            e.nativeEvent,
+            hits.length
+              ? hits
+                  .map(
+                    (c) =>
+                      `${c.name}${c.hallName ? ` — ${c.hallName}` : ''} (${c.audience.join(', ')}): ${window.location.origin}/${c.slug}/#zapisy`,
+                  )
+                  .join('\n')
+              : 'Brak lokalizacji Air Squad dla tej miejscowości. Pełna lista: ' +
+                  cities.map((c) => c.name).join(', '),
+          )
+        }}
         className="flex flex-wrap items-center gap-3"
         role="search"
+        toolname="find_training_location"
+        tooldescription="Szuka lokalizacji klubu Air Squad (akrobatyka, tricking) po nazwie miejscowości lub sali. Zwraca pasujące miasta, grupy wiekowe i link do zapisów."
+        toolautosubmit=""
       >
         <label htmlFor={inputId} className="sr-only">
           Wpisz miejscowość
@@ -82,6 +104,8 @@ export function EnrolSearch({ cities }: { cities: EnrolCityCard[] }) {
           </svg>
           <input
             id={inputId}
+            name="miejscowosc"
+            toolparamdescription="Nazwa miejscowości lub sali, np. Dębica. Puste = wszystkie lokalizacje."
             type="search"
             value={q}
             onChange={(e) => setQ(e.target.value)}
