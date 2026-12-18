@@ -615,8 +615,14 @@ export function CampView({ data: camp, currentPath, parents = [] }: CampViewProp
                 src={`https://aipax.pro/pl/external/enrolment-form-v2/${camp.aipaxFormId}?embedMode=modal`}
                 title="Formularz zapisów — Air Camp 2027"
                 loading="lazy"
-                className="block h-[85svh] min-h-[640px] w-full border-0 md:h-[960px]"
+                className="block h-[85svh] min-h-[640px] w-full border-0 md:h-[1040px]"
               />
+              {/* Wysokość stała, bo formularz w embedMode=modal wypełnia całą
+                  ramkę i przewija się w środku. Jego komunikat
+                  AIPAX_ENROLMENT_FORM_RESIZE podaje wysokość RAMKI, nie treści —
+                  dopasowywanie iframe'a do niego rośnie w nieskończoność
+                  (sprawdzone 2026-12-18). 960 px dawało wewnętrzny scroll już
+                  na kroku 1; 1040 mieści go na desktopie. */}
             </div>
           )}
           <p className="mx-auto mt-4 max-w-2xl text-center font-mono text-[11px] leading-relaxed text-muted-foreground">
