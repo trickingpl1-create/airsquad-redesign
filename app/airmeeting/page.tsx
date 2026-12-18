@@ -4,7 +4,7 @@ import { Users, Gift, Bus, Check } from 'lucide-react'
 import { Header } from '@/components/layout/header'
 import { Footer } from '@/components/layout/footer'
 import { SectionHeader } from '@/components/home/section-header'
-import { BackgroundVideo } from '@/components/background-video'
+import { LoopVideo } from '@/components/loop-video'
 import { YouTubeFacade } from '@/components/youtube-facade'
 import { generateSEOMetadata } from '@/lib/seo/metadata'
 import { CLUB_CONTACT } from '@/lib/content/cities'
@@ -15,7 +15,6 @@ import { CLUB_CONTACT } from '@/lib/content/cities'
 //  • AIRMEETING_EVENT ZOSTAJE w FALLBACK_EVENTS — zasila listę /wydarzenia i sitemapę,
 //  • z app/[slug]/generateStaticParams WYKLUCZAMY 'airmeeting' (ten jawny route ma
 //    pierwszeństwo; bez wykluczenia build eksportu wywala zdublowaną ścieżkę).
-const HERO_YOUTUBE_ID = 'w4_uA0wOyak'
 
 export const metadata: Metadata = generateSEOMetadata({
   title: 'Air Meeting — klubowy zlot akrobatyczny',
@@ -87,19 +86,16 @@ export default function AirMeetingPage() {
         {/* HERO z filmem w tle — wideo wypełnia cały obszar sekcji */}
         <section className="relative flex min-h-[88vh] items-center overflow-hidden bg-background">
           <div className="absolute inset-0 z-0" aria-hidden="true">
-            <div
-              className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
-              style={{
-                width: 'max(100vw, calc(100vh * 16 / 9))',
-                height: 'max(100vh, calc(100vw * 9 / 16))',
-              }}
-            >
-              <BackgroundVideo
-                youtubeId={HERO_YOUTUBE_ID}
-                className="absolute inset-0 h-full w-full border-0"
-                title="Air Meeting — tło wideo"
-              />
-            </div>
+            {/* Własna 16-sekundowa pętla zamiast iframe'a YouTube (jak hero strony
+                głównej i miast): bez ~1 MB JS playera, ciasteczek i zgody
+                marketingowej. Pliki w public/video/hero-airmeeting*. */}
+            <LoopVideo
+              src="/video/hero-airmeeting"
+              mobileSrc="/video/hero-airmeeting-mobile"
+              poster="/video/hero-airmeeting-poster.webp"
+              mobilePoster="/video/hero-airmeeting-poster-mobile.webp"
+              className="pointer-events-none absolute inset-0"
+            />
             <div
               className="absolute inset-0"
               style={{

@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { Header } from '@/components/layout/header'
 import { Footer } from '@/components/layout/footer'
 import { SectionHeader } from '@/components/home/section-header'
-import { BackgroundVideo } from '@/components/background-video'
+import { LoopVideo } from '@/components/loop-video'
 import { YouTubeFacade } from '@/components/youtube-facade'
 import { generateSEOMetadata } from '@/lib/seo/metadata'
 import { CLUB_CONTACT } from '@/lib/content/cities'
@@ -13,7 +13,6 @@ import { CLUB_CONTACT } from '@/lib/content/cities'
 // w FALLBACK_EVENTS — ten jawny route ma pierwszeństwo nad [slug], a dublowanie
 // ścieżki wywaliłoby build eksportu statycznego. Wpis w sitemapie dodany ręcznie
 // (app/sitemap.ts). Strona evergreen: bez stałej daty, kieruje do trenera.
-const YOUTUBE_ID = 'HDsJ4MABaCk'
 
 export const metadata: Metadata = generateSEOMetadata({
   title: 'AkroNocki — klubowa noc na sali treningowej',
@@ -73,19 +72,16 @@ export default function AirNockaPage() {
         {/* HERO z filmem w tle — wideo wypełnia cały obszar sekcji */}
         <section className="relative flex min-h-[88vh] items-center overflow-hidden bg-background">
           <div className="absolute inset-0 z-0" aria-hidden="true">
-            <div
-              className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
-              style={{
-                width: 'max(100vw, calc(100vh * 16 / 9))',
-                height: 'max(100vh, calc(100vw * 9 / 16))',
-              }}
-            >
-              <BackgroundVideo
-                youtubeId={YOUTUBE_ID}
-                className="absolute inset-0 h-full w-full border-0"
-                title="AkroNocki — tło wideo"
-              />
-            </div>
+            {/* Własna 16-sekundowa pętla zamiast iframe'a YouTube (jak hero strony
+                głównej i miast): bez ~1 MB JS playera, ciasteczek i zgody
+                marketingowej. Pliki w public/video/hero-airnocka*. */}
+            <LoopVideo
+              src="/video/hero-airnocka"
+              mobileSrc="/video/hero-airnocka-mobile"
+              poster="/video/hero-airnocka-poster.webp"
+              mobilePoster="/video/hero-airnocka-poster-mobile.webp"
+              className="pointer-events-none absolute inset-0"
+            />
             {/* Lekki scrim: po lewej dla czytelności tekstu, na samym dole
                 delikatne wtopienie w tło — wideo pozostaje widoczne w całym hero. */}
             <div
