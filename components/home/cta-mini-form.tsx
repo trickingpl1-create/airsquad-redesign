@@ -63,7 +63,7 @@ export function CtaMiniForm({ cities }: { cities: EnrolCity[] }) {
             setCitySlug(e.target.value)
             setError(false)
           }}
-          className={`${FIELD_CLASS} ${citySlug === '' ? 'text-muted-foreground/70' : ''} ${
+          className={`${FIELD_CLASS} ${citySlug === '' ? 'text-muted-foreground' : ''} ${
             error ? 'border-destructive' : ''
           }`}
         >

@@ -54,12 +54,15 @@ export function CTASection({ cities }: { cities: EnrolCity[] }) {
 
           <dl className="mt-10 flex flex-wrap gap-x-12 gap-y-6">
             {stats.map((s) => (
-              <div key={s.label}>
-                <dt className="sr-only">{s.label}</dt>
-                <dd className={`stat-number text-3xl md:text-4xl ${s.color}`} style={{ fontWeight: 400 }}>{s.value}</dd>
-                <div className="mt-1 font-mono text-xs uppercase tracking-[0.14em] text-foreground/75">
+              // Grupa w <dl> może mieć tylko <dt>/<dd> (wcześniej był tu <div>
+              // z etykietą i jej ukryta kopia w <dt> — błąd w Lighthouse).
+              // Widoczna etykieta jest teraz <dt>; flex-col-reverse zostawia
+              // liczbę nad etykietą, a czytnik czyta „etykieta: wartość".
+              <div key={s.label} className="flex flex-col-reverse">
+                <dt className="mt-1 font-mono text-xs uppercase tracking-[0.14em] text-foreground/75">
                   {s.label}
-                </div>
+                </dt>
+                <dd className={`stat-number text-3xl md:text-4xl ${s.color}`} style={{ fontWeight: 400 }}>{s.value}</dd>
               </div>
             ))}
           </dl>

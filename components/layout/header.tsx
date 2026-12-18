@@ -70,7 +70,12 @@ export function Header() {
               width={400}
               height={240}
               className="h-[42px] w-auto object-contain drop-shadow-[0_0_8px_rgba(168,85,247,0.5)]"
+              // Ten sam plik co logo w hero strony głównej (element LCP). React
+              // robi jeden preload na adres — z PIERWSZEGO wystąpienia, czyli
+              // stąd — więc fetchPriority musi być tutaj, inaczej preload idzie
+              // bez niego mimo atrybutu w hero.
               priority
+              fetchPriority="high"
             />
             <span className="hidden font-mono text-[9px] font-bold uppercase tracking-[0.2em] text-foreground/40 xl:inline">
               // Est. 2003
