@@ -2,10 +2,8 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { Instagram } from 'lucide-react'
 import { LICZBA_TRENEROW } from '@/lib/content/team'
-import { BackgroundVideo } from '@/components/background-video'
+import { LoopVideo } from '@/components/loop-video'
 import { CoverImage } from '@/components/cover-image'
-
-const YOUTUBE_ID = 'uFobcH0aQ7g'
 
 // Kafelek „KADRA" bierze liczbę z `LICZBA_TRENEROW` (lib/content/team.ts) —
 // tej samej, którą pokazuje /trenerzy/. Nie z `TEAM.length`: lista zawiera
@@ -27,21 +25,17 @@ export function HeroSection() {
           "przyklejone" w miejscu (paralaksa), zapętlone i odtwarzane bez przerwy; kolejne,
           nieprzezroczyste sekcje strony naturalnie zasłaniają je, gdy scrollujesz dalej. */}
       <div className="fixed inset-0 z-0" aria-hidden="true">
-        <div
-          className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 scale-[1.4]"
-          style={{
-            width: 'max(100vw, calc(100vh * 16 / 9))',
-            height: 'max(100vh, calc(100vw * 9 / 16))',
-          }}
-        >
-          <BackgroundVideo
-            youtubeId={YOUTUBE_ID}
-            start={9}
-            end={25}
-            className="absolute inset-0 h-full w-full border-0 opacity-95"
-            title="Air Squad background video"
-          />
-        </div>
+        {/* Własny MP4/WebM zamiast YouTube (wycinek 9–25 s filmu uFobcH0aQ7g):
+            najpierw kadr WebP, film odsłania się płynnie, gdy zacznie grać.
+            object-cover sam kadruje — skala 1.4 była potrzebna tylko po to,
+            żeby schować ramki i logo playera YouTube. */}
+        <LoopVideo
+          src="/video/hero-home"
+          mobileSrc="/video/hero-home-mobile"
+          poster="/video/hero-home-poster.webp"
+          mobilePoster="/video/hero-home-poster-mobile.webp"
+          className="pointer-events-none absolute inset-0 opacity-95"
+        />
 
         {/* Darkening overlays */}
         <div
