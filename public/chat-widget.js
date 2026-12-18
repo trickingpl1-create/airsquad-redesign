@@ -158,6 +158,10 @@
 
   var host = document.createElement('div')
   host.id = 'airsquad-chat-widget'
+  // Microsoft Clarity nagrywa też otwarty shadow DOM, a treść rozmowy to zwykły
+  // tekst (nie pole formularza), więc domyślne maskowanie jej nie obejmuje.
+  // Cały widget maskujemy — pytania użytkowników nie trafiają do nagrań.
+  host.setAttribute('data-clarity-mask', 'True')
   var root = host.attachShadow({ mode: 'open' })
   root.innerHTML = '<style>' + CSS + '</style>' + HTML
   document.body.appendChild(host)

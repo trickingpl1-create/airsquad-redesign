@@ -231,7 +231,7 @@ export default function RootLayout({
             Na telefonie otwiera go zakładka „Zapytaj" dolnego paska (window.airsquadChat). */}
         {/* ?v= — serwer trzyma pliki statyczne w cache przeglądarki przez 7 dni;
             po każdej zmianie public/chat-widget.js podbij wersję. */}
-        <Script id="airsquad-chat" src="/chat-widget.js?v=2026-12-18" strategy="lazyOnload" />
+        <Script id="airsquad-chat" src="/chat-widget.js?v=2026-12-18b" strategy="lazyOnload" />
         {/* Bez <Analytics /> z @vercel/analytics — skrypt ładuje się z
             /_vercel/insights/script.js, które istnieje tylko na Vercelu.
             Na docelowym serwerze statycznym dawał 404 przy każdym wejściu.
