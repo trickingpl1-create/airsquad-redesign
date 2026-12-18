@@ -288,7 +288,7 @@ export function PremiereFilm({ premiere }: { premiere: Premiere }) {
               <img
                 src={poster ? variantSrc(poster) : `https://i.ytimg.com/vi/${youtubeId}/maxresdefault.jpg`}
                 srcSet={poster ? variantSrcSet(poster) : undefined}
-                sizes={poster ? '(min-width: 768px) 768px, 100vw' : undefined}
+                sizes={poster ? '(min-width: 768px) 768px, calc(100vw - 48px)' : undefined}
                 alt=""
                 width={1280}
                 height={720}

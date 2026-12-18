@@ -43,6 +43,7 @@ export function LoopVideo({
   fadeMs = 900,
   activation = 'idle',
   pauseOffscreen = true,
+  priority = false,
 }: {
   /** Ścieżka bez rozszerzenia, np. "/video/hero-home" → .webm (AV1) i .mp4 (H.264). */
   src: string
@@ -68,6 +69,9 @@ export function LoopVideo({
    * Kartę w tle i tak pauzuje sama przeglądarka.
    */
   pauseOffscreen?: boolean
+  /** Poster jest elementem LCP (hero podstrony bez innego dużego obrazu):
+   *  fetchpriority=high. Nie na stronie głównej — tam LCP to logo. */
+  priority?: boolean
 }) {
   const wrapRef = useRef<HTMLDivElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
@@ -143,7 +147,8 @@ export function LoopVideo({
           src={poster}
           alt=""
           loading={activation === 'visible' ? 'lazy' : undefined}
-          decoding="async"
+          fetchPriority={priority ? 'high' : undefined}
+          decoding={priority ? 'auto' : 'async'}
           className="absolute inset-0 h-full w-full object-cover"
         />
       </picture>

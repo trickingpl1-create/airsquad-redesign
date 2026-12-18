@@ -90,6 +90,7 @@ export default function AirMeetingPage() {
                 głównej i miast): bez ~1 MB JS playera, ciasteczek i zgody
                 marketingowej. Pliki w public/video/hero-airmeeting*. */}
             <LoopVideo
+              priority
               src="/video/hero-airmeeting"
               mobileSrc="/video/hero-airmeeting-mobile"
               poster="/video/hero-airmeeting-poster.webp"

@@ -193,7 +193,9 @@ export function CampView({ data: camp, currentPath, parents = [] }: CampViewProp
                 alt="Air Camp 2027"
                 width={1520}
                 height={1080}
-                fetchPriority="high"
+                // Bez fetchPriority="high": LCP to zdjęcie hero pod logo i to ono
+                // ma dostać łącze pierwsze. Przy "high" React dodawał też logo
+                // jako preload do prefetchu /letni/ na każdej innej podstronie.
                 className="pointer-events-none w-auto max-w-none shrink-0"
                 style={{ height: '122.73%' }}
               />

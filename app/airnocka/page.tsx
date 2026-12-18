@@ -76,6 +76,7 @@ export default function AirNockaPage() {
                 głównej i miast): bez ~1 MB JS playera, ciasteczek i zgody
                 marketingowej. Pliki w public/video/hero-airnocka*. */}
             <LoopVideo
+              priority
               src="/video/hero-airnocka"
               mobileSrc="/video/hero-airnocka-mobile"
               poster="/video/hero-airnocka-poster.webp"
