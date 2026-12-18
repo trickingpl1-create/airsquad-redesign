@@ -22,10 +22,25 @@ Obie czytają tę samą bazę Supabase. Typy bazy mają jedno źródło — `lib
 ### NIGDY nie commituj bez instrukcji użytkownika
 Nie wolno tworzyć commita, pushować ani mergować bez wyraźnej akceptacji i polecenia od użytkownika. Każda zmiana musi być najpierw pokazana użytkownikowi do zatwierdzenia.
 
-### Pull przed każdym nowym taskiem
+### Na starcie KAŻDEGO promptu: sprawdź zmiany na repo
+Nad tym repo pracuje kilka osób (m.in. Gabriel na Macu), więc zanim zaczniesz
+cokolwiek robić po nowej wiadomości użytkownika — także drobną poprawkę — sprawdź,
+czy na GitHubie nie ma nowych commitów:
+
 ```bash
-git pull origin main
+git fetch origin
+git status -sb                 # na której gałęzi, ile do przodu/do tyłu
+git log --oneline HEAD..@{u}   # co przyszło z serwera na bieżącą gałąź
 ```
+
+- Są nowe commity → `git pull --ff-only` i powiedz użytkownikowi w jednym zdaniu,
+  co przyszło (kto, czego dotyczy). Gdy fast-forward się nie da (rozjazd z lokalnymi
+  commitami) albo pull zderzyłby się z niezacommitowanymi zmianami — zatrzymaj się
+  i zapytaj.
+- Pulluj **bieżącą gałąź** (dziś `static-export`), nie `main` — `origin/main` stoi
+  od sierpnia 2026 i `git pull origin main` wciągnąłby stary stan.
+- Przed każdym wdrożeniem (staging/produkcja) sprawdź to jeszcze raz, nawet jeśli
+  było sprawdzone na początku rozmowy.
 
 ## Komendy
 
