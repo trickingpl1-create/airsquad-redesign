@@ -223,6 +223,8 @@ export default function AdultAcroDebicaPage() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={HERO_IMAGE}
+              srcSet={`/images/kadra/kadra-air-camp-piramida-w900.webp 900w, ${HERO_IMAGE} 1600w`}
+              sizes="100vw"
               alt=""
               className="absolute inset-0 h-full w-full object-cover object-[70%_40%]"
               fetchPriority="high"

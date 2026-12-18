@@ -6,6 +6,7 @@ import { Footer } from '@/components/layout/footer'
 import { Sticker } from '@/components/ui/sticker'
 import Link from 'next/link'
 import { Flame, Users, ArrowRight } from 'lucide-react'
+import { variantSrcSet } from '@/lib/images/variants'
 
 export const metadata: Metadata = generateSEOMetadata({
   title: 'Dyscypliny',
@@ -65,6 +66,12 @@ export default async function DisciplinesPage() {
                   {discipline.hero_image_url ? (
                     <img
                       src={discipline.hero_image_url || '/placeholder.svg'}
+                      // srcset także dlatego, że React zamienia pierwszą (eager)
+                      // kartę w podpowiedź preload, a Next stosuje ją przy
+                      // prefetchu linku „wszystkie dyscypliny” ze stopki — bez
+                      // srcset każda podstrona dociągała oryginał 1600 px (162 kB).
+                      srcSet={variantSrcSet(discipline.hero_image_url)}
+                      sizes="(min-width: 768px) 50vw, 100vw"
                       alt={discipline.name}
                       loading={idx === 0 ? 'eager' : 'lazy'}
                       decoding="async"
