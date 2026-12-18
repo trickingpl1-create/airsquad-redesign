@@ -34,6 +34,10 @@ type CoverImageProps = {
   /** Zdjęcie w pierwszym ekranie: pobieraj od razu i z wysokim priorytetem.
    *  Dla wszystkiego poniżej zgięcia zostaw domyślne `false` (leniwe). */
   priority?: boolean
+  /** Dekoracja w pierwszym ekranie, która NIE jest elementem LCP: pobieraj od
+   *  razu (bez lazy), ale z niskim priorytetem, żeby nie odbierała łącza
+   *  logo/nagłówkowi. Bez preloadu — React dokłada go tylko przy `high`. */
+  eager?: boolean
   /** Dokładane do klas — krycie, zaokrąglenia, skala przy najechaniu itp. */
   className?: string
 }
@@ -43,6 +47,7 @@ export function CoverImage({
   position = 'center',
   fit = 'cover',
   priority = false,
+  eager = false,
   className = '',
 }: CoverImageProps) {
   return (
@@ -50,11 +55,11 @@ export function CoverImage({
       src={src}
       alt=""
       aria-hidden
-      loading={priority ? 'eager' : 'lazy'}
+      loading={priority || eager ? 'eager' : 'lazy'}
       // async nie blokuje wątku głównego dekodowaniem; przy priority zostawiamy
       // decyzję przeglądarce, żeby nie opóźnić malowania elementu LCP.
       decoding={priority ? 'auto' : 'async'}
-      fetchPriority={priority ? 'high' : 'auto'}
+      fetchPriority={priority ? 'high' : eager ? 'low' : 'auto'}
       className={`absolute inset-0 h-full w-full ${fit === 'contain' ? 'object-contain' : 'object-cover'} ${className}`}
       style={{ objectPosition: position }}
     />

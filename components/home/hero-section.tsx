@@ -82,7 +82,10 @@ export function HeroSection() {
                 width={400}
                 height={240}
                 className="h-[90px] w-auto object-contain drop-shadow-[0_0_24px_rgba(168,85,247,0.6)]"
+                // Element LCP strony głównej na telefonie. Samo priority daje
+                // preload bez fetchpriority — Lighthouse wprost prosi o high.
                 priority
+                fetchPriority="high"
               />
             </div>
 
@@ -165,9 +168,11 @@ export function HeroSection() {
                 background: 'linear-gradient(135deg, #7c3aed 0%, #3b82f6 100%)',
               }}
             >
-              {/* Dekoracja kafelka. priority, bo to pierwszy ekran — jako tło CSS
-                  przeglądarka znajdowała ten plik dopiero po zbudowaniu stylów. */}
-              <CoverImage src="/images/old-site/dzieci-airtrack.webp" priority className="opacity-35" />
+              {/* Dekoracja kafelka w pierwszym ekranie: eager (bez lazy), ale z niskim
+                  priorytetem — przy priority trzy dekoracje (335 kB) konkurowały
+                  o łącze z logo, które jest elementem LCP. Warianty -w* robi
+                  scripts/make-image-variants.mjs: kafelek ma 245–600 px. */}
+              <CoverImage src="/images/old-site/dzieci-airtrack-w800.webp" eager className="opacity-35" />
               {/* Dashed circle decoration */}
               <div
                 aria-hidden
@@ -197,7 +202,7 @@ export function HeroSection() {
                   background: 'linear-gradient(135deg, #06d6ff 0%, #00d9ff 100%)',
                 }}
               >
-                <CoverImage src="/images/old-site/hala-airspace.webp" priority className="opacity-30" />
+                <CoverImage src="/images/old-site/hala-airspace-w560.webp" eager className="opacity-30" />
                 <div className="relative">
                   <div
                     style={{ fontFamily: 'var(--font-covered-by-your-grace)', letterSpacing: '0.025em' }}
@@ -224,7 +229,7 @@ export function HeroSection() {
                   background: 'linear-gradient(135deg, #1a1a3e 0%, #2d1b4e 100%)',
                 }}
               >
-                <CoverImage src="/images/hero/instagram.webp" priority className="opacity-30" />
+                <CoverImage src="/images/hero/instagram-w480.webp" eager className="opacity-30" />
                 <div
                   aria-hidden
                   className="absolute inset-0"

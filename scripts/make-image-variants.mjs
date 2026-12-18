@@ -23,7 +23,7 @@
 // wymienne. q72 trzyma dla nich −12…−38%. Stare warianty .jpg zostają
 // osierocone do ręcznego usunięcia.
 import { readdirSync, statSync, existsSync } from 'node:fs'
-import { join, basename, extname } from 'node:path'
+import { join, basename, extname, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
 
@@ -40,6 +40,13 @@ const ZADANIA_PLIKI = [
   // alphaQuality 100: logo jest na przezroczystym tle, a brzegi poświaty
   // rozsypują się przy kompresji kanału alfa.
   { file: 'airsquad-logo.webp', widths: [400], quality: 88, alpha: 100 },
+  // Dekoracje kafelków w hero strony głównej, wyświetlane na 30–35% krycia.
+  // Oryginały (1600×1020, 1136×1066, 800×754) szły w pierwszym ekranie, a kafelek
+  // ma 245–600 px szerokości — Lighthouse liczył ~315 kB nadmiaru. Źródłem jest
+  // gotowy WebP, więc to druga kompresja, ale przy tym kryciu niewidoczna.
+  { file: 'old-site/dzieci-airtrack.webp', widths: [800], quality: 72 },
+  { file: 'old-site/hala-airspace.webp', widths: [560], quality: 72 },
+  { file: 'hero/instagram.webp', widths: [480], quality: 72 },
 ]
 
 const ZADANIA = [
@@ -84,7 +91,8 @@ for (const { file, widths, quality, alpha } of ZADANIA_PLIKI) {
   if (!existsSync(src)) continue
   const baza = basename(file, extname(file))
   for (const w of widths) {
-    const out = join(ROOT, `${baza}-w${w}.webp`)
+    // dirname(file): wariant obok źródła, także dla plików w podkatalogach.
+    const out = join(ROOT, dirname(file), `${baza}-w${w}.webp`)
     if (existsSync(out) && statSync(out).mtimeMs >= statSync(src).mtimeMs) {
       pominiete++
       continue
