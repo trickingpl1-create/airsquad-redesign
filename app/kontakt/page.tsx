@@ -8,6 +8,7 @@ import { CLUB_CONTACT } from '@/lib/content/cities'
 import { StructuredData, generateSEOMetadata } from '@/lib/seo/metadata'
 import { SITE_URL } from '@/lib/seo/site'
 import { SOCIALS } from '@/lib/content/socials'
+import { CoverImage } from '@/components/cover-image'
 import { MapPin, Phone, Mail, Instagram } from 'lucide-react'
 
 export const metadata: Metadata = generateSEOMetadata({
@@ -63,12 +64,9 @@ export default function ContactPage() {
         {/* Tło — zdjęcie hali Air Squad z winietą, 35% krycia. Dekoracyjne
             (alt=""), pod treścią (z-0); treść sekcji na z-10. */}
         <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
-          {/* eslint-disable-next-line @next/next/no-img-element -- eksport statyczny, images.unoptimized */}
-          <img
-            src="/images/kontakt-hala.webp"
-            alt=""
-            className="h-full w-full object-cover opacity-[0.35]"
-          />
+          {/* CoverImage, nie surowy <img>: ten w komponencie serwerowym dawał
+              preload, który prefetch linku „Kontakt” niósł na każdą stronę. */}
+          <CoverImage src="/images/kontakt-hala.webp" eager className="opacity-[0.35]" />
           {/* Winieta — przyciemnienie krawędzi do koloru tła */}
           <div
             className="absolute inset-0"

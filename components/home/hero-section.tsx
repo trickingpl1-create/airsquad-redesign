@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import Image from 'next/image'
+import { LogoImage } from '@/components/logo-image'
 import { Instagram } from 'lucide-react'
 import { LICZBA_TRENEROW } from '@/lib/content/team'
 import { LoopVideo } from '@/components/loop-video'
@@ -76,21 +76,15 @@ export function HeroSection() {
           <div>
             {/* Hero logo */}
             <div className="mb-6">
-              <Image
-                src="/images/airsquad-logo-w400.webp"
-                alt="Air Squad"
-                width={400}
-                height={240}
-                className="h-[90px] w-auto object-contain drop-shadow-[0_0_24px_rgba(168,85,247,0.6)]"
-                // Element LCP strony głównej na telefonie. Samo priority daje
-                // preload bez fetchpriority — Lighthouse wprost prosi o high.
+              {/* Element LCP strony głównej na telefonie. */}
+              <LogoImage
                 priority
-                fetchPriority="high"
+                height={90}
               />
             </div>
 
             {/* Season badge */}
-            <div className="mb-8 inline-flex items-center gap-3 rounded-full border border-foreground/20 bg-foreground/5 px-5 py-2.5 backdrop-blur-sm">
+            <div className="mb-8 inline-flex items-center gap-3 rounded-full border border-foreground/20 bg-foreground/10 px-5 py-2.5">
               <span className="relative flex h-2.5 w-2.5">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald opacity-75" />
                 <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald" />
@@ -172,7 +166,16 @@ export function HeroSection() {
                   priorytetem — przy priority trzy dekoracje (335 kB) konkurowały
                   o łącze z logo, które jest elementem LCP. Warianty -w* robi
                   scripts/make-image-variants.mjs: kafelek ma 245–600 px. */}
-              <CoverImage src="/images/old-site/dzieci-airtrack-w800.webp" eager className="opacity-35" />
+              {/* sizes CELOWO o połowę mniejsze niż kafelek na telefonie (realnie ekran − 48 px):
+                  to dekoracja na 30–35% krycia, więc przy DPR ≤ 2 bierze wariant 400 px
+                  (Lighthouse liczył tu 33 kB nadmiaru), a DPR 3 nadal 800 px. Tak samo niżej. */}
+              <CoverImage
+                src="/images/old-site/dzieci-airtrack-w800.webp"
+                srcSet="/images/old-site/dzieci-airtrack-w400.webp 400w, /images/old-site/dzieci-airtrack-w800.webp 800w"
+                sizes="(min-width: 1024px) 540px, 50vw"
+                eager
+                className="opacity-35"
+              />
               {/* Dashed circle decoration */}
               <div
                 aria-hidden
@@ -202,7 +205,14 @@ export function HeroSection() {
                   background: 'linear-gradient(135deg, #06d6ff 0%, #00d9ff 100%)',
                 }}
               >
-                <CoverImage src="/images/old-site/hala-airspace-w560.webp" eager className="opacity-30" />
+                {/* Pół kolumny hero (realnie ~50vw − 32 px na telefonie) — sizes o połowę mniejsze, patrz wyżej. */}
+                <CoverImage
+                  src="/images/old-site/hala-airspace-w560.webp"
+                  srcSet="/images/old-site/hala-airspace-w280.webp 280w, /images/old-site/hala-airspace-w560.webp 560w"
+                  sizes="(min-width: 1024px) 260px, 25vw"
+                  eager
+                  className="opacity-30"
+                />
                 <div className="relative">
                   <div
                     style={{ fontFamily: 'var(--font-covered-by-your-grace)', letterSpacing: '0.025em' }}
@@ -229,7 +239,13 @@ export function HeroSection() {
                   background: 'linear-gradient(135deg, #1a1a3e 0%, #2d1b4e 100%)',
                 }}
               >
-                <CoverImage src="/images/hero/instagram-w480.webp" eager className="opacity-30" />
+                <CoverImage
+                  src="/images/hero/instagram-w480.webp"
+                  srcSet="/images/hero/instagram-w240.webp 240w, /images/hero/instagram-w480.webp 480w"
+                  sizes="(min-width: 1024px) 260px, 25vw"
+                  eager
+                  className="opacity-30"
+                />
                 <div
                   aria-hidden
                   className="absolute inset-0"

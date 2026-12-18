@@ -21,7 +21,8 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
 echo "→ Buduję statykę…"
-npm run build
+# TARGET trafia do kodu strony (np. staging nie ładuje Cookiebota — app/layout.tsx).
+NEXT_PUBLIC_DEPLOY_TARGET="$TARGET" npm run build
 
 if [ ! -f out/index.html ]; then
   echo "✗ Brak out/index.html — build nie wyprodukował statyki." >&2
@@ -88,8 +89,19 @@ echo "→ Składam .htaccess dla: $TARGET"
     echo "Redirect 301 /page-sitemap.xml /sitemap.xml"
   fi
   echo ""
+  cat scripts/htaccess-headers.conf
+  echo ""
   node scripts/emit-redirects.mjs
 } > out/.htaccess
+
+# Pliki Nexta mają hash w nazwie — każda zmiana to nowa nazwa, więc rok +
+# immutable. Osobny plik w katalogu zamiast <If> w głównym (LiteSpeed).
+cat > out/_next/static/.htaccess <<'EOF'
+# Wygenerowane przez make-deploy-zip.sh — pliki z hashem w nazwie.
+<IfModule mod_headers.c>
+  Header set Cache-Control "public, max-age=31536000, immutable"
+</IfModule>
+EOF
 
 # Wycofana lokalizacja nie może jednocześnie mieć swojej strony w buildzie —
 # to znak, że ktoś dopisał ją do withdrawn-locations.json, ale nie usunął

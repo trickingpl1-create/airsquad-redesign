@@ -88,7 +88,11 @@ export default function FranczyzaPage() {
             src="/images/kontakt-hala.webp"
             alt=""
             fill
-            priority
+            // eager + high zamiast `priority`: priority emituje preload, który
+            // wędruje w prefetchu RSC na każdą stronę linkującą /franczyza/
+            // (Lighthouse na / zgłaszał „preloaded but not used”).
+            loading="eager"
+            fetchPriority="high"
             sizes="100vw"
             className="object-cover"
           />

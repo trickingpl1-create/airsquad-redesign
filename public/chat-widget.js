@@ -146,7 +146,7 @@
       <div class="log" aria-live="polite"></div>
       <div class="chips"></div>
       <form>
-        <textarea rows="1" maxlength="800" placeholder="Napisz do Flika…" aria-label="Twoje pytanie"></textarea>
+        <textarea id="flik-pytanie" name="pytanie" autocomplete="off" rows="1" maxlength="800" placeholder="Napisz do Flika…" aria-label="Twoje pytanie"></textarea>
         <button class="mic" type="button" hidden aria-label="Powiedz pytanie" title="Powiedz pytanie">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v5"/></svg>
         </button>

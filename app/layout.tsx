@@ -31,6 +31,15 @@ import './globals.css'
 // porównaniu w guardzie niżej zgłasza TS2367.
 const COOKIEBOT_CBID: string = 'fc61955c-aa38-4593-aecc-45d2739b74ff'
 
+// Staging (new.airsquad.pl) bez Cookiebota — decyzja 2026-12-18. Domain Group
+// nie autoryzuje tej domeny (uc.js sypie błędem w konsoli), baner i tak nic tam
+// nie zapisuje, a skrypt kosztuje TBT w pomiarach Lighthouse. Flagę ustawia
+// skrypt wdrożenia (scripts/*make-deploy-zip.sh); zwykły `npm run build` jej
+// nie ma, więc domyślnie Cookiebot JEST — nie da się go przypadkiem zgubić
+// z produkcji. Bez Cookiebota nie ładuje się też GTM (czeka na zgodę).
+const LOAD_COOKIEBOT =
+  COOKIEBOT_CBID !== 'TODO-WKLEJ-CBID' && process.env.NEXT_PUBLIC_DEPLOY_TARGET !== 'staging'
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
@@ -107,7 +116,7 @@ export default function RootLayout({
             renderuje surowy <script> w drzewie Reacta i sypie błędami hydracji
             („<script> cannot be a child of <html>"), więc świadomie afterInteractive.
             Renderowany dopiero po wpisaniu prawdziwego CBID (patrz stała wyżej). */}
-        {COOKIEBOT_CBID !== 'TODO-WKLEJ-CBID' && (
+        {LOAD_COOKIEBOT && (
           <Script
             id="Cookiebot"
             src="https://consent.cookiebot.com/uc.js"
@@ -174,7 +183,7 @@ export default function RootLayout({
             Na telefonie otwiera go zakładka „Zapytaj" dolnego paska (window.airsquadChat). */}
         {/* ?v= — serwer trzyma pliki statyczne w cache przeglądarki przez 7 dni;
             po każdej zmianie public/chat-widget.js podbij wersję. */}
-        <Script id="airsquad-chat" src="/chat-widget.js?v=2026-12-08" strategy="lazyOnload" />
+        <Script id="airsquad-chat" src="/chat-widget.js?v=2026-12-18" strategy="lazyOnload" />
         {/* Bez <Analytics /> z @vercel/analytics — skrypt ładuje się z
             /_vercel/insights/script.js, które istnieje tylko na Vercelu.
             Na docelowym serwerze statycznym dawał 404 przy każdym wejściu.

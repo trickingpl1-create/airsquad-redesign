@@ -67,7 +67,7 @@ export function DisciplinesReveal({ disciplines }: { disciplines: readonly Disci
               {d.num} · {d.age}
             </span>
             <span
-              className="display-bold mt-1 block text-2xl leading-none drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)] md:text-[1.7rem]"
+              className="display-bold mt-1 block text-2xl leading-none text-shadow-[0_2px_12px_rgba(0,0,0,0.6)] md:text-[1.7rem]"
               style={{ fontWeight: 400 }}
             >
               {d.name}

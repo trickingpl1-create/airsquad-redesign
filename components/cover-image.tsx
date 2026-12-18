@@ -1,3 +1,12 @@
+'use client'
+
+// 'use client' CELOWO, choć komponent nie ma stanu: <img> bez lazy wyrenderowany
+// w komponencie serwerowym dostaje od Reacta wskazówkę preload (wiersz :HL w
+// payloadzie RSC). Payload leci też w PREFETCHU linków, więc np. strona główna
+// wstępnie ładowała hera miast, do których tylko linkuje (Lighthouse: „preloaded
+// but not used”). Komponent kliencki renderuje <img> poza RSC — preload zostaje
+// tylko w HTML jego własnej strony, gdzie pomaga LCP.
+//
 // Zdjęcie wypełniające rodzica — zamiennik dla `background-image` w stylu inline.
 //
 // PO CO TO ISTNIEJE
@@ -40,6 +49,10 @@ type CoverImageProps = {
   eager?: boolean
   /** Dokładane do klas — krycie, zaokrąglenia, skala przy najechaniu itp. */
   className?: string
+  /** Warianty rozmiarowe (`plik-w400.webp 400w, …`) z make-image-variants.mjs —
+   *  przeglądarka bierze najmniejszy, który pokrywa `sizes` × gęstość ekranu. */
+  srcSet?: string
+  sizes?: string
 }
 
 export function CoverImage({
@@ -49,10 +62,14 @@ export function CoverImage({
   priority = false,
   eager = false,
   className = '',
+  srcSet,
+  sizes,
 }: CoverImageProps) {
   return (
     <img
       src={src}
+      srcSet={srcSet}
+      sizes={srcSet ? sizes : undefined}
       alt=""
       aria-hidden
       loading={priority || eager ? 'eager' : 'lazy'}

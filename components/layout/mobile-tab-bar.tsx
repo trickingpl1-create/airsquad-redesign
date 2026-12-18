@@ -133,7 +133,7 @@ export function MobileTabBar({ cities }: { cities: EnrolCity[] }) {
         aria-label="Nawigacja mobilna"
         className="pointer-events-none fixed inset-x-0 bottom-0 z-50 px-2.5 pb-[calc(0.875rem+env(safe-area-inset-bottom))] lg:hidden"
       >
-        <div className="pointer-events-auto mx-auto flex h-16 max-w-md items-center rounded-full border border-border bg-card/95 px-1.5 shadow-[0_10px_30px_rgb(0_0_0/0.35)] backdrop-blur-xl">
+        <div className="pointer-events-auto mx-auto flex h-16 max-w-md items-center rounded-full border border-border bg-card/95 px-1.5 shadow-[0_10px_30px_rgb(0_0_0/0.35)]">
           <Link href="/" className={tab(path === '/' && !sheet)} aria-current={path === '/' ? 'page' : undefined}>
             <Home className={icon} strokeWidth={stroke} aria-hidden />
             Start

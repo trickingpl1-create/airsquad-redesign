@@ -63,6 +63,10 @@ interface CityGroup {
   tier?: GroupTier
   /** Własny link zapisu grupy (zamiast formularza naboru/kontynuacji miasta) */
   enrol_url?: string
+  /** ID kursu w AIPAX (`eventId`) — link z karty otwiera formularz od razu na
+   *  kroku płatności z tą grupą zamiast listy wszystkich zajęć. Musi należeć do
+   *  formularza, do którego karta linkuje (nabór vs kontynuacja). */
+  aipax_event_id?: string
   /** Link do podstrony grupy (np. landing dla dorosłych) pod kartą */
   more_href?: string
   more_label?: string
@@ -84,6 +88,7 @@ function normalizeGroups(raw: Record<string, unknown>[] = []): CityGroup[] {
       waitlist: Boolean(g.waitlist),
       tier: isGroupTier(g.tier) ? g.tier : undefined,
       enrol_url: g.enrol_url ? String(g.enrol_url) : undefined,
+      aipax_event_id: g.aipax_event_id ? String(g.aipax_event_id) : undefined,
       more_href: g.more_href ? String(g.more_href) : undefined,
       more_label: g.more_label ? String(g.more_label) : undefined,
     }))
@@ -431,8 +436,13 @@ export function CityPageView({ data: city, currentPath, parents = [] }: CityView
                 const groupFormId = group.enrolling
                   ? city.aipax_form_id
                   : (city.aipax_form_id_continuation ?? city.aipax_form_id)
+                // Z `aipax_event_id` formularz startuje od razu na kroku płatności
+                // z wybraną grupą; bez niego (karty zwijające warianty 2x/3x w tyg.)
+                // — na liście zajęć formularza.
                 const enrolUrl = group.enrol_url
-                  ?? (groupFormId ? `${AIPAX_ENROLMENT_BASE}/${groupFormId}` : '#zapisy')
+                  ?? (groupFormId
+                    ? `${AIPAX_ENROLMENT_BASE}/${groupFormId}${group.aipax_event_id ? `?eventId=${group.aipax_event_id}` : ''}`
+                    : '#zapisy')
                 const isExternal = Boolean(group.enrol_url || groupFormId)
                 const T = group.tier ? GROUP_LEVELS[group.tier] : null
                 // Karta = obudowa (podświetlenie z legendy) + link do AIPAX + osobne

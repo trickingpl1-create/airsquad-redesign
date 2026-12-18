@@ -17,6 +17,7 @@ import { FALLBACK_EVENTS } from '@/lib/content/letni'
 import { FALLBACK_CITY_PAGES } from '@/lib/content/cities'
 import { isWithdrawnLocation } from '@/lib/content/withdrawn-locations'
 import { FALLBACK_CAMPS, FALLBACK_LOCATIONS } from '@/lib/content/hubs'
+import { withVerifiedAipaxEvents } from '@/lib/aipax/event-check'
 
 // Cookieless klient z guardem na placeholder (lib/supabase/public.ts):
 // bez skonfigurowanego Supabase zwraca null i wszystkie gettery od razu
@@ -29,7 +30,15 @@ function getSupabaseClient(): SupabaseClient | null {
 // Fallback w kodzie (FALLBACK_CITY_PAGES) odpala się tylko, gdy baza nic nie
 // zwróci — /rzeszow/ itd. działają przed podłączeniem Supabase; po seedzie DB
 // ma priorytet (ten sam wzorzec co dyscypliny i eventy).
+// ID kursów AIPAX w kartach grup są sprawdzane przy każdym renderze strony
+// miasta (= przy buildzie): nieznalezione → karta linkuje do listy zajęć
+// zamiast do płatności. Szczegóły w lib/aipax/event-check.ts.
 export async function getCityPage(slug: string): Promise<CityPage | null> {
+  const page = await getCityPageRaw(slug)
+  return page ? withVerifiedAipaxEvents(page) : null
+}
+
+async function getCityPageRaw(slug: string): Promise<CityPage | null> {
   const supabase = getSupabaseClient()
   if (!supabase) return FALLBACK_CITY_PAGES[slug] ?? null
 

@@ -39,7 +39,13 @@ export const PAYMENT_INFO = {
 export const DEBICA_ADULT_ENROL_URL =
   'https://aipax.pro/pl/external/enrolment-form-v2/34020c74-7dd5-45ba-8615-6848307cbf7d?eventId=c57ab0cd-50c0-4599-a977-1b8745f97b1d'
 
-const WP_UPLOADS = 'https://airsquad.pl/wp-content/uploads'
+// `aipax_event_id` w grupach = ID kursu z katalogu formularza, do którego karta
+// linkuje (nabór → aipax_form_id, kontynuacja → aipax_form_id_continuation).
+// Lista: GET https://api.aipax.eu/v1/enrolment-wizard/forms/<formId>/catalog
+// (stan 2026-12-18). Karty zwijające warianty 2x/3x w tyg. celowo nie mają ID —
+// wariant wybiera się na liście w formularzu.
+
+const WP_UPLOADS ='https://airsquad.pl/wp-content/uploads'
 
 export const FALLBACK_CITY_PAGES: Record<string, CityPage> = {
   rzeszow: {
@@ -69,15 +75,15 @@ export const FALLBACK_CITY_PAGES: Record<string, CityPage> = {
     // Warianty dni tej samej grupy (2x/3x w tyg.) zwinięte do jednej karty —
     // dokładny wybór wariantu robi się w kalendarzu AIPAX w sekcji #zapisy.
     groups_info: [
-      { name: 'AcroRzeszów NABÓR 7+', days: 'wt · czw', hours: '16:00–17:00', age: 'od 7 lat', level: 'nowe dzieci', enrolling: true, tier: 'nabor' },
+      { name: 'AcroRzeszów NABÓR 7+', days: 'wt · czw', hours: '16:00–17:00', age: 'od 7 lat', level: 'nowe dzieci', enrolling: true, tier: 'nabor', aipax_event_id: 'ea1db515-297e-4304-852e-d8bc77717b8d' },
       { name: 'AcroRzeszów NABÓR 9+', days: 'pn / śr / pt', hours: '16:00–17:00', age: 'od 9 lat', level: 'nowe dzieci · 2 lub 3 treningi w tyg.', enrolling: true, tier: 'nabor' },
       { name: 'AcroRzeszów NABÓR podstawa', days: 'pn / śr / pt', hours: '17:00–18:00', level: 'nowe dzieci · podstawa · 2 lub 3 treningi w tyg.', enrolling: true, tier: 'nabor' },
-      { name: 'Tricking NABÓR Rzeszów 9+', days: 'wt · czw', hours: '18:00–19:00', age: 'od 9 lat', level: 'tricking · nowe osoby', enrolling: true, tier: 't0' },
-      { name: 'Acro Kids Rzeszów', days: 'wt · czw', hours: '17:00–18:00', level: 'kontynuacja zajęć', tier: 'l1' },
+      { name: 'Tricking NABÓR Rzeszów 9+', days: 'wt · czw', hours: '18:00–19:00', age: 'od 9 lat', level: 'tricking · nowe osoby', enrolling: true, tier: 't0', aipax_event_id: '57a61282-7e55-43a2-a971-4a2ee48328a2' },
+      { name: 'Acro Kids Rzeszów', days: 'wt · czw', hours: '17:00–18:00', level: 'kontynuacja zajęć', tier: 'l1', aipax_event_id: 'd66d2656-5b81-47f1-9ac3-14c46e01d886' },
       { name: 'Acro Junior Rzeszów', days: 'pn / śr / pt', hours: '18:00–19:00', level: 'kontynuacja · 2 lub 3 treningi w tyg.', tier: 'l2' },
-      { name: 'Acro Junior PRO Rzeszów', days: 'pn · śr · pt', hours: '19:00–20:15', level: 'kontynuacja · grupa zaawansowana', tier: 'pro' },
-      { name: 'Tricking PRO Rzeszów', days: 'wt · czw', hours: '18:00–19:00', level: 'kontynuacja · zaawansowani', tier: 't1' },
-      { name: 'Akrobatyka Dorośli', days: 'pn · śr', hours: '20:15–21:30', age: 'dorośli', level: 'karnet miesięczny', tier: 'adult' },
+      { name: 'Acro Junior PRO Rzeszów', days: 'pn · śr · pt', hours: '19:00–20:15', level: 'kontynuacja · grupa zaawansowana', tier: 'pro', aipax_event_id: 'e412646b-6116-4835-9ca7-2cfb259d54dd' },
+      { name: 'Tricking PRO Rzeszów', days: 'wt · czw', hours: '18:00–19:00', level: 'kontynuacja · zaawansowani', tier: 't1', aipax_event_id: 'f494ca4a-ccd6-490b-a011-8f97f83b97bc' },
+      { name: 'Akrobatyka Dorośli', days: 'pn · śr', hours: '20:15–21:30', age: 'dorośli', level: 'karnet miesięczny', tier: 'adult', aipax_event_id: '646beb43-ce0d-45e5-bc12-5da6f38e60fd' },
     ],
     faq: [
       {
@@ -194,15 +200,15 @@ export const FALLBACK_CITY_PAGES: Record<string, CityPage> = {
     // Grafik 1:1 z formularzy AIPAX Dębica (stan 2026-10-20): nabór (aipax_form_id)
     // + kontynuacja (aipax_form_id_continuation).
     groups_info: [
-      { name: 'AcroDębica NABÓR (Air Space)', days: 'wt · czw', hours: '16:00–17:00', level: 'nowe dzieci', enrolling: true, waitlist: true, tier: 'nabor' },
-      { name: 'AcroDębica NABÓR (SP4)', days: 'pn', hours: '16:00–17:00', level: 'nowe dzieci', enrolling: true, waitlist: true, tier: 'nabor' },
-      { name: 'AcroDębica NABÓR 3 (SP4)', days: 'pn', hours: '17:00–18:00', level: 'nowe dzieci', enrolling: true, waitlist: true, tier: 'nabor' },
-      { name: 'AcroDębica NABÓR 2 (SP10)', days: 'pt', hours: '16:00–17:00', level: 'nowe dzieci', enrolling: true, waitlist: true, tier: 'nabor' },
-      { name: 'AcroDębica 1', days: 'wt · czw', hours: '17:00–18:00', level: 'kontynuacja · podstawa', tier: 'l1' },
-      { name: 'AcroDębica 1.1 (SP10)', days: 'pt', hours: '17:00–18:00', level: 'kontynuacja · podstawa 1x w tyg.', tier: 'l1' },
-      { name: 'AcroDębica 1.2', days: 'wt · czw', hours: '18:00–19:00', level: 'kontynuacja · średniozaawansowana', tier: 'l12' },
+      { name: 'AcroDębica NABÓR (Air Space)', days: 'wt · czw', hours: '16:00–17:00', level: 'nowe dzieci', enrolling: true, waitlist: true, tier: 'nabor', aipax_event_id: 'c46d4171-9fab-4ca7-9eee-615fdf59e0df' },
+      { name: 'AcroDębica NABÓR (SP4)', days: 'pn', hours: '16:00–17:00', level: 'nowe dzieci', enrolling: true, waitlist: true, tier: 'nabor', aipax_event_id: 'b4eb806d-2b92-4a37-bb01-0f378e581350' },
+      { name: 'AcroDębica NABÓR 3 (SP4)', days: 'pn', hours: '17:00–18:00', level: 'nowe dzieci', enrolling: true, waitlist: true, tier: 'nabor', aipax_event_id: 'b3c73a3b-fbd2-4508-9ee0-65b0c3d09d92' },
+      { name: 'AcroDębica NABÓR 2 (SP10)', days: 'pt', hours: '16:00–17:00', level: 'nowe dzieci', enrolling: true, waitlist: true, tier: 'nabor', aipax_event_id: '5d9817dd-e30b-4b7f-a234-4a64202e75f4' },
+      { name: 'AcroDębica 1', days: 'wt · czw', hours: '17:00–18:00', level: 'kontynuacja · podstawa', tier: 'l1', aipax_event_id: '6caee85d-19b3-4e84-bee3-a7ac65d9cf18' },
+      { name: 'AcroDębica 1.1 (SP10)', days: 'pt', hours: '17:00–18:00', level: 'kontynuacja · podstawa 1x w tyg.', tier: 'l1', aipax_event_id: '2d564b6e-926c-4b38-ab67-0281b697f5d1' },
+      { name: 'AcroDębica 1.2', days: 'wt · czw', hours: '18:00–19:00', level: 'kontynuacja · średniozaawansowana', tier: 'l12', aipax_event_id: 'ce698848-63cd-4306-a2f1-783af668c479' },
       { name: 'AcroDębica 2', days: 'pn · śr · pt', hours: '17:00–18:00', level: 'kontynuacja · 2 lub 3 treningi w tyg.', tier: 'l2' },
-      { name: 'AcroDębica 3', days: 'pn · śr · pt', hours: '18:00–19:00', level: 'kontynuacja · zaawansowani', tier: 'l3' },
+      { name: 'AcroDębica 3', days: 'pn · śr · pt', hours: '18:00–19:00', level: 'kontynuacja · zaawansowani', tier: 'l3', aipax_event_id: 'eed6914e-18ee-468e-8754-679fd4454ab1' },
       { name: 'Akro Dorośli', days: 'wt', hours: '19:00–20:15', age: 'dorośli', level: 'zapisy otwarte · start w grudniu', tier: 'adult', enrol_url: DEBICA_ADULT_ENROL_URL, more_href: '/akrobatyka-dla-doroslych-debica/', more_label: 'Wszystko o grupie dla dorosłych' },
     ],
     faq: [
@@ -284,12 +290,12 @@ export const FALLBACK_CITY_PAGES: Record<string, CityPage> = {
     schedule_content: null,
     // Grafik 1:1 z kalendarzy AIPAX Jasło (stan 2026-10-23): nabór + kontynuacja.
     groups_info: [
-      { name: 'AcroJasło NABÓR (nowe dzieci)', days: 'śr', hours: '16:45–17:45', level: 'nowe dzieci', enrolling: true, tier: 'nabor' },
-      { name: 'AcroJasło NABÓR 2', days: 'pt', hours: '16:45–17:45', level: 'nowe dzieci', enrolling: true, tier: 'nabor' },
-      { name: 'AcroJasło NABÓR 3', days: 'pt', hours: '17:45–18:45', level: 'nowe dzieci', enrolling: true, tier: 'nabor' },
-      { name: 'AcroJasło 1', days: 'pn', hours: '16:00–17:00', level: 'kontynuacja · podstawa', tier: 'l1' },
-      { name: 'AcroJasło 2', days: 'śr · pt', hours: '15:45–16:45', level: 'kontynuacja', tier: 'l2' },
-      { name: 'AcroJasło 3', days: 'pn · śr · pt', hours: '16:00–17:15', level: 'kontynuacja · zaawansowani (pn 15:45–16:45)', tier: 'l3' },
+      { name: 'AcroJasło NABÓR (nowe dzieci)', days: 'śr', hours: '16:45–17:45', level: 'nowe dzieci', enrolling: true, tier: 'nabor', aipax_event_id: '19d1f345-9089-4e8a-ad2b-a38457c97b28' },
+      { name: 'AcroJasło NABÓR 2', days: 'pt', hours: '16:45–17:45', level: 'nowe dzieci', enrolling: true, tier: 'nabor', aipax_event_id: '956b11ac-809b-460a-9cfc-74db417578f3' },
+      { name: 'AcroJasło NABÓR 3', days: 'pt', hours: '17:45–18:45', level: 'nowe dzieci', enrolling: true, tier: 'nabor', aipax_event_id: '567cbfff-295a-4cc4-843b-c1c6b9c6415e' },
+      { name: 'AcroJasło 1', days: 'pn', hours: '16:00–17:00', level: 'kontynuacja · podstawa', tier: 'l1', aipax_event_id: '80c04b89-a94e-47d7-86c9-471e1f25dac4' },
+      { name: 'AcroJasło 2', days: 'śr · pt', hours: '15:45–16:45', level: 'kontynuacja', tier: 'l2', aipax_event_id: '99a2f61a-71a0-4a1f-b4a5-3a194f7f271d' },
+      { name: 'AcroJasło 3', days: 'pn · śr · pt', hours: '16:00–17:15', level: 'kontynuacja · zaawansowani (pn 15:45–16:45)', tier: 'l3', aipax_event_id: '6504a121-2823-47cb-9a13-7db6cbbbb91e' },
     ],
     faq: [
       {
@@ -365,12 +371,12 @@ export const FALLBACK_CITY_PAGES: Record<string, CityPage> = {
       '<p>Sekcja w Bieczu prowadzi pełną ścieżkę rozwoju: od pierwszych przewrotów w grupach naborowych, przez grupę podstawową i średniozaawansowaną, aż po treningi zawodnicze w poniedziałki i środy.</p>',
     schedule_content: null,
     groups_info: [
-      { name: 'Acro Biecz NABÓR (nowe dzieci)', days: 'pn', hours: '17:20–18:20', age: 'od 7 lat', level: 'grupa początkująca', enrolling: true, waitlist: true, tier: 'nabor' },
-      { name: 'Acro Biecz NABÓR 2 (nowe dzieci)', days: 'śr', hours: '17:20–18:20', age: 'od 7 lat', level: 'grupa początkująca', enrolling: true, waitlist: true, tier: 'nabor' },
-      { name: 'Acro Biecz 1', days: 'pn', hours: '18:20–19:20', age: 'od 7 lat', level: 'grupa podstawowa (kontynuacja)', tier: 'l1' },
-      { name: 'Acro Biecz 1.1', days: 'śr', hours: '18:20–19:20', age: 'od 7 lat', level: 'grupa podstawowa (kontynuacja)', tier: 'l1' },
-      { name: 'Acro Biecz 2', days: 'pn · śr', hours: '18:20–19:20', level: 'średniozaawansowana (kontynuacja)', tier: 'l2' },
-      { name: 'Acro Biecz 3', days: 'pn · śr', hours: '19:20–20:20', level: 'grupa zaawansowana (kontynuacja)', tier: 'l3' },
+      { name: 'Acro Biecz NABÓR (nowe dzieci)', days: 'pn', hours: '17:20–18:20', age: 'od 7 lat', level: 'grupa początkująca', enrolling: true, waitlist: true, tier: 'nabor', aipax_event_id: 'fc501f56-5cfb-4bbe-9c18-6eea7af092c6' },
+      { name: 'Acro Biecz NABÓR 2 (nowe dzieci)', days: 'śr', hours: '17:20–18:20', age: 'od 7 lat', level: 'grupa początkująca', enrolling: true, waitlist: true, tier: 'nabor', aipax_event_id: '8095c4bb-a3f8-45e8-ae9d-03915cf39f45' },
+      { name: 'Acro Biecz 1', days: 'pn', hours: '18:20–19:20', age: 'od 7 lat', level: 'grupa podstawowa (kontynuacja)', tier: 'l1', aipax_event_id: '97b357ce-7743-48ce-83e2-1fe48599ed43' },
+      { name: 'Acro Biecz 1.1', days: 'śr', hours: '18:20–19:20', age: 'od 7 lat', level: 'grupa podstawowa (kontynuacja)', tier: 'l1', aipax_event_id: 'b71c039a-ef10-46f7-a1b4-ffaf44b0a3f3' },
+      { name: 'Acro Biecz 2', days: 'pn · śr', hours: '18:20–19:20', level: 'średniozaawansowana (kontynuacja)', tier: 'l2', aipax_event_id: '821e3d83-d97f-4ca6-a50e-0b221419bf74' },
+      { name: 'Acro Biecz 3', days: 'pn · śr', hours: '19:20–20:20', level: 'grupa zaawansowana (kontynuacja)', tier: 'l3', aipax_event_id: 'd91545ed-0d61-4d6f-b83b-ec072c03ee3c' },
     ],
     faq: [
       {
@@ -446,10 +452,10 @@ export const FALLBACK_CITY_PAGES: Record<string, CityPage> = {
     // Grafik 1:1 z kalendarza AIPAX Brzostek (stan 2026-10-23) — jeden wspólny
     // formularz dla naboru i kontynuacji.
     groups_info: [
-      { name: 'AcroBrzostek NABÓR (nowe dzieci)', days: 'wt', hours: '15:45–16:45', level: 'nowe dzieci', enrolling: true, tier: 'nabor' },
-      { name: 'AcroBrzostek 1', days: 'czw', hours: '16:00–17:00', level: 'kontynuacja', tier: 'l1' },
-      { name: 'AcroBrzostek 2', days: 'czw', hours: '17:00–18:00', level: 'kontynuacja', tier: 'l2' },
-      { name: 'AcroBrzostek 3', days: 'wt 16:30–17:45 · czw 18:00–19:15', hours: '', level: 'kontynuacja · zaawansowani', tier: 'l3' },
+      { name: 'AcroBrzostek NABÓR (nowe dzieci)', days: 'wt', hours: '15:45–16:45', level: 'nowe dzieci', enrolling: true, tier: 'nabor', aipax_event_id: '701ecfb9-d54b-4cbe-a7de-4f5d164ab95d' },
+      { name: 'AcroBrzostek 1', days: 'czw', hours: '16:00–17:00', level: 'kontynuacja', tier: 'l1', aipax_event_id: '1587256e-65bb-445e-9598-31efb2775a9f' },
+      { name: 'AcroBrzostek 2', days: 'czw', hours: '17:00–18:00', level: 'kontynuacja', tier: 'l2', aipax_event_id: 'aeb9f0a9-8d3a-41ea-8526-3d32ed26ae52' },
+      { name: 'AcroBrzostek 3', days: 'wt 16:30–17:45 · czw 18:00–19:15', hours: '', level: 'kontynuacja · zaawansowani', tier: 'l3', aipax_event_id: 'b017eef8-3afd-4cfd-ab36-a4b0f6dfaa70' },
     ],
     faq: [
       {
@@ -517,10 +523,10 @@ export const FALLBACK_CITY_PAGES: Record<string, CityPage> = {
     schedule_content: null,
     groups_info: [
       // Grafik 1:1 z kalendarza AIPAX Pilzno/Strzegocice (stan 2026-10-23).
-      { name: 'ACRO Pilzno NABÓR', days: 'wt', hours: '16:30–17:30', age: 'od 7 lat', level: 'grupa naborowa', enrolling: true, tier: 'nabor' },
-      { name: 'ACRO Pilzno 1', days: 'wt', hours: '16:30–17:30', age: 'od 7 lat', level: 'kontynuacja · poziom podstawowy', tier: 'l1' },
-      { name: 'ACRO Pilzno 1.2', days: 'wt', hours: '17:30–18:30', level: 'kontynuacja · średniozaawansowani', tier: 'l12' },
-      { name: 'ACRO Pilzno 2', days: 'wt', hours: '17:30–18:30', age: 'od 10 lat', level: 'kontynuacja · zaawansowani', tier: 'l3' },
+      { name: 'ACRO Pilzno NABÓR', days: 'wt', hours: '16:30–17:30', age: 'od 7 lat', level: 'grupa naborowa', enrolling: true, tier: 'nabor', aipax_event_id: 'e1bd093d-566c-4e71-9225-8f06287eac11' },
+      { name: 'ACRO Pilzno 1', days: 'wt', hours: '16:30–17:30', age: 'od 7 lat', level: 'kontynuacja · poziom podstawowy', tier: 'l1', aipax_event_id: '2c933533-a6be-42bd-97aa-8840cd566213' },
+      { name: 'ACRO Pilzno 1.2', days: 'wt', hours: '17:30–18:30', level: 'kontynuacja · średniozaawansowani', tier: 'l12', aipax_event_id: 'fd0fa4a1-6ca0-41ef-8084-f675935238b0' },
+      { name: 'ACRO Pilzno 2', days: 'wt', hours: '17:30–18:30', age: 'od 10 lat', level: 'kontynuacja · zaawansowani', tier: 'l3', aipax_event_id: 'e7f74a64-5bab-42d8-b747-4c486a112e08' },
     ],
     faq: [
       {
@@ -540,9 +546,7 @@ export const FALLBACK_CITY_PAGES: Record<string, CityPage> = {
         answer: 'Do 10. dnia miesiąca za bieżący miesiąc — przelewem, gotówką u trenera albo w aplikacji AIPAX (dane do przelewu są w potwierdzeniu zapisu AIPAX). Po terminie obowiązuje pełna stawka, o 30 zł wyższa.',
       },
     ],
-    // Formularz AIPAX Pilzno istnieje, ale nie ma jeszcze aktywnych kursów
-    // (kalendarz pusty) — grafik poniżej zostaje wg starej strony do czasu
-    // opublikowania zajęć w AIPAX.
+    // Formularz AIPAX Pilzno — kursy opublikowane (katalog sprawdzony 2026-12-18).
     aipax_form_id: '9e605c24-26fd-4f43-b345-446446e20d1d',
     is_published: true,
     created_at: '',

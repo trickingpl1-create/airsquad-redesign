@@ -278,12 +278,15 @@
   color: oklch(0.66 0.17 255);
 }
 
-/* Smooth transition between modes */
-*, *::before, *::after {
-  transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow;
-  transition-duration: 300ms;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-}
+/* Usunięte 2026-12-18: globalne `*, *::before, *::after { transition: color,
+   background-color, border-color, opacity, box-shadow… 300ms }` („płynna zmiana
+   motywu”). Nic nie dawało — ThemeProvider ma disableTransitionOnChange, które
+   na czas przełączenia motywu i tak wyłącza wszystkie przejścia — a kosztowało:
+   każda zmiana stylu przy starcie odpalała animacje na ~200 elementach naraz
+   (Lighthouse: TBT 1,6 s, długie zadanie 1,5 s w Style & Layout). Do tego reguła
+   poza @layer przykrywała utility Tailwinda `transition-*` (np. hover kart z
+   `transition-[transform,…]` tracił animację transform). Przejście na hoverze
+   deklaruje teraz sam element klasą `transition-colors` itp. */
 
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;

@@ -44,9 +44,9 @@ const ZADANIA_PLIKI = [
   // Oryginały (1600×1020, 1136×1066, 800×754) szły w pierwszym ekranie, a kafelek
   // ma 245–600 px szerokości — Lighthouse liczył ~315 kB nadmiaru. Źródłem jest
   // gotowy WebP, więc to druga kompresja, ale przy tym kryciu niewidoczna.
-  { file: 'old-site/dzieci-airtrack.webp', widths: [800], quality: 72 },
-  { file: 'old-site/hala-airspace.webp', widths: [560], quality: 72 },
-  { file: 'hero/instagram.webp', widths: [480], quality: 72 },
+  { file: 'old-site/dzieci-airtrack.webp', widths: [400, 800], quality: 72 },
+  { file: 'old-site/hala-airspace.webp', widths: [280, 560], quality: 72 },
+  { file: 'hero/instagram.webp', widths: [240, 480], quality: 72 },
 ]
 
 const ZADANIA = [
@@ -104,5 +104,55 @@ for (const { file, widths, quality, alpha } of ZADANIA_PLIKI) {
     zrobione++
   }
 }
+
+// Poświaty WYPALONE w plikach zamiast CSS `filter: drop-shadow(...)`.
+// Oba loga leżą nad grającymi filmami (hero, pas Air Camp), więc filtr liczył
+// się co klatkę. Lighthouse (telefon, mediana z 3, 2026-12-18): logo Air Squad
+// z filtrem TBT 1630 ms vs 866 ms bez; logo Air Camp ~2075 ms vs ~1277 ms. Tu
+// ten sam efekt powstaje raz, przy generowaniu pliku.
+// Plik dostaje przezroczysty margines PAD z każdej strony; komponent wysuwa
+// obraz o ten margines, więc samo logo ma dalej ten sam rozmiar i miejsce.
+// SIGMA ≈ promień drop-shadow / 2, przeliczony na piksele źródła.
+// PAD i wymiary źródeł muszą zgadzać się z komponentami (podane przy zadaniach).
+async function wypalPoswiate({ file, out, pad, sigma, rgb, alpha, widths }) {
+  const src = join(ROOT, file)
+  const outy = widths.map((w) => join(ROOT, `${out}-w${w}.webp`))
+  if (outy.every((o) => existsSync(o) && statSync(o).mtimeMs >= statSync(src).mtimeMs)) {
+    pominiete += outy.length
+    return
+  }
+  const padded = await sharp(src)
+    .extend({ top: pad, bottom: pad, left: pad, right: pad, background: { r: 0, g: 0, b: 0, alpha: 0 } })
+    .png()
+    .toBuffer()
+  const meta = await sharp(padded).metadata()
+  // Sylwetka z kanału alfa → krycie poświaty → rozmycie.
+  const alfaPoswiaty = await sharp(padded).extractChannel(3).linear(alpha, 0).blur(sigma).toBuffer()
+  const poswiata = await sharp({
+    create: { width: meta.width, height: meta.height, channels: 3, background: rgb },
+  })
+    .joinChannel(alfaPoswiaty)
+    .png()
+    .toBuffer()
+  const zPoswiata = await sharp(poswiata).composite([{ input: padded }]).png().toBuffer()
+  for (const [i, w] of widths.entries()) {
+    await sharp(zPoswiata).resize({ width: w }).webp({ quality: 88, effort: 6, alphaQuality: 90 }).toFile(outy[i])
+    zrobione++
+  }
+}
+
+// components/logo-image.tsx — oryginał 592×355; drop-shadow 24 px przy logo
+// 90 px (hero): 12 px CSS × 355/90 ≈ 47 px źródła.
+await wypalPoswiate({
+  file: 'airsquad-logo.webp', out: 'airsquad-logo-glow', pad: 95, sigma: 47,
+  rgb: { r: 168, g: 85, b: 247 }, alpha: 0.6, widths: [400, 560],
+})
+// components/home/camps-section.tsx — oryginał 1320×880; drop-shadow 32 px przy
+// logo 300 px: 16 px CSS × 880/300 ≈ 47 px źródła. Szerokości: pas na telefonie
+// ~376 px (×1,75–3), na desktopie 518 px (×2).
+await wypalPoswiate({
+  file: 'aircamp-2026-logo.webp', out: 'aircamp-2026-logo-glow', pad: 100, sigma: 47,
+  rgb: { r: 16, g: 185, b: 129 }, alpha: 0.4, widths: [640, 1040],
+})
 
 console.log(`warianty: ${zrobione} wygenerowane, ${pominiete} aktualne`)

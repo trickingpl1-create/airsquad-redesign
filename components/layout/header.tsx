@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import Image from 'next/image'
+import { LogoImage } from '@/components/logo-image'
 import { useState, useEffect } from 'react'
 import { ShoppingBag, Moon, Sun, ChevronDown } from 'lucide-react'
 import { useTheme } from 'next-themes'
@@ -56,7 +56,7 @@ export function Header() {
         className={cn(
           'fixed top-0 z-40 w-full transition-all duration-300',
           scrolled
-            ? 'border-b border-white/8 bg-background/80 backdrop-blur-xl'
+            ? 'border-b border-white/8 bg-background/92'
             : 'border-b border-transparent bg-transparent',
         )}
       >
@@ -64,18 +64,12 @@ export function Header() {
 
           {/* Logo */}
           <Link href="/" className="group flex items-center gap-2">
-            <Image
-              src="/images/airsquad-logo-w400.webp"
-              alt="Air Squad"
-              width={400}
-              height={240}
-              className="h-[42px] w-auto object-contain drop-shadow-[0_0_8px_rgba(168,85,247,0.5)]"
-              // Ten sam plik co logo w hero strony głównej (element LCP). React
-              // robi jeden preload na adres — z PIERWSZEGO wystąpienia, czyli
-              // stąd — więc fetchPriority musi być tutaj, inaczej preload idzie
-              // bez niego mimo atrybutu w hero.
+            {/* Ten sam obraz co logo w hero strony głównej (element LCP). React
+                robi jeden preload na adres — z PIERWSZEGO wystąpienia, czyli
+                stąd — więc priority musi być tutaj. */}
+            <LogoImage
               priority
-              fetchPriority="high"
+              height={42}
             />
             <span className="hidden font-mono text-[9px] font-bold uppercase tracking-[0.2em] text-foreground/40 xl:inline">
               // Est. 2003

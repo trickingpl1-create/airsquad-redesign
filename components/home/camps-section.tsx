@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import Image from 'next/image'
 import { LETNI_EVENT } from '@/lib/content/letni'
 import { LoopVideo } from '@/components/loop-video'
 
@@ -102,16 +101,28 @@ export function CampsSection() {
 
       <div className="relative mx-auto max-w-7xl">
         {/* Air Camp hero logo */}
-        <div className="mb-12 flex justify-center">
-          <Image
-            // WebP 782×600 zamiast PNG 2457×1885 (1,4 MB) i bez priority — sekcja
-            // jest daleko pod zgięciem, a preload zabierał pasmo hero (audyt F22).
-            src="/images/aircamp-2026-logo.webp"
+        {/* Poświata wypalona w pliku (scripts/make-image-variants.mjs), nie CSS
+            drop-shadow — logo leży nad grającym filmem i filtr liczył się co
+            klatkę (Lighthouse: ~800 ms TBT). Plik 1520×1080 = logo 1320×880 +
+            margines 100 px na poświatę z każdej strony. Pudełko trzyma dawne
+            300 px wysokości; obraz jest szerszy o margines (×1520/1320), więc
+            samo logo ma dalej min(450 px, szerokość kolumny), a poświata
+            wystaje poza pudełko (wyśrodkowana przez flex). Bez priority — sekcja
+            jest daleko pod zgięciem (audyt F22). */}
+        <div className="mb-12 flex h-[300px] items-center justify-center">
+          {/* eslint-disable-next-line @next/next/no-img-element -- srcset przy images.unoptimized */}
+          <img
+            src="/images/aircamp-2026-logo-glow-w640.webp"
+            srcSet="/images/aircamp-2026-logo-glow-w640.webp 640w, /images/aircamp-2026-logo-glow-w1040.webp 1040w"
+            sizes="(min-width: 640px) 518px, 115vw"
             alt="Air Camp 2027 — Obóz sportowo-rekreacyjny"
-            width={782}
-            height={600}
+            width={1520}
+            height={1080}
             loading="lazy"
-            className="h-[300px] w-auto object-contain drop-shadow-[0_0_32px_rgba(16,185,129,0.4)]"
+            decoding="async"
+            className="pointer-events-none h-auto max-w-none shrink-0"
+            // 1520/1320 = 115,15% — w style, bo Tailwind bierze „/” w klasie za modyfikator.
+            style={{ width: 'min(518px, 115.15%)' }}
           />
         </div>
 
@@ -124,10 +135,10 @@ export function CampsSection() {
         {terminTekst && (
           <div className="mt-4 flex justify-center">
             <span
-              className="inline-flex items-center gap-3 rounded-full border px-6 py-2.5 backdrop-blur-sm"
+              className="inline-flex items-center gap-3 rounded-full border px-6 py-2.5"
               style={{
                 borderColor: 'color-mix(in oklch, var(--cyan) 45%, transparent)',
-                backgroundColor: 'oklch(0.13 0.02 280 / 0.6)',
+                backgroundColor: 'oklch(0.13 0.02 280 / 0.72)',
               }}
             >
               <span
@@ -155,10 +166,10 @@ export function CampsSection() {
           {attractions.map((a, i) => (
             <div
               key={a.label}
-              className="relative flex items-center gap-2.5 overflow-hidden rounded-xl border px-3.5 py-2.5 backdrop-blur-sm md:block md:rounded-2xl md:p-4"
+              className="relative flex items-center gap-2.5 overflow-hidden rounded-xl border px-3.5 py-2.5 md:block md:rounded-2xl md:p-4"
               style={{
                 borderColor: `color-mix(in oklch, ${a.accent} 50%, transparent)`,
-                backgroundColor: 'oklch(0.13 0.02 280 / 0.65)',
+                backgroundColor: 'oklch(0.13 0.02 280 / 0.75)',
               }}
             >
               <div
@@ -186,8 +197,8 @@ export function CampsSection() {
         {/* Stats — na ciemnym, rozmytym panelu jak kafelki atrakcji: leżą na filmie,
             więc bez tła etykiety ginęły w jasnych kadrach (poprawka 2026-12-08). */}
         <div
-          className="mx-auto mt-14 flex w-fit max-w-full flex-wrap items-end justify-center gap-x-8 gap-y-6 rounded-3xl border border-white/15 px-6 py-6 backdrop-blur-md md:gap-x-12 md:px-10"
-          style={{ backgroundColor: 'oklch(0.13 0.02 280 / 0.72)' }}
+          className="mx-auto mt-14 flex w-fit max-w-full flex-wrap items-end justify-center gap-x-8 gap-y-6 rounded-3xl border border-white/15 px-6 py-6 md:gap-x-12 md:px-10"
+          style={{ backgroundColor: 'oklch(0.13 0.02 280 / 0.8)' }}
         >
           {stats.map(([value, label], i) => (
             <div key={label} className="flex items-end gap-8 md:gap-12">

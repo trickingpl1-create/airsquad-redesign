@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import Image from 'next/image'
+import { LogoImage } from '@/components/logo-image'
 import { SOCIALS } from '@/lib/content/socials'
 import { CookieSettingsButton } from '@/components/cookie-settings-button'
 
@@ -50,13 +50,7 @@ export function Footer() {
           {/* Brand */}
           <div>
             <Link href="/">
-              <Image
-                src="/images/airsquad-logo-w400.webp"
-                alt="Air Squad"
-                width={400}
-                height={240}
-                className="h-[64px] w-auto object-contain drop-shadow-[0_0_12px_rgba(168,85,247,0.45)]"
-              />
+              <LogoImage height={64} />
             </Link>
             <address className="mt-4 font-mono text-xs not-italic uppercase leading-[1.7] tracking-[0.1em] text-foreground/75">
               ul. Wojtyły 227b/6

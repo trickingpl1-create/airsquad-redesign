@@ -80,6 +80,11 @@ Zadania krytyczne, blokujące publikację. Reszta to nice-to-have.
 - [ ] Google Search Console + sitemap submission — **warunek monitoringu po podmianie**; bez własności `airsquad.pl` nie ma jak wysłać sitemapy ani pilnować 404
 - [ ] Statystyki odwiedzin — `@vercel/analytics` usunięte ze strony publicznej (skrypt `/_vercel/insights/script.js` istnieje tylko na Vercelu i dawał 404 na serwerze statycznym); do wyboru Plausible/Umami/GA
 - [ ] Test mobile na realnych urządzeniach (iOS Safari, Android Chrome)
+- [ ] **Grafik na stronie vs AIPAX — do potwierdzenia z klubem** (karty grup linkują do kursów AIPAX przez `aipax_event_id`, stan 2026-12-18):
+  - Rzeszów „Acro Kids” (wt·czw 17–18) — w AIPAX ten kurs to „AcroYOUNG Rzeszów”; która nazwa jest właściwa?
+  - Rzeszów „Akrobatyka Dorośli” — strona: 20:15–21:30, AIPAX: 20:00–21:15
+  - Dębica „AcroDębica NABÓR 3 (SP4)” — strona: tylko pn, AIPAX: pn i śr
+  - Karty zwijające warianty 2x/3x w tyg. (Rzeszów: NABÓR 9+, NABÓR podstawa, Acro Junior; Dębica: AcroDębica 2) otwierają listę zajęć, nie płatność — każdy wariant to osobny kurs w AIPAX. Rozbić na osobne karty?
 
 ### Po launchu, w trybie monitoringu (2-8 tygodni)
 - [ ] Sprawdzanie błędów 404 w Search Console

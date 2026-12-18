@@ -81,7 +81,7 @@ export function HowAudienceSection() {
               </span>
               <span className="relative">
                 <span
-                  className="display-bold block text-xl leading-none drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)] md:text-2xl"
+                  className="display-bold block text-xl leading-none text-shadow-[0_2px_12px_rgba(0,0,0,0.6)] md:text-2xl"
                   style={{ fontWeight: 400 }}
                 >
                   {a.title}
